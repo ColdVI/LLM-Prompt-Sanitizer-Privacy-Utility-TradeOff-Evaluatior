@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Antigravity — CS475 Midterm</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #0a0a1a;
+            --surface: #12122a;
+            --card: #1a1a3e;
+            --accent: #00e5ff;
+            --accent2: #7c4dff;
+            --accent3: #ff6090;
+            --text: #e8e8f0;
+            --dim: #8888aa;
+            --green: #00e676;
+            --red: #ff5252;
+            --yellow: #ffd740;
+            --font: 'Inter', sans-serif;
+            --mono: 'JetBrains Mono', monospace
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg);
+            font-family: var(--font);
+            color: var(--text)
+        }
+
+        .deck {
+            width: 100%;
+            height: 100%;
+            position: relative
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 48px 72px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            transform: translateX(40px)
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateX(0)
+        }
+
+        .slide.prev {
+            transform: translateX(-40px)
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent)
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent2);
+            margin-bottom: 10px
+        }
+
+        p,
+        .desc {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--dim);
+            max-width: 900px;
+            text-align: center
+        }
+
+        .hl {
+            color: var(--accent);
+            font-weight: 600
+        }
+
+        .hl2 {
+            color: var(--accent2);
+            font-weight: 600
+        }
+
+        .hl3 {
+            color: var(--accent3);
+            font-weight: 600
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1100px;
+            align-items: start
+        }
+
+        .content-box {
+            width: 100%;
+            max-width: 1100px
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, .06);
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 14px
+        }
+
+        .card-glow {
+            box-shadow: 0 0 30px rgba(0, 229, 255, .08)
+        }
+
+        ul {
+            list-style: none;
+            padding: 0
+        }
+
+        ul li {
+            font-size: 1rem;
+            line-height: 1.8;
+            padding-left: 22px;
+            position: relative;
+            color: var(--text)
+        }
+
+        ul li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent)
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .95rem
+        }
+
+        th {
+            background: var(--accent2);
+            color: #fff;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600
+        }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            color: var(--text)
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .diagram-img {
+            max-width: 620px;
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, .4)
+        }
+
+        .diagram-img.sm {
+            max-width: 480px
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: .78rem;
+            font-weight: 600;
+            margin: 3px
+        }
+
+        .tag-cyan {
+            background: rgba(0, 229, 255, .12);
+            color: var(--accent);
+            border: 1px solid rgba(0, 229, 255, .25)
+        }
+
+        .tag-purple {
+            background: rgba(124, 77, 255, .12);
+            color: var(--accent2);
+            border: 1px solid rgba(124, 77, 255, .25)
+        }
+
+        .tag-red {
+            background: rgba(255, 82, 82, .12);
+            color: var(--red);
+            border: 1px solid rgba(255, 82, 82, .25)
+        }
+
+        .tag-green {
+            background: rgba(0, 230, 118, .12);
+            color: var(--green);
+            border: 1px solid rgba(0, 230, 118, .25)
+        }
+
+        .example {
+            background: linear-gradient(135deg, rgba(0, 229, 255, .05), rgba(124, 77, 255, .05));
+            border: 1px solid rgba(0, 229, 255, .15);
+            border-radius: 14px;
+            padding: 24px 28px;
+            max-width: 900px;
+            width: 100%;
+            text-align: left
+        }
+
+        .example .label {
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            width: 100%;
+            max-width: 1000px
+        }
+
+        .metric-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, .06)
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 1050px
+        }
+
+        .phase {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            border-top: 3px solid var(--accent)
+        }
+
+        .phase:nth-child(2) {
+            border-top-color: var(--accent2)
+        }
+
+        .phase:nth-child(3) {
+            border-top-color: var(--accent3)
+        }
+
+        .phase:nth-child(4) {
+            border-top-color: var(--green)
+        }
+
+        .phase .num {
+            font-size: .7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--dim);
+            margin-bottom: 6px
+        }
+
+        .phase p {
+            font-size: .82rem;
+            color: var(--dim);
+            line-height: 1.5
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            width: 100%;
+            max-width: 1050px
+        }
+
+        .compare-card {
+            border-radius: 12px;
+            padding: 22px 18px;
+            text-align: center
+        }
+
+        .compare-card.red {
+            background: rgba(255, 82, 82, .06);
+            border: 1px solid rgba(255, 82, 82, .2)
+        }
+
+        .compare-card.red h3 {
+            color: var(--red)
+        }
+
+        .compare-card.yellow {
+            background: rgba(255, 215, 64, .06);
+            border: 1px solid rgba(255, 215, 64, .2)
+        }
+
+        .compare-card.yellow h3 {
+            color: var(--yellow)
+        }
+
+        .compare-card.green {
+            background: rgba(0, 230, 118, .06);
+            border: 1px solid rgba(0, 230, 118, .2)
+        }
+
+        .compare-card.green h3 {
+            color: var(--green)
+        }
+
+        .compare-card p {
+            font-size: .88rem;
+            color: var(--dim);
+            line-height: 1.5
+        }
+
+        .compare-card .ex {
+            font-family: var(--mono);
+            font-size: .82rem;
+            margin-top: 8px;
+            padding: 10px;
+            background: rgba(0, 0, 0, .3);
+            border-radius: 8px;
+            color: var(--text);
+            line-height: 1.5
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width .4s;
+            z-index: 100
+        }
+
+        .slide-num {
+            position: fixed;
+            bottom: 14px;
+            right: 24px;
+            font-family: var(--mono);
+            font-size: .82rem;
+            color: var(--dim);
+            z-index: 100
+        }
+
+        .nav-hint {
+            position: fixed;
+            bottom: 14px;
+            left: 24px;
+            font-size: .75rem;
+            color: rgba(255, 255, 255, .2);
+            z-index: 100
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--dim);
+            margin-top: 14px;
+            font-weight: 300
+        }
+
+        .course-tag {
+            margin-top: 20px;
+            font-size: .88rem;
+            color: var(--accent2);
+            font-weight: 500
+        }
+
+        .team {
+            margin-top: 10px;
+            font-size: .9rem;
+            color: var(--dim)
+        }
+
+        .scenario-box {
+            background: var(--card);
+            border-left: 3px solid var(--accent3);
+            border-radius: 0 12px 12px 0;
+            padding: 20px 24px;
+            max-width: 900px;
+            width: 100%;
+            margin: 16px 0
+        }
+
+        .scenario-box .q {
+            color: var(--accent3);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 6px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deck" id="deck">
+
+        <!-- S1: Title -->
+        <div class="slide active" id="s0">
+            <h1>Project Antigravity</h1>
+            <p class="subtitle">Protecting Intellectual Property in LLM Interactions<br>via Semantic Generalization</p>
+            <div class="course-tag">CS475 — Data Privacy · Midterm Presentation</div>
+            <div class="team" style="margin-top:16px"><span class="tag tag-cyan">Group 12</span></div>
+            <div class="team">Anıl · Buğra · Erkam · Perhat · Bilgehan</div>
+        </div>
+
+        <!-- S2: Agenda -->
+        <div class="slide" id="s1">
+            <h2>Agenda</h2>
+            <div class="card card-glow" style="max-width:680px">
+                <ul>
+                    <li><span class="hl">1.</span> &nbsp;Motivation — The IP Leakage Problem</li>
+                    <li><span class="hl">2.</span> &nbsp;Real-World Scenario</li>
+                    <li><span class="hl">3.</span> &nbsp;Problem Statement & Threat Model</li>
+                    <li><span class="hl">4.</span> &nbsp;Our Approach — Semantic Generalization</li>
+                    <li><span class="hl">5.</span> &nbsp;System Architecture</li>
+                    <li><span class="hl">6.</span> &nbsp;Sanitization Methods Compared</li>
+                    <li><span class="hl">7.</span> &nbsp;Evaluation Framework & Metrics</li>
+                    <li><span class="hl">8.</span> &nbsp;Preliminary Results & Trade-off Curve</li>
+                    <li><span class="hl">9.</span> &nbsp;Implementation Plan & Task Division</li>
+                    <li><span class="hl">10.</span> Related Work & Q&A</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- S3: Motivation — IP Leakage -->
+        <div class="slide" id="s2">
+            <h2>🌌 The Problem: Idea Leakage to LLMs</h2>
+            <div class="two-col">
+                <div>
+                    <div class="card">
+                        <h3>The New Reality</h3>
+                        <p style="text-align:left;font-size:.95rem">Researchers and innovators increasingly <span
+                                class="hl3">rely on LLMs</span> for feedback, debugging, and brainstorming.</p>
+                        <ul style="margin-top:10px">
+                            <li>Ask about unpublished research ideas</li>
+                            <li>Debug novel algorithms</li>
+                            <li>Get feedback on startup concepts</li>
+                            <li>Validate methodology choices</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <h3>The Hidden Risk</h3>
+                        <p style="text-align:left;font-size:.95rem">Every query is <span class="hl3">potentially
+                                stored</span> by the LLM provider. Your novel idea could:</p>
+                        <ul style="margin-top:10px">
+                            <li>Be <span class="hl3">memorized</span> into future model weights</li>
+                            <li>Appear in other users' completions</li>
+                            <li>Be extracted via <span class="hl3">training data attacks</span></li>
+                            <li>Leak your competitive advantage</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <p style="margin-top:16px;font-size:.95rem"><span class="hl">Key insight:</span> Traditional PETs
+                (k-anonymity, l-diversity) protect <em>identities</em> in structured data — but here we need to protect
+                <span class="hl2">ideas and knowledge</span> in unstructured text.</p>
+        </div>
+
+        <!-- S4: Scenario -->
+        <div class="slide" id="s3">
+            <h2>🔬 Real-World Scenario</h2>
+            <div class="content-box">
+                <div class="scenario-box">
+                    <div class="q">Scenario: Unpublished Research</div>
+                    <p style="font-size:.95rem;color:var(--text)">A researcher has developed a novel "<span
+                            class="hl">federated distillation algorithm for edge devices using gradient
+                            compression</span>." They want to ask an LLM: <em>"What are the convergence guarantees of my
+                            approach?"</em></p>
+                </div>
+                <div class="two-col" style="margin-top:16px">
+                    <div class="card" style="border-left:3px solid var(--red)">
+                        <h3 style="color:var(--red)">❌ Without Antigravity</h3>
+                        <p style="text-align:left;font-size:.9rem;color:var(--text)">The researcher sends the full idea
+                            to the LLM. The provider now has access to the <span class="hl3">complete novel
+                                contribution</span> — the specific algorithm, the compression technique, the application
+                            domain.</p>
+                        <p style="text-align:left;font-size:.85rem;margin-top:8px">→ IP leaked. Idea potentially
+                            memorized.</p>
+                    </div>
+                    <div class="card" style="border-left:3px solid var(--green)">
+                        <h3 style="color:var(--green)">✅ With Antigravity</h3>
+                        <p style="text-align:left;font-size:.9rem;color:var(--text)">The idea is sanitized to: "<span
+                                class="hl">a distributed optimization method for resource-constrained devices using data
+                                reduction</span>." The LLM can still give <em>useful</em> feedback on convergence — but
+                            <span class="hl">cannot reconstruct</span> the specific innovation.</p>
+                        <p style="text-align:left;font-size:.85rem;margin-top:8px">→ Useful answer. Idea protected.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S5: Threat Model -->
+        <div class="slide" id="s4">
+            <h2>🎯 Problem Statement & Threat Model</h2>
+            <div class="content-box">
+                <div class="card card-glow" style="margin-bottom:20px">
+                    <h3>Research Question</h3>
+                    <p style="text-align:left;font-size:1.05rem;color:var(--text)">Can we <span class="hl">semantically
+                            generalize</span> novel ideas before sending them to LLMs, such that the LLM can still
+                        provide <span class="hl2">useful responses</span> but <span class="hl3">cannot
+                            reconstruct</span> the original innovation?</p>
+                </div>
+                <div class="two-col">
+                    <div class="card">
+                        <h3>System Model</h3>
+                        <ul>
+                            <li><strong>Input:</strong> Text containing novel ideas + questions</li>
+                            <li><strong>Sanitizer:</strong> Generalizes core concepts taxonomically</li>
+                            <li><strong>Output:</strong> Sanitized query safe to send to any LLM</li>
+                            <li><strong>Goal:</strong> Get useful answers without leaking IP</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Threat Model</h3>
+                        <ul>
+                            <li><strong>Attacker:</strong> LLM provider or anyone with model access</li>
+                            <li><strong>Has:</strong> The sanitized query (and model weights)</li>
+                            <li><strong>Goal:</strong> Reconstruct the original idea / innovation</li>
+                            <li><strong>Defense:</strong> Break linkability via generalization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S6: Approach -->
+        <div class="slide" id="s5">
+            <h2>💡 Semantic Generalization</h2>
+            <div class="content-box">
+                <p style="margin-bottom:20px;font-size:1rem">Instead of <span class="hl3">redacting</span> (creating
+                    holes) or <span class="hl3">encrypting</span> (destroying meaning), we <span class="hl">replace
+                        specific concepts with their taxonomic parents</span>.</p>
+                <div class="example">
+                    <div class="label">Example — Startup Idea Protection</div>
+                    <p style="color:var(--red);font-size:.95rem;margin-bottom:6px">❌ <strong>Original:</strong> "We're
+                        building a <strong>federated learning platform for autonomous drone swarms</strong> using
+                        <strong>MQTT-based gradient aggregation</strong> in <strong>Ankara's agricultural
+                            zones</strong>."</p>
+                    <p style="color:var(--dim);font-size:.85rem;margin:6px 0">⬇ Redaction: "We're building a [REDACTED]
+                        using [REDACTED] in [REDACTED]." — <span style="color:var(--red)">Useless for LLM
+                            feedback!</span></p>
+                    <p style="color:var(--green);font-size:.95rem;margin-top:6px">✅ <strong>Antigravity:</strong> "We're
+                        building a <strong>distributed machine learning system for autonomous vehicle networks</strong>
+                        using <strong>IoT-based model synchronization</strong> in <strong>rural monitoring
+                            applications</strong>."</p>
+                </div>
+                <div style="margin-top:16px">
+                    <span class="tag tag-green">LLM can still help</span>
+                    <span class="tag tag-cyan">Core innovation masked</span>
+                    <span class="tag tag-purple">Taxonomic parents preserve context</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- S7: Architecture -->
+        <div class="slide" id="s6">
+            <h2>🏗️ System Architecture</h2>
+            <div class="two-col" style="align-items:center">
+                <img src="idea_protection_diagram.png" alt="Antigravity Architecture" class="diagram-img">
+                <div>
+                    <div class="card" style="margin-bottom:12px">
+                        <h3 style="color:var(--accent)">1. Concept Detection</h3>
+                        <p style="text-align:left;font-size:.88rem">NER + custom classifiers identify <em>novel
+                                concepts</em>, domain-specific terms, and unique methodology references.</p>
+                    </div>
+                    <div class="card" style="margin-bottom:12px">
+                        <h3 style="color:var(--accent2)">2. Taxonomic Generalization</h3>
+                        <p style="text-align:left;font-size:.88rem">Local LLM replaces specific concepts with broader
+                            category terms while preserving the <em>question structure</em>.</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="color:var(--green)">3. Safe Query → LLM</h3>
+                        <p style="text-align:left;font-size:.88rem">Sanitized text is sent to external LLM. Response is
+                            useful because <em>semantic context</em> is preserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S8: Methods -->
+        <div class="slide" id="s7">
+            <h2>🔬 Sanitization Methods Compared</h2>
+            <div class="compare-grid">
+                <div class="compare-card red">
+                    <h3>A. Redaction</h3>
+                    <p>Remove sensitive concepts entirely with placeholder tags</p>
+                    <div class="ex">"We use [METHOD] for<br>[DOMAIN] in [LOCATION]"</div>
+                    <div style="margin-top:10px">
+                        <span class="tag tag-green">High Privacy</span><br>
+                        <span class="tag tag-red">Useless Response</span>
+                    </div>
+                </div>
+                <div class="compare-card yellow">
+                    <h3>B. Pseudonymization</h3>
+                    <p>Replace concepts with random fake terms consistently</p>
+                    <div class="ex">"We use TECH_X for<br>DOMAIN_Y in REGION_Z"</div>
+                    <div style="margin-top:10px">
+                        <span class="tag tag-green">High Privacy</span><br>
+                        <span class="tag tag-red">Confusing Response</span>
+                    </div>
+                </div>
+                <div class="compare-card green">
+                    <h3>C. Semantic Gen. (Ours)</h3>
+                    <p>Replace with taxonomic parents — broader but semantically valid</p>
+                    <div class="ex">"We use distributed ML<br>for autonomous systems"</div>
+                    <div style="margin-top:10px">
+                        <span class="tag tag-cyan">Strong Privacy</span><br>
+                        <span class="tag tag-green">Useful Response ✓</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S9: Evaluation -->
+        <div class="slide" id="s8">
+            <h2>📊 Evaluation Framework</h2>
+            <div class="content-box">
+                <div style="overflow-x:auto">
+                    <table>
+                        <tr>
+                            <th style="width:22%">Metric</th>
+                            <th style="width:28%">Method</th>
+                            <th>What It Measures</th>
+                        </tr>
+                        <tr>
+                            <td><span class="hl3">Privacy</span></td>
+                            <td>Reconstruction Attack</td>
+                            <td>Can an attacker LLM recover the original idea from the sanitized query?</td>
+                        </tr>
+                        <tr>
+                            <td><span class="hl">Utility</span></td>
+                            <td>Cosine Similarity</td>
+                            <td>How useful is the LLM's response compared to asking with the original idea?</td>
+                        </tr>
+                        <tr>
+                            <td><span class="hl2">Fluency</span></td>
+                            <td>Perplexity Score</td>
+                            <td>Does the sanitized query still read as natural, coherent language?</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="card card-glow" style="margin-top:20px">
+                    <h3>Core Hypothesis</h3>
+                    <p style="text-align:left;font-size:.95rem;color:var(--text)"><span class="hl">Semantic
+                            Generalization</span> provides significantly higher <em>response utility</em> than Redaction
+                        or Pseudonymization, while maintaining strong protection against <span class="hl3">idea
+                            reconstruction attacks</span>.</p>
+                </div>
+                <div style="margin-top:14px">
+                    <p style="font-size:.9rem">We also explore <span class="hl2">Local Differential Privacy (LDP)</span>
+                        on text embeddings for formal mathematical guarantees (inspired by <strong>DYNTEXT</strong>).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- S10: Trade-off -->
+        <div class="slide" id="s9">
+            <h2>📈 The Privacy–Utility Trade-off</h2>
+            <div class="two-col" style="align-items:center">
+                <img src="tradeoff_curve.png" alt="Trade-off Curve" class="diagram-img sm">
+                <div>
+                    <div class="card" style="margin-bottom:12px">
+                        <h3 style="color:var(--red)">Redaction</h3>
+                        <p style="text-align:left;font-size:.9rem">Privacy: <strong>0.999</strong> · Utility:
+                            <strong>0.668</strong><br><span style="color:var(--dim)">Idea fully hidden — but LLM
+                                response is useless</span></p>
+                    </div>
+                    <div class="card" style="margin-bottom:12px">
+                        <h3 style="color:var(--yellow)">Pseudonymization</h3>
+                        <p style="text-align:left;font-size:.9rem">Privacy: <strong>0.999</strong> · Utility:
+                            <strong>0.658</strong><br><span style="color:var(--dim)">Random terms confuse the LLM</span>
+                        </p>
+                    </div>
+                    <div class="card card-glow">
+                        <h3 style="color:var(--green)">Semantic Generalization</h3>
+                        <p style="text-align:left;font-size:.9rem">Privacy: <strong>≥0.85</strong> · Utility:
+                            <strong>0.915</strong><br><span style="color:var(--dim)">Sweet spot — useful answers, idea
+                                protected</span></p>
+                    </div>
+                    <p style="font-size:.85rem;margin-top:12px;text-align:left">The <span class="hl2">Pareto
+                            frontier</span> shows our method achieves the optimal trade-off region.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- S11: Timeline -->
+        <div class="slide" id="s10">
+            <h2>🛠️ Implementation Plan</h2>
+            <div class="timeline">
+                <div class="phase">
+                    <div class="num">Phase 1</div>
+                    <h3 style="color:var(--accent);font-size:1rem">Seed Dataset</h3>
+                    <p>Generate 500+ startup ideas & research queries with synthetic novel concepts</p>
+                    <div style="margin-top:8px"><span class="tag tag-cyan">Week 8–9</span></div>
+                </div>
+                <div class="phase">
+                    <div class="num">Phase 2</div>
+                    <h3 style="color:var(--accent2);font-size:1rem">Detection</h3>
+                    <p>Identify novel concepts, domain terms, methodology references via NER + classifiers</p>
+                    <div style="margin-top:8px"><span class="tag tag-purple">Week 9–10</span></div>
+                </div>
+                <div class="phase">
+                    <div class="num">Phase 3</div>
+                    <h3 style="color:var(--accent3);font-size:1rem">Sanitizer</h3>
+                    <p>LLM-based taxonomic generalization engine (local Llama 3) with sensitivity tuning</p>
+                    <div style="margin-top:8px"><span class="tag tag-red">Week 10–12</span></div>
+                </div>
+                <div class="phase">
+                    <div class="num">Phase 4</div>
+                    <h3 style="color:var(--green);font-size:1rem">Benchmark</h3>
+                    <p>Original vs. Redacted vs. Antigravity across Privacy, Utility, Fluency metrics</p>
+                    <div style="margin-top:8px"><span class="tag tag-green">Week 12–14</span></div>
+                </div>
+            </div>
+            <div class="card" style="max-width:800px;margin-top:24px;text-align:center">
+                <h3>Task Division</h3>
+                <p style="font-size:.9rem;color:var(--text)">
+                    <span class="hl">2 members</span> → Dataset Generation &nbsp;·&nbsp;
+                    <span class="hl2">2 members</span> → Evaluation Framework &nbsp;·&nbsp;
+                    <span class="hl3">1 member</span> → Sanitizer Core
+                </p>
+            </div>
+        </div>
+
+        <!-- S12: Related Work -->
+        <div class="slide" id="s11">
+            <h2>📚 Related Work</h2>
+            <div class="content-box">
+                <div class="card" style="margin-bottom:12px">
+                    <h3>DYNTEXT <span class="tag tag-cyan">ACL 2025</span></h3>
+                    <p style="text-align:left;font-size:.9rem;color:var(--text)">Dynamic text sanitization with Local
+                        Differential Privacy (LDP). Token-level noise calibrated to sensitivity. We extend this concept
+                        from PII protection to <span class="hl">idea-level protection</span>.</p>
+                </div>
+                <div class="card" style="margin-bottom:12px">
+                    <h3>Prϵϵmpt <span class="tag tag-purple">2023</span></h3>
+                    <p style="text-align:left;font-size:.9rem;color:var(--text)">Prompt-based differential privacy for
+                        LLM inputs. Demonstrates ε-DP guarantees for text queries. Informs our <span class="hl2">LDP
+                            embedding evaluation</span>.</p>
+                </div>
+                <div class="card" style="margin-bottom:12px">
+                    <h3>SentenceDP <span class="tag tag-green">TheWeb 2023</span></h3>
+                    <p style="text-align:left;font-size:.9rem;color:var(--text)">Sentence-level differential privacy for
+                        NLP. Provides theoretical underpinnings for our <span class="hl3">privacy metric</span> design.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>Context-Aware Privacy <span class="tag tag-red">2024</span></h3>
+                    <p style="text-align:left;font-size:.9rem;color:var(--text)">Shows that surrounding context acts as
+                        quasi-identifier — removal of entities alone is insufficient. Motivates our <span
+                            class="hl">semantic approach</span>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- S13: Q&A -->
+        <div class="slide" id="s12">
+            <h1>Questions?</h1>
+            <p class="subtitle" style="margin-top:16px">Project Antigravity — Group 12</p>
+            <div class="card card-glow" style="max-width:700px;margin-top:24px;text-align:center">
+                <p style="font-size:1rem;color:var(--text)">We mitigate <span class="hl3">intellectual property
+                        leakage</span> in LLM interactions by applying <span class="hl">Taxonomic Generalization</span>
+                    to unstructured queries, achieving the optimal point on the <span class="hl2">Privacy–Utility Pareto
+                        frontier</span>.</p>
+            </div>
+            <div style="margin-top:20px">
+                <span class="tag tag-cyan">Idea Protection</span>
+                <span class="tag tag-purple">Semantic Generalization</span>
+                <span class="tag tag-green">Privacy–Utility Trade-off</span>
+            </div>
+            <p style="margin-top:20px;font-size:.85rem">CS475 — Data Privacy · Spring 2026</p>
+        </div>
+
+    </div>
+    <div class="progress-bar" id="progress"></div>
+    <div class="slide-num" id="slideNum">1 / 13</div>
+    <div class="nav-hint">← → Arrow Keys to Navigate</div>
+    <script>
+        const slides = document.querySelectorAll('.slide'), progress = document.getElementById('progress'), slideNum = document.getElementById('slideNum');
+        let current = 0; const total = slides.length;
+        function goTo(n) { if (n < 0 || n >= total) return; slides[current].classList.remove('active'); if (n > current) slides[current].classList.add('prev'); current = n; slides.forEach((s, i) => { s.classList.remove('active', 'prev'); if (i < current) s.classList.add('prev') }); slides[current].classList.add('active'); progress.style.width = ((current / (total - 1)) * 100) + '%'; slideNum.textContent = (current + 1) + ' / ' + total }
+        document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(current + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1) } if (e.key === 'Home') goTo(0); if (e.key === 'End') goTo(total - 1) });
+        document.addEventListener('click', e => { const x = e.clientX / window.innerWidth; x > .5 ? goTo(current + 1) : goTo(current - 1) });
+        let tx = 0; document.addEventListener('touchstart', e => { tx = e.touches[0].clientX }); document.addEventListener('touchend', e => { const d = tx - e.changedTouches[0].clientX; if (Math.abs(d) > 50) { d > 0 ? goTo(current + 1) : goTo(current - 1) } });
+        goTo(0);
+    </script>
+</body>
+
+</html>
