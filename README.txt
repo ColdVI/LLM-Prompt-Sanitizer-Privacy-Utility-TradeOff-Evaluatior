@@ -1,8 +1,8 @@
-Bilgehan: Sanitizer Setup
-Perhat: Sanitizer Input/Output Utility Benchmarking
-Anıl: Sanitizer Input/Output Utility Benchmarking
-Erkam: Sanitizer Help
-Buğra: Sanitizer Input/Output Privacy Benchmarking
+Bilgehan: Local Sanitization
+Perhat: Target LLM Querying & Utility Evaluation
+Anıl: Target LLM Querying & Utility Evaluation
+Erkam: Local Sanitization
+Buğra: Privacy Evaluation
 
 Project Description:
 
@@ -25,3 +25,4 @@ Privacy Evaluation: We run a semantic analysis comparing the original startup id
 Target LLM Querying: We send both the original, raw prompt and the masked prompt to the same target LLM to generate two separate sets of answers.
 
 Utility Evaluation: We run a final semantic analysis comparing the target LLM's response to the raw prompt against its response to the masked prompt. The semantic similarity between these two answers generates our Utility Score (higher similarity means the sanitizer preserved the core intent).
+
