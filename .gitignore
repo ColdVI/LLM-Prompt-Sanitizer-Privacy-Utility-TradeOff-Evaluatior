@@ -1,0 +1,41 @@
+# --- Secrets / environment ---
+.env
+.env.local
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Run artifacts ---
+utility_results*.csv
+benchmark_results.csv
+benchmark_report.md
+tradeoff_graph.png
+results/
+logs/
+*.log
+
+# --- ML model caches (downloaded on first run) ---
+.cache/
+~/.cache/huggingface/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Jupyter ---
+.ipynb_checkpoints/
