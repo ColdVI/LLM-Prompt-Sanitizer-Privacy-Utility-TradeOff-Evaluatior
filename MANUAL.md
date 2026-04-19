@@ -61,7 +61,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The heavy deps are `sentence-transformers`, `bert-score`, `rouge-score`. If any fail to install, the scorer falls back to pure-python approximations (Jaccard / unigram-F1 / LCS-F1) so the pipeline still runs — the numbers will just be less meaningful.
+The heavy deps are `sentence-transformers`, `bert-score`, `rouge-score`. Real utility evaluation now requires those libraries to load successfully; if you intentionally want the old lightweight approximations (Jaccard / unigram-F1 / LCS-F1) for smoke testing only, run the pipeline with `--no-real-metrics`.
 
 ---
 

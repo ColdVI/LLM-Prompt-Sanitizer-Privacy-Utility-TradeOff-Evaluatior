@@ -15,7 +15,7 @@ from app.services.evaluation.utility import UtilityScorer
 from app.services.llm import MockLLM
 from app.core.models import TestCase
 from scripts.run_utility_pipeline import (
-    run_pipeline, sanitizer_identity, sanitizer_garbage,
+    run_pipeline, sanitizer_identity, sanitizer_garbage, summarize,
 )
 
 
@@ -50,6 +50,43 @@ def test_composite_weights():
 
     s = FixedScorer(use_real_metrics=False).score("x", "y")
     assert abs(s.u_final - 0.65) < 1e-9
+
+
+def test_combine_scores_helper():
+    scorer = UtilityScorer(use_real_metrics=False)
+    assert abs(scorer.combine_scores(1.0, 1.0, 1.0) - 1.0) < 1e-9
+    assert abs(scorer.combine_scores(0.9, 0.8, 0.7) - 0.83) < 1e-9
+
+
+def test_single_blank_response_scores_zero():
+    s = UtilityScorer(use_real_metrics=False).score("some useful answer", "")
+    assert s.u_embed == 0.0
+    assert s.u_bert == 0.0
+    assert s.u_rouge == 0.0
+    assert s.u_final == 0.0
+    assert not s.preserved
+
+
+def test_invalid_weight_sum_rejected():
+    try:
+        UtilityScorer(use_real_metrics=False, w_embed=0.5, w_bert=0.3, w_rouge=0.3)
+    except ValueError:
+        return
+    raise AssertionError("expected invalid weights to raise ValueError")
+
+
+def test_summarize_empty_results_safe():
+    stats = summarize([])
+    assert stats == {
+        "N": 0,
+        "mean_u_embed": 0.0,
+        "mean_u_bert": 0.0,
+        "mean_u_rouge": 0.0,
+        "mean_u_final": 0.0,
+        "stdev_u_final": 0.0,
+        "UPR": 0.0,
+        "preserved_count": 0,
+    }
 
 
 def test_identity_sanitizer_preserves_perfectly():

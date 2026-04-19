@@ -18,10 +18,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import statistics
 import sys
-from dataclasses import asdict
 from pathlib import Path
 from typing import Callable, Dict, Any, List
 
@@ -29,7 +27,7 @@ from typing import Callable, Dict, Any, List
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from app.core.models import TestCase, RunResult
-from app.services.evaluation.utility import UtilityScorer, UtilityScore
+from app.services.evaluation.utility import UtilityScorer
 from app.services.llm import LLMClient, MockLLM
 
 
@@ -126,7 +124,16 @@ def run_pipeline(
 def summarize(results: List[RunResult]) -> Dict[str, Any]:
     n = len(results)
     if n == 0:
-        return {"N": 0}
+        return {
+            "N": 0,
+            "mean_u_embed": 0.0,
+            "mean_u_bert": 0.0,
+            "mean_u_rouge": 0.0,
+            "mean_u_final": 0.0,
+            "stdev_u_final": 0.0,
+            "UPR": 0.0,
+            "preserved_count": 0,
+        }
     finals = [r.utility.u_final for r in results]
     preserved = sum(1 for r in results if r.utility.preserved)
     return {
@@ -189,7 +196,8 @@ def main() -> None:
     ap.add_argument("--out", default="utility_results.csv",
                     help="Per-case CSV output path.")
     ap.add_argument("--no-real-metrics", action="store_true",
-                    help="Skip heavy ML libs; use pure-python fallbacks.")
+                    help="Use approximate pure-python fallbacks instead of the "
+                         "spec-compliant metric libraries.")
     args = ap.parse_args()
 
     # Optional: load .env so OPENAI_API_KEY can live in a file, not shell.
