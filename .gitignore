@@ -3,6 +3,9 @@
 .env.local
 *.key
 
+# --- Claude Code session state ---
+.claude/
+
 # --- Python ---
 __pycache__/
 *.py[cod]
