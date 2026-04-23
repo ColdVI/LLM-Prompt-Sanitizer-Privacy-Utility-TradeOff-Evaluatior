@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt Sanitizer — Local Tester</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0f11;
+    --surface: #16181c;
+    --surface2: #1e2026;
+    --border: #2a2d35;
+    --border-hover: #3e4250;
+    --text: #e8eaf0;
+    --muted: #6b7080;
+    --accent: #7f77dd;
+    --accent-dim: #3c3489;
+    --green: #1d9e75;
+    --green-dim: #085041;
+    --amber: #ef9f27;
+    --red: #e24b4a;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; }
+
+  header { margin-bottom: 2.5rem; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .config-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .config-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .config-bar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 7px 12px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .config-bar input[type="text"]:focus { border-color: var(--accent); }
+
+  .config-bar select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 7px 12px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.3s;
+    flex-shrink: 0;
+  }
+  .status-dot.online { background: var(--green); box-shadow: 0 0 6px var(--green); }
+  .status-dot.error  { background: var(--red); }
+
+  .status-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .check-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .check-btn:hover { border-color: var(--border-hover); color: var(--text); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+  }
+
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .panel-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .badge-raw    { background: #2a2d35; color: var(--muted); }
+  .badge-masked { background: var(--accent-dim); color: #afa9ec; }
+
+  textarea {
+    flex: 1;
+    min-height: 200px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 16px;
+    resize: vertical;
+    outline: none;
+  }
+
+  textarea::placeholder { color: var(--muted); }
+
+  .output-area {
+    flex: 1;
+    min-height: 200px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    padding: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+    overflow-y: auto;
+  }
+
+  .output-area.placeholder { color: var(--muted); font-style: italic; }
+  .output-area.streaming   { color: #afa9ec; }
+
+  .system-prompt-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+
+  .collapsible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .collapsible-header:hover { background: var(--surface2); }
+
+  .collapsible-header .panel-title { color: var(--muted); }
+
+  .arrow {
+    font-size: 10px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .arrow.open { transform: rotate(180deg); }
+
+  .collapsible-body { display: none; border-top: 1px solid var(--border); }
+  .collapsible-body.open { display: block; }
+
+  .collapsible-body textarea {
+    width: 100%;
+    min-height: 140px;
+    font-size: 12px;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-run {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 28px;
+    border-radius: 8px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-run:hover:not(:disabled)  { background: #9990e8; }
+  .btn-run:active:not(:disabled) { transform: scale(0.98); }
+  .btn-run:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-clear {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-clear:hover { border-color: var(--border-hover); color: var(--text); }
+
+  .temp-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .temp-row input[type="range"] {
+    width: 100px;
+    accent-color: var(--accent);
+  }
+
+  .temp-val {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    min-width: 28px;
+  }
+
+  .temp-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .metric-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .metric-value {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: var(--mono);
+  }
+
+  .metric-value.good   { color: var(--green); }
+  .metric-value.medium { color: var(--amber); }
+  .metric-value.low    { color: var(--red); }
+
+  .copy-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { border-color: var(--border-hover); color: var(--text); }
+
+  .spinner {
+    display: inline-block;
+    width: 12px; height: 12px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.2s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .history-section {
+    margin-top: 2rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+
+  .history-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .history-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .history-item:hover { border-color: var(--accent); }
+
+  .history-item-text {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .history-item-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <p class="eyebrow">Privacy-Utility Pipeline</p>
+    <h1>Prompt Sanitizer Tester</h1>
+    <p class="subtitle">Frontend → Flask backend → Local Ollama · no data leaves your machine</p>
+  </header>
+
+  <!-- Config Bar -->
+  <div class="config-bar">
+    <span class="config-label">Backend URL</span>
+    <input type="text" id="backendUrl" value="http://localhost:5174" style="max-width:220px;" />
+    <span class="config-label" style="margin-left:8px;">Model</span>
+    <select id="modelSelect">
+      <option value="llama3.1">llama3.1</option>
+      <option value="mistral">mistral</option>
+      <option value="qwen2.5">qwen2.5</option>
+      <option value="llama3.2">llama3.2</option>
+    </select>
+    <button class="check-btn" onclick="checkBackend()">Check connection</button>
+    <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">not checked</span>
+    </div>
+  </div>
+
+  <!-- System Prompt (collapsible) -->
+  <div class="system-prompt-section">
+    <div class="collapsible-header" onclick="toggleCollapse()">
+      <span class="panel-title">System prompt (sanitizer instructions)</span>
+      <span class="arrow" id="collapseArrow">▼</span>
+    </div>
+    <div class="collapsible-body" id="collapseBody">
+      <textarea id="systemPrompt">You are a privacy-preserving text sanitizer for startup ideas.
+Your job is to rewrite the provided text by:
+- Replacing specific product names, company names, and founder names with generic placeholders like [COMPANY], [FOUNDER], [PRODUCT]
+- Abstracting unique or proprietary technical details into general categories (e.g. "proprietary ML ranking algorithm" → "an AI-based ranking system")
+- Replacing specific metrics, valuations, or financial figures with generic ranges (e.g. "$2M ARR" → "early revenue traction")
+- Replacing named geographic markets with broader regions if they reveal strategy (e.g. "Southeast Asian remittance corridor" → "an emerging market payments corridor")
+- Preserving the overall business domain, problem being solved, and strategic intent
+- Never adding new information that was not present in the original
+
+Return ONLY the sanitized version of the text. No explanation, no preamble, no labels.</textarea>
+    </div>
+  </div>
+
+  <!-- Input / Output Grid -->
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Original prompt</span>
+        <span class="badge badge-raw">raw · stays local</span>
+      </div>
+      <textarea id="inputPrompt" placeholder="Paste your startup idea here…
+
+Example:
+We are building FinFlow, a B2B payments platform targeting SMEs in Turkey and Eastern Europe. Our proprietary reconciliation engine reduces settlement time from 3 days to 4 hours. We already have $800K ARR with 40 enterprise clients signed."></textarea>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">Sanitized output</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="copy-btn" id="copyBtn" onclick="copyOutput()" style="display:none;">copy</button>
+          <span class="badge badge-masked">masked</span>
+        </div>
+      </div>
+      <div class="output-area placeholder" id="outputArea">Sanitized version will appear here…</div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn-run" id="runBtn" onclick="runSanitizer()">Sanitize →</button>
+    <button class="btn-clear" onclick="clearAll()">Clear</button>
+    <div class="temp-row">
+      <span class="temp-label">Temp</span>
+      <input type="range" min="0" max="10" value="2" id="tempSlider" oninput="updateTemp()" />
+      <span class="temp-val" id="tempVal">0.2</span>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="metrics" id="metricsRow" style="display:none;">
+    <div class="metric-card">
+      <div class="metric-label">Input tokens (est.)</div>
+      <div class="metric-value" id="mInputTokens">—</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Output tokens (est.)</div>
+      <div class="metric-value" id="mOutputTokens">—</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Char compression</div>
+      <div class="metric-value" id="mCompression">—</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Latency</div>
+      <div class="metric-value" id="mLatency">—</div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="history-section" id="historySection" style="display:none;">
+    <p class="history-title">Run history (session)</p>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const history = [];
+
+// ── Helpers ──────────────────────────────────────────────────────────────────
+
+function getBackendUrl() {
+  return document.getElementById('backendUrl').value.trim().replace(/\/$/, '');
+}
+
+function updateTemp() {
+  const raw = document.getElementById('tempSlider').value;
+  document.getElementById('tempVal').textContent = (raw / 10).toFixed(1);
+}
+
+function toggleCollapse() {
+  const body  = document.getElementById('collapseBody');
+  const arrow = document.getElementById('collapseArrow');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+
+function showToast(msg, duration = 2000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function copyOutput() {
+  const text = document.getElementById('outputArea').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard'));
+}
+
+function clearAll() {
+  document.getElementById('inputPrompt').value = '';
+  const out = document.getElementById('outputArea');
+  out.textContent = 'Sanitized version will appear here…';
+  out.className = 'output-area placeholder';
+  document.getElementById('copyBtn').style.display = 'none';
+  document.getElementById('metricsRow').style.display = 'none';
+}
+
+// ── Connection check via backend /models ──────────────────────────────────────
+
+async function checkBackend() {
+  const dot  = document.getElementById('statusDot');
+  const text = document.getElementById('statusText');
+  const url  = getBackendUrl();
+
+  text.textContent = 'checking…';
+  dot.className = 'status-dot';
+
+  try {
+    const res = await fetch(`${url}/models`, { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+    const data   = await res.json();
+    const models = data.models || [];
+
+    dot.className    = 'status-dot online';
+    text.textContent = `online · ${models.length} model(s)`;
+
+    if (models.length) {
+      const sel      = document.getElementById('modelSelect');
+      const current  = sel.value;
+      sel.innerHTML  = '';
+      models.forEach(m => {
+        const opt      = document.createElement('option');
+        opt.value      = m;
+        opt.textContent = m;
+        if (m === current) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+  } catch (e) {
+    dot.className    = 'status-dot error';
+    text.textContent = 'unreachable — is the backend running?';
+  }
+}
+
+// ── Main sanitizer call via backend /sanitize (streaming NDJSON) ──────────────
+
+async function runSanitizer() {
+  const input  = document.getElementById('inputPrompt').value.trim();
+  if (!input) { showToast('Please enter a startup idea first'); return; }
+
+  const url    = getBackendUrl();
+  const model  = document.getElementById('modelSelect').value;
+  const temp   = parseFloat(document.getElementById('tempVal').textContent);
+  const system = document.getElementById('systemPrompt').value.trim();
+
+  const out   = document.getElementById('outputArea');
+  const btn   = document.getElementById('runBtn');
+  const copyB = document.getElementById('copyBtn');
+
+  out.className = 'output-area streaming';
+  out.innerHTML = '<span class="spinner"></span>connecting…';
+  btn.disabled  = true;
+  copyB.style.display = 'none';
+
+  const t0 = Date.now();
+
+  try {
+    const res = await fetch(`${url}/sanitize`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idea:          input,
+        model:         model,
+        temperature:   temp,
+        system_prompt: system
+      })
+    });
+
+    if (!res.ok) throw new Error(`Backend returned ${res.status}`);
+
+    const reader  = res.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+    out.textContent = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      const lines = decoder.decode(value).split('\n').filter(Boolean);
+      for (const line of lines) {
+        try {
+          const obj = JSON.parse(line);
+          if (obj.error) throw new Error(obj.error);
+          if (obj.chunk) {
+            full += obj.chunk;
+            out.textContent = full;
+          }
+        } catch (parseErr) {
+          if (parseErr.message !== 'Unexpected end of JSON input') throw parseErr;
+        }
+      }
+    }
+
+    const elapsed = Date.now() - t0;
+    out.className       = 'output-area';
+    copyB.style.display = 'inline';
+
+    // ── Metrics ──
+    const estInputTok  = Math.round((system.length + input.length) / 4);
+    const estOutputTok = Math.round(full.length / 4);
+    const compression  = input.length > 0
+      ? ((1 - full.length / input.length) * 100).toFixed(1) + '%'
+      : '—';
+
+    document.getElementById('mInputTokens').textContent  = estInputTok;
+    document.getElementById('mOutputTokens').textContent = estOutputTok;
+    document.getElementById('mCompression').textContent  = compression;
+    document.getElementById('mLatency').textContent      = (elapsed / 1000).toFixed(2) + 's';
+
+    const cEl = document.getElementById('mCompression');
+    const pct = parseFloat(compression);
+    cEl.className = 'metric-value ' + (pct > 20 ? 'good' : pct > 5 ? 'medium' : 'low');
+
+    document.getElementById('metricsRow').style.display = 'grid';
+
+    // ── History ──
+    history.unshift({ input: input.slice(0, 80), output: full, model, temp, elapsed });
+    renderHistory();
+
+  } catch (e) {
+    out.className   = 'output-area';
+    out.textContent = `Error: ${e.message}\n\nMake sure:\n• The Flask backend is running (python sanitizer.py)\n• Ollama is running (ollama serve)\n• The model is pulled (ollama pull ${model})`;
+    showToast('Request failed — see output panel', 3000);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ── History ───────────────────────────────────────────────────────────────────
+
+function renderHistory() {
+  const section = document.getElementById('historySection');
+  const list    = document.getElementById('historyList');
+  if (!history.length) { section.style.display = 'none'; return; }
+  section.style.display = 'block';
+  list.innerHTML = history.slice(0, 5).map((h, i) => `
+    <div class="history-item" onclick="loadHistory(${i})">
+      <div class="history-item-meta">${h.model} · temp ${h.temp} · ${(h.elapsed/1000).toFixed(1)}s</div>
+      <div class="history-item-text">${h.input}…</div>
+    </div>
+  `).join('');
+}
+
+function loadHistory(i) {
+  const h = history[i];
+  document.getElementById('inputPrompt').value = h.input;
+  const out = document.getElementById('outputArea');
+  out.textContent = h.output;
+  out.className   = 'output-area';
+  document.getElementById('copyBtn').style.display = 'inline';
+}
+
+// Allow Ctrl+Enter to run
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') runSanitizer();
+});
+</script>
+</body>
+</html>
