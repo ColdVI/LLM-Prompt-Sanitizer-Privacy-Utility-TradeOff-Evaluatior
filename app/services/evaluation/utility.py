@@ -189,6 +189,9 @@ class UtilityScorer:
             ) from self._bert_scorer_error
 
         try:
+            import os
+            os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+            os.environ.setdefault("LOKY_MAX_CPU_COUNT", "1")
             from bert_score import BERTScorer
 
             self._bert_scorer = BERTScorer(
@@ -196,6 +199,7 @@ class UtilityScorer:
                 lang="en",
                 rescale_with_baseline=True,
                 batch_size=1,
+                nthreads=1,
             )
             return self._bert_scorer
         except Exception as exc:

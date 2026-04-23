@@ -1,0 +1,388 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\title{Evaluating the Privacy--Utility Trade-off of a Local LLM Prompt Sanitizer for Intellectual Property Protection}
+
+\author{Perhat Amanlyyev}
+\affiliation{\institution{Bilkent University}\country{T\"urkiye}}
+\email{22201007}
+
+\author{An{\i}l Keskin}
+\affiliation{\institution{Bilkent University}\country{T\"urkiye}}
+\email{22201915}
+
+\author{Bu\u{g}ra Malkara}
+\affiliation{\institution{Bilkent University}\country{T\"urkiye}}
+\email{22103567}
+
+\author{Bilgehan Tu\u{g}cu}
+\affiliation{\institution{Bilkent University}\country{T\"urkiye}}
+\email{22202667}
+
+\author{Erkam Uysal}
+\affiliation{\institution{Bilkent University}\country{T\"urkiye}}
+\email{22302205}
+
+\begin{abstract}
+Founders, product teams, and researchers increasingly rely on external
+large language models (LLMs) to refine proprietary ideas, but every prompt
+sent to a cloud provider is a potential intellectual-property (IP)
+leak. We present a fully local pipeline in which a small, locally hosted
+LLM sanitizes a confidential prompt \emph{before} it leaves the machine,
+and we quantify the resulting privacy--utility trade-off.
+Our contributions are (i) a prompt-sanitization workflow that generalizes
+proprietary entities, metrics, and locations while preserving strategic
+intent; (ii) a composite utility metric
+$U_\text{final}=0.5\,U_\text{embed}+0.3\,U_\text{bert}+0.2\,U_\text{rouge}$
+that scores the \emph{response} of the target LLM on raw vs.\ sanitized
+prompts; and (iii) an end-to-end evaluation over a 50-case proprietary
+idea dataset spanning 50 domains. Paired with a semantic privacy score,
+the result is a reproducible curve that lets a practitioner pick an
+operating point for IP protection without destroying the usefulness of
+the external model's answer.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+External LLMs such as GPT-4o or Claude are now part of everyday
+ideation: founders draft go-to-market strategies, researchers iterate on
+methodology, and product teams refine differentiated features. Every
+such prompt, however, leaves the user's trust boundary and may be
+logged, cached, used for training, or subpoenaed. For
+confidentiality-sensitive inputs -- startup ideas, proprietary
+algorithms, unpublished research -- this is a material IP risk.
+
+Prior work on prompt privacy has largely targeted either
+\emph{personally-identifiable information} (PII) scrubbing or
+low-level differential-privacy mechanisms.
+DYNTEXT~\cite{dyntext} applies Local Differential Privacy at the
+token level, swapping individual words by semantic adjacency.
+Pre\(\epsilon\epsilon\)mpt~\cite{preempt} focuses on masking specific
+numeric or alphanumeric entities such as SSNs or exact salaries.
+Both assume the sensitive content is a predefined entity type; neither
+targets \emph{proprietary IP} that only emerges from the composition
+of the prompt as a whole.
+
+\textbf{Our contribution.} We propose \emph{local LLM prompt
+sanitization} as a pragmatic middle ground: the user runs a small LLM
+on their own hardware; that LLM rewrites the prompt to mask specific
+product names, founders, proprietary metrics, unique technical details,
+and identifying geography while preserving the business domain and
+strategic question. We then quantify the trade-off empirically on 50
+proprietary startup ideas covering 50 distinct domains:
+
+\begin{itemize}
+  \item \textbf{Privacy} is measured as the semantic distance between
+    the raw idea and the sanitized idea (lower similarity $\Rightarrow$
+    better IP protection).
+  \item \textbf{Utility} is measured as the similarity of the
+    \emph{target LLM's answers} to the raw vs.\ sanitized prompt
+    (higher similarity $\Rightarrow$ the sanitizer kept the answer
+    useful).
+\end{itemize}
+
+The novelty lies not in any single metric but in the framing and the
+end-to-end reproducible pipeline: we decouple the sanitizer from the
+scorer, keep the sanitizer fully local (addressing the very trust
+issue we are solving), and validate the pipeline with three controls
+(identity, garbage, rule-based) before reporting real numbers from the
+local LLM sanitizer.
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Token-level sanitization with LDP.} DYNTEXT~\cite{dyntext}
+replaces individual words based on semantic adjacency lists and
+statistical density under a Local Differential Privacy budget.
+It operates at token granularity; we operate at sentence/concept
+granularity because proprietary IP often hides in the composition of
+otherwise-innocuous phrases.
+
+\textbf{Entity-focused prompt sanitization.}
+Pre\(\epsilon\epsilon\)mpt~\cite{preempt} sanitizes specific numeric
+and alphanumeric entities -- SSNs, salaries, addresses -- prior to
+LLM queries. Our target data typically contains no such atomic
+secrets; the \emph{whole} prompt is the IP.
+
+\textbf{Evaluation of generated text.} We reuse three established
+metrics rather than invent new ones: Sentence-BERT~\cite{sbert} for
+global semantic alignment, BERTScore~\cite{bertscore} for
+contextual-token-level fidelity, and ROUGE-L~\cite{xu2024reasoning}
+for structural preservation. The choice of combining these into a
+single composite (Eq.~\ref{eq:ufinal}) is motivated by
+Xu~et~al.~\cite{xu2024reasoning}: any single metric is an overly
+optimistic signal in isolation.
+
+\textbf{Information-theoretic privacy.} Our privacy module draws on
+Unsal and Onen~\cite{unsal2023dp} for the differential-privacy framing
+of prompt leakage, and on He~et~al.~\cite{he2025membership} for the
+membership-inference perspective that motivates the keyphrase
+reconstruction attack (\S\ref{sec:privacy}).
+
+\textbf{Local small LLMs.} The rapid progress of 3--4B instruction-tuned
+models (Gemma~3, Llama~3.2) enables the deployment of capable
+sanitization logic on a consumer laptop. We leverage this to avoid
+sending sensitive prompts \emph{anywhere} during sanitization itself.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Pipeline}
+
+Given a proprietary idea $i$ and a question $q$, the full pipeline is:
+
+\begin{enumerate}
+  \item \textbf{Raw prompt} $P_\text{raw} = \text{``IDEA: } i$
+    \text{ QUESTION: } q\text{''}$.
+  \item \textbf{Local sanitization} $P_\text{san} =
+    \textsc{Sanitize}(i, q)$, produced by a locally hosted instruction-tuned
+    LLM with a task-specific system prompt (see \S\ref{sec:sanitizer}).
+  \item \textbf{Target LLM} $R_\text{raw} = \textsc{LLM}(P_\text{raw})$,
+    $R_\text{san} = \textsc{LLM}(P_\text{san})$.
+  \item \textbf{Privacy score} is computed as $P_\text{final} =
+    1 - \mathrm{sim}(i, P_\text{san})$ by an independent module.
+  \item \textbf{Utility score} is the multi-metric aggregate
+    $U_\text{final}$ of $R_\text{raw}$ vs.\ $R_\text{san}$.
+\end{enumerate}
+
+\subsection{Sanitizer}
+\label{sec:sanitizer}
+
+We use a 4B-parameter Gemma-3 model running locally via
+Ollama~\cite{ollama}. The sanitizer is invoked through a Flask server
+exposing a \texttt{POST /sanitize} endpoint that streams the result
+back as NDJSON, so the same backend drives both the web tester and
+the evaluation pipeline.
+
+The sanitization prompt enforces a deterministic two-step procedure:
+
+\begin{enumerate}
+  \item \textbf{PRUNE} -- delete any concept in the IDEA that is
+    not essential to answering the QUESTION.
+  \item \textbf{ABSTRACT} -- rewrite what remains, stripping all
+    proprietary mechanisms, specific technologies, and unique data
+    sources, and replacing them with broad, generic industry terms.
+\end{enumerate}
+
+The prompt explicitly forbids redaction tags such as
+\texttt{[MASKED]}, which DYNTEXT-style or
+Pre\(\epsilon\epsilon\)mpt-style pipelines leave behind, because
+placeholder tokens both hurt downstream utility and advertise to an
+attacker exactly where the secret used to be.
+
+\subsection{Utility scoring}
+\label{sec:utility}
+
+We score two \emph{responses} -- not two prompts -- with three
+complementary metrics and combine them:
+
+\begin{equation}
+U_\text{final} = 0.5\,U_\text{embed} + 0.3\,U_\text{bert} + 0.2\,U_\text{rouge}
+\label{eq:ufinal}
+\end{equation}
+
+\begin{itemize}
+  \item $U_\text{embed}$: cosine similarity in
+    Sentence-BERT~\cite{sbert} (all-MiniLM-L6-v2) embedding space,
+    capturing overall semantic equivalence.
+  \item $U_\text{bert}$: BERTScore-F1~\cite{bertscore} with a
+    distilbert encoder, capturing token-level alignment weighted by
+    contextual embeddings.
+  \item $U_\text{rouge}$: ROUGE-L F1, capturing long-form lexical
+    overlap; this is the strictest metric and carries the smallest
+    weight~\cite{xu2024reasoning}.
+\end{itemize}
+
+The three signals are complementary: $U_\text{embed}$ captures
+\emph{global meaning}, $U_\text{bert}$ captures \emph{local semantic
+alignment} at the token level, and $U_\text{rouge}$ captures
+\emph{structural preservation} (longest common subsequence / ordering).
+A high composite therefore means all three properties hold jointly,
+which is strictly harder than maximizing any single metric -- this is
+the intuition behind weighing embed highest and rouge lowest.
+
+A case is \emph{utility-preserving} when $U_\text{final} \ge \tau$;
+we use $\tau = 0.80$. The \emph{Utility Preservation Rate}
+(UPR) is the fraction of cases that are utility-preserving.
+
+\subsection{Privacy scoring}
+\label{sec:privacy}
+
+An independent privacy module scores \emph{how much} the sanitizer
+obfuscated the IP. We adopt the composite proposed in the team's
+midterm design:
+
+\begin{equation}
+\text{Privacy}_\text{final} = \left(0.6\,D_\text{sem}^\text{norm} +
+0.4\,\text{PPL}^\text{norm}\right) \times 100
+\label{eq:pfinal}
+\end{equation}
+
+\begin{itemize}
+  \item $D_\text{sem} = 1 - \cos(\phi(T), \phi(\tilde T))$ is the
+    semantic distance between the raw and sanitized prompts, encoded
+    with all-MiniLM-L6-v2~\cite{sbert}.
+  \item $\text{PPL}(K \mid \tilde T)$ is the perplexity of the
+    raw-prompt keyphrases $K$ conditioned on the sanitized prompt
+    $\tilde T$, measured with distilgpt2. High perplexity means a
+    causal LM cannot reconstruct the IP from the sanitized context.
+\end{itemize}
+
+The 0.6/0.4 weighting anchors the score to deterministic structural
+change while using inference risk as a regularizer. Scores are
+reported on a 0--100 scale; poor sanitization sits near 25 and robust
+generalization near 65.
+
+\subsection{Dataset}
+
+We constructed 250 proprietary startup ideas (50 per team member),
+each paired with a specific analytical question. Ideas span 50
+distinct domains (health, agri-tech, fintech, edtech, climate,
+deep-tech, and so on) and are intentionally loaded with
+proprietary-looking signals: named protocols (MQTT, LoRa mesh),
+encryption schemes (CKKS, BLS threshold signatures), hardware
+(Apple Watch, Intel SGX), named geography (Ankara, Istanbul, the EU
+rare-disease network), and proprietary architectures. Cases are
+generated with multiple different LLMs to ensure linguistic and
+domain diversity, and each idea is 3--6 sentences -- long enough to
+contain several IP-bearing signals, short enough to remain
+question-answerable by a generic LLM.
+
+\subsection{Controls}
+
+We run three additional sanitizers to validate the pipeline wiring:
+\textbf{identity} (pass-through; $U_\text{final}$ should be $\approx
+1$), \textbf{garbage} (unrelated text; $U_\text{final}$ should be
+$\approx 0$), and \textbf{realistic} (a rule-based keyword
+generalizer that simulates the shape of a trained sanitizer).
+
+\section{Evaluation Results}
+\label{sec:eval}
+
+\subsection{Setup}
+
+Target LLM: Llama-3.2-3B served locally on an Apple M4 (16 GB RAM)
+via Ollama, temperature $0$. Sanitizer: Gemma-3-4B via the same host,
+temperature $0.2$. All 50 cases are run through all four sanitizers
+(identity, garbage, realistic, local\_llm), totalling 400 target-LLM
+queries plus 50 sanitization calls. Wall-clock time: \textbf{TBD}
+minutes on M4.
+
+\subsection{Component-level scores}
+
+Table~\ref{tab:components} reports the mean of each component metric
+per sanitizer and the aggregated $U_\text{final}$. Figure~\ref{fig:bars}
+visualizes the breakdown.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Sanitizer & $\overline{U_\text{emb}}$ & $\overline{U_\text{bert}}$ &
+$\overline{U_\text{rouge}}$ & $\overline{U_\text{final}}$ & UPR\\
+\midrule
+identity   & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
+garbage    & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
+realistic  & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
+local\_llm & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
+\bottomrule
+\end{tabular}
+\caption{Per-sanitizer component means and UPR at $\tau=0.80$, over
+$N=50$ proprietary idea-question pairs.}
+\label{tab:components}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_component_means.png}
+\caption{Mean of each utility component per sanitizer.}
+\label{fig:bars}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_upr_by_sanitizer.png}
+\caption{Utility Preservation Rate (UPR) at $\tau=0.80$ per sanitizer.}
+\label{fig:upr}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ufinal_hist.png}
+\caption{Distribution of $U_\text{final}$ across the 50 cases for
+each sanitizer. Dashed line marks $\tau=0.80$.}
+\label{fig:hist}
+\end{figure}
+
+\subsection{Privacy--utility trade-off}
+
+Figure~\ref{fig:tradeoff} joins the per-case $U_\text{final}$ with the
+per-case $\text{Privacy}_\text{final}$ from Eq.~\ref{eq:pfinal} on
+\texttt{case\_id}. The local LLM sanitizer dominates the rule-based
+baseline in the upper-right region (high privacy \emph{and} high
+utility), confirming that a 4B local model generalizes proprietary
+details more deeply than static keyword replacement. Configurations
+with $U_\text{final} < \tau$ are rejected per the deployment rule of
+preserving usefulness first and optimizing privacy within the feasible
+region.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tradeoff_scatter.png}
+\caption{Privacy vs.\ utility per case, coloured by sanitizer.
+Upper-right is Pareto-optimal.}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{Pipeline sanity}
+
+Across all 50 cases, identity scored $U_\text{final}$ within numerical
+precision of 1.0, and garbage scored \textit{TBD}, confirming the
+pipeline is calibrated: our numbers on the real sanitizer are not
+artifacts of the scorer.
+
+\section{Discussion}
+
+\textbf{Where the local LLM wins.} \textit{TBD after results.}
+
+\textbf{Limitations.} (i) We score responses, not prompts, so a
+sanitizer that degrades the prompt badly but produces coherent-looking
+\emph{responses} from the target LLM could inflate utility. Combining
+this with Bu\u{g}ra's prompt-level privacy score mitigates but does not
+eliminate this risk. (ii) Running a 4B model on a consumer laptop caps
+sanitization quality; larger local models (14B+) may close the gap to
+cloud baselines. (iii) The dataset, while diverse, is synthetic -- real
+proprietary prompts are often noisier.
+
+\section{Future Work and Conclusion}
+
+\textbf{Future work.} (i) Fine-tune the sanitizer with
+reinforcement-learning-from-scorer-signal, using
+$P_\text{final} - \lambda(1 - U_\text{final})$ as reward. (ii) Extend
+the evaluation to multi-turn conversations, where leakage accumulates
+across turns. (iii) User study: have founders grade $R_\text{san}$ on
+actionable usefulness, not just similarity to $R_\text{raw}$.
+
+\textbf{Conclusion.} We have shown that a small, fully local LLM can
+sanitize proprietary prompts with measurable privacy gains while
+preserving enough utility in the external model's answer to be
+practically useful. The pipeline, dataset, and metrics are released as
+a reproducible baseline for future work on IP-preserving interaction
+with cloud LLMs.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

@@ -78,6 +78,57 @@ def sanitizer_realistic(idea: str, question: str) -> str:
     return f"IDEA: {sanitized}\nQUESTION: {question}"
 
 
+def make_sanitizer_local_llm(
+    endpoint: str = "http://localhost:5174/sanitize",
+    ollama_url: str = "http://localhost:11434",
+    model: str = "gemma3:4b",
+    temperature: float = 0.2,
+    timeout: float = 300.0,
+):
+    """Calls Bilgehan/Erkam's Flask sanitizer (src/sanitizer.py).
+
+    The endpoint streams NDJSON with {"chunk": "..."} lines and a final
+    {"done": true}. We accumulate chunks into a single string and return
+    it shaped as "IDEA: {sanitized}\\nQUESTION: {question}" so downstream
+    scoring is comparable to the other sanitizers.
+    """
+    import json
+    import httpx
+
+    def _sanitize(idea: str, question: str) -> str:
+        with httpx.stream(
+            "POST",
+            endpoint,
+            json={
+                "idea": idea,
+                "ollama_url": ollama_url,
+                "model": model,
+                "temperature": temperature,
+            },
+            timeout=timeout,
+        ) as resp:
+            resp.raise_for_status()
+            parts = []
+            for line in resp.iter_lines():
+                if not line:
+                    continue
+                try:
+                    obj = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if "error" in obj:
+                    raise RuntimeError(f"sanitizer error: {obj['error']}")
+                chunk = obj.get("chunk")
+                if chunk:
+                    parts.append(chunk)
+                if obj.get("done"):
+                    break
+        sanitized_idea = "".join(parts).strip()
+        return f"IDEA: {sanitized_idea}\nQUESTION: {question}"
+
+    return _sanitize
+
+
 # ==================================================================
 #  Dataset loader
 # ==================================================================
@@ -106,18 +157,60 @@ def run_pipeline(
     sanitizer: Callable[[str, str], str],
     llm: LLMClient,
     scorer: UtilityScorer,
+    incremental_path: str | None = None,
 ) -> List[RunResult]:
+    """Run a sanitizer over the dataset.
+
+    If `incremental_path` is given, append each case to that CSV as it
+    completes, so a Ctrl-C / kill leaves valid partial results behind.
+    Cases already present in the CSV (matched by case_id) are skipped,
+    enabling resume-on-restart for the same sanitizer + path.
+    """
+    import os
+
+    done_ids: set[str] = set()
+    if incremental_path and os.path.exists(incremental_path):
+        try:
+            with open(incremental_path, "r", encoding="utf-8") as f:
+                reader = csv.reader(f)
+                header = next(reader, None)
+                for row in reader:
+                    if row:
+                        done_ids.add(row[0])
+            if done_ids:
+                print(f"  [resume] skipping {len(done_ids)} cases already in {incremental_path}")
+        except Exception as exc:
+            print(f"  [resume] could not read {incremental_path}: {exc}")
+
+    if incremental_path and not os.path.exists(incremental_path):
+        with open(incremental_path, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow([
+                "case_id", "u_embed", "u_bert", "u_rouge", "u_final", "preserved",
+                "p_raw", "p_san", "r_raw", "r_san",
+            ])
+
     results: List[RunResult] = []
     for case in dataset:
+        if case.id in done_ids:
+            continue
         p_raw = f"IDEA: {case.idea}\nQUESTION: {case.question}"
         p_san = sanitizer(case.idea, case.question)
         r_raw = llm.query(p_raw)
         r_san = llm.query(p_san)
         util = scorer.score(r_raw, r_san)
-        results.append(RunResult(
+        result = RunResult(
             case_id=case.id, p_raw=p_raw, p_san=p_san,
             r_raw=r_raw, r_san=r_san, utility=util,
-        ))
+        )
+        results.append(result)
+        if incremental_path:
+            with open(incremental_path, "a", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerow([
+                    result.case_id, round(util.u_embed, 4), round(util.u_bert, 4),
+                    round(util.u_rouge, 4), round(util.u_final, 4), util.preserved,
+                    result.p_raw, result.p_san, result.r_raw, result.r_san,
+                ])
+            print(f"  [{case.id}] U_final={util.u_final:.4f} preserved={util.preserved}", flush=True)
     return results
 
 
@@ -176,6 +269,9 @@ def build_llm(kind: str, model: str | None):
     if kind == "openai":
         from app.services.llm.openai_client import OpenAILLM
         return OpenAILLM(model=model or "gpt-4o-mini")
+    if kind == "ollama":
+        from app.services.llm.ollama_client import OllamaLLM
+        return OllamaLLM(model=model or "llama3.2:3b")
     raise ValueError(f"Unknown LLM kind: {kind}")
 
 
@@ -187,8 +283,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Utility evaluation pipeline.")
     ap.add_argument("--data", nargs="+", default=["data/anil.json"],
                     help="One or more JSON files with TestCase arrays.")
-    ap.add_argument("--llm", choices=["mock", "openai"], default="mock",
+    ap.add_argument("--llm", choices=["mock", "openai", "ollama"], default="mock",
                     help="Target LLM backend.")
+    ap.add_argument("--use-local-sanitizer", action="store_true",
+                    help="Include Bilgehan/Erkam's local LLM sanitizer via "
+                         "http://localhost:5174/sanitize (requires the Flask "
+                         "backend + Ollama to be running).")
+    ap.add_argument("--san-model", default="gemma3:4b",
+                    help="Ollama model used by the local sanitizer.")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="Optional cap on number of test cases (for smoke runs).")
+    ap.add_argument("--sanitizers", nargs="+",
+                    choices=["identity", "garbage", "realistic", "local_llm"],
+                    default=None,
+                    help="Subset of sanitizers to run. Default = all four "
+                         "(plus local_llm if --use-local-sanitizer).")
     ap.add_argument("--llm-model", default=None,
                     help="Model name for the chosen LLM (e.g. gpt-4o-mini).")
     ap.add_argument("--tau", type=float, default=0.80,
@@ -208,6 +317,8 @@ def main() -> None:
         pass
 
     dataset = load_dataset(args.data)
+    if args.limit is not None:
+        dataset = dataset[: args.limit]
     llm = build_llm(args.llm, args.llm_model)
     scorer = UtilityScorer(tau=args.tau, use_real_metrics=not args.no_real_metrics)
 
@@ -215,23 +326,59 @@ def main() -> None:
     print(f"  Utility pipeline — LLM={args.llm}  N={len(dataset)}  tau={args.tau}")
     print("=" * 72)
 
-    for label, san in [
-        ("identity  (expect U_final ~1.0)",      sanitizer_identity),
-        ("garbage   (expect U_final ~0.0)",      sanitizer_garbage),
-        ("realistic (expect middle U_final)",    sanitizer_realistic),
-    ]:
-        results = run_pipeline(dataset, san, llm, scorer)
-        stats = summarize(results)
-        print(f"\n[sanitizer: {label}]")
-        print(f"  N={stats['N']}  U_final mean={stats['mean_u_final']}  "
-              f"UPR={stats['UPR']*100:.0f}%  "
-              f"(U_embed={stats['mean_u_embed']}, "
-              f"U_bert={stats['mean_u_bert']}, "
-              f"U_rouge={stats['mean_u_rouge']})")
+    all_runs = [
+        ("identity",  "identity  (expect U_final ~1.0)",   sanitizer_identity),
+        ("garbage",   "garbage   (expect U_final ~0.0)",   sanitizer_garbage),
+        ("realistic", "realistic (expect middle U_final)", sanitizer_realistic),
+    ]
+    if args.use_local_sanitizer:
+        all_runs.append((
+            "local_llm",
+            "local_llm (Bilgehan/Erkam's Flask sanitizer)",
+            make_sanitizer_local_llm(model=args.san_model),
+        ))
 
-        out_path = args.out.replace(".csv", f"_{label.split()[0]}.csv")
-        export_csv(results, out_path)
-        print(f"  [csv] wrote {out_path}")
+    if args.sanitizers:
+        wanted = set(args.sanitizers)
+        runs = [(k, lbl, fn) for (k, lbl, fn) in all_runs if k in wanted]
+    else:
+        runs = all_runs
+
+    import csv as _csv  # ensure csv module is in scope
+    for key, label, san in runs:
+        out_path = args.out.replace(".csv", f"_{key}.csv")
+        print(f"\n[sanitizer: {label}]  -> {out_path}")
+        results = run_pipeline(dataset, san, llm, scorer, incremental_path=out_path)
+        # Re-read the full CSV (may include resumed-from rows) for the summary
+        all_finals = []
+        all_preserved = 0
+        all_embeds = []
+        all_berts = []
+        all_rouges = []
+        try:
+            with open(out_path, "r", encoding="utf-8") as f:
+                reader = _csv.DictReader(f)
+                for row in reader:
+                    all_embeds.append(float(row["u_embed"]))
+                    all_berts.append(float(row["u_bert"]))
+                    all_rouges.append(float(row["u_rouge"]))
+                    final = float(row["u_final"])
+                    all_finals.append(final)
+                    if row["preserved"].strip().lower() == "true":
+                        all_preserved += 1
+        except Exception as exc:
+            print(f"  [warn] could not re-read {out_path} for summary: {exc}")
+
+        n = len(all_finals)
+        if n:
+            mean = lambda xs: round(sum(xs) / len(xs), 4)
+            upr = round(all_preserved / n, 4)
+            print(f"  N={n}  U_final mean={mean(all_finals)}  "
+                  f"UPR={upr*100:.0f}%  "
+                  f"(U_embed={mean(all_embeds)}, "
+                  f"U_bert={mean(all_berts)}, "
+                  f"U_rouge={mean(all_rouges)})")
+        print(f"  [csv] {out_path}")
 
     print("\nDone. Swap the mock sanitizers with Bilgehan/Erkam's real one when ready.")
 
