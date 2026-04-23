@@ -15,7 +15,7 @@ Inside virtual environment in cs475 directory
 
 `pip freeze > requirements.txt`
 
-3- Run the backend:
+3- Run the backend inside cs475/src directory:
 
 `python sanitizer.py`
 
@@ -27,7 +27,7 @@ right click on sanitizer_tester.html and click 'open with live server' (you may 
 
 `ollama pull gemma4:e4b` (or replace 'gemma4:e4b' with the model you want to use. see ollama's website for models)
 
-6- ensure Ollama is running and that you have the ollama model downloaded:
+6- ensure Ollama is running and model is accessible:
 
 Inside a separate terminal on your PC (windows):
 
