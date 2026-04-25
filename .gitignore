@@ -24,7 +24,7 @@ utility_results*.csv
 benchmark_results.csv
 benchmark_report.md
 tradeoff_graph.png
-results/
+#results/
 logs/
 *.log
 
