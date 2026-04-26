@@ -22,7 +22,7 @@ Usage examples:
   python scripts/sanitize_dataset.py --file data/anil.json
 
   # Pre-select both file and model (fully non-interactive)
-  python scripts/sanitize_dataset.py --file data/anil.json --model gemma3:4b
+  python scripts/sanitize_dataset.py --file data/anil.json --model gemma4:e4b
 
   # List available data files and exit
   python scripts/sanitize_dataset.py --list-files
