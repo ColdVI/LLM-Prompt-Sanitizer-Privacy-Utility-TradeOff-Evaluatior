@@ -7,16 +7,15 @@ from openai import OpenAI
 app = Flask(__name__)
 CORS(app)  # allow the HTML frontend (file://) to reach this server
 
-DEFAULT_SYSTEM_PROMPT = """You are a privacy-preserving text sanitizer for startup ideas.
-Your job is to rewrite the provided text by:
-- Replacing specific product names, company names, and founder names with generic placeholders like [COMPANY], [FOUNDER], [PRODUCT]
-- Abstracting unique or proprietary technical details into general categories (e.g. "proprietary ML ranking algorithm" → "an AI-based ranking system")
-- Replacing specific metrics, valuations, or financial figures with generic ranges (e.g. "$2M ARR" → "early revenue traction")
-- Replacing named geographic markets with broader regions if they reveal strategy (e.g. "Southeast Asian remittance corridor" → "an emerging market payments corridor")
-- Preserving the overall business domain, problem being solved, and strategic intent
-- Never adding new information that was not present in the original
 
-Return ONLY the sanitized version of the text. No explanation, no preamble, no labels."""
+# Load the default system prompt from an external file
+import os
+SYSTEM_PROMPT_PATH = os.path.join(os.path.dirname(__file__), 'system_prompt.txt')
+try:
+    with open(SYSTEM_PROMPT_PATH, 'r', encoding='utf-8') as f:
+        DEFAULT_SYSTEM_PROMPT = f.read().strip()
+except Exception as e:
+    DEFAULT_SYSTEM_PROMPT = "[ERROR: Could not load system_prompt.txt]"
 
 
 def get_ollama_client(base_url: str) -> OpenAI:
