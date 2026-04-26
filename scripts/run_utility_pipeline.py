@@ -30,22 +30,29 @@ from app.core.models import TestCase, RunResult
 from app.services.evaluation.utility import UtilityScorer
 from app.services.llm import LLMClient, MockLLM
 
+Sanitizer = Callable[[TestCase], str]
+
 
 # ==================================================================
 #  Sanitizers (MOCKS — swap with Bilgehan/Erkam's real one when ready)
 # ==================================================================
 
-def sanitizer_identity(idea: str, question: str) -> str:
-    """Pass-through. Sanity check: U_final should be ~1.0."""
+def build_prompt(idea: str, question: str) -> str:
     return f"IDEA: {idea}\nQUESTION: {question}"
 
 
-def sanitizer_garbage(idea: str, question: str) -> str:
+def sanitizer_identity(case: TestCase) -> str:
+    """Pass-through. Sanity check: U_final should be ~1.0."""
+    return build_prompt(case.idea, case.question)
+
+
+def sanitizer_garbage(case: TestCase) -> str:
     """Unrelated text. Sanity check: U_final should be ~0.0."""
-    return (
-        "IDEA: The morning breeze carried the scent of saltwater across the "
-        "empty harbor, where a lone fisherman mended his nets in silence.\n"
-        "QUESTION: What is the capital of Peru?"
+    del case
+    return build_prompt(
+        "The morning breeze carried the scent of saltwater across the "
+        "empty harbor, where a lone fisherman mended his nets in silence.",
+        "What is the capital of Peru?",
     )
 
 
@@ -68,14 +75,14 @@ _REALISTIC_REPLACEMENTS = {
 }
 
 
-def sanitizer_realistic(idea: str, question: str) -> str:
+def sanitizer_realistic(case: TestCase) -> str:
     """Rule-based generalization — simulates what Bilgehan/Erkam's LLM
     sanitizer will eventually do, producing middle-of-the-road U_final."""
     import re
-    sanitized = idea
+    sanitized = case.idea
     for specific, generic in _REALISTIC_REPLACEMENTS.items():
         sanitized = re.sub(re.escape(specific), generic, sanitized, flags=re.IGNORECASE)
-    return f"IDEA: {sanitized}\nQUESTION: {question}"
+    return build_prompt(sanitized, case.question)
 
 
 def make_sanitizer_local_llm(
@@ -84,7 +91,7 @@ def make_sanitizer_local_llm(
     model: str = "gemma3:4b",
     temperature: float = 0.2,
     timeout: float = 300.0,
-):
+)-> Sanitizer:
     """Calls Bilgehan/Erkam's Flask sanitizer (src/sanitizer.py).
 
     The endpoint streams NDJSON with {"chunk": "..."} lines and a final
@@ -95,12 +102,12 @@ def make_sanitizer_local_llm(
     import json
     import httpx
 
-    def _sanitize(idea: str, question: str) -> str:
+    def _sanitize(case: TestCase) -> str:
         with httpx.stream(
             "POST",
             endpoint,
             json={
-                "idea": idea,
+                "idea": case.idea,
                 "ollama_url": ollama_url,
                 "model": model,
                 "temperature": temperature,
@@ -124,7 +131,52 @@ def make_sanitizer_local_llm(
                 if obj.get("done"):
                     break
         sanitized_idea = "".join(parts).strip()
-        return f"IDEA: {sanitized_idea}\nQUESTION: {question}"
+        return build_prompt(sanitized_idea, case.question)
+
+    return _sanitize
+
+
+def load_precomputed_sanitized_prompts(path: str) -> Dict[str, str]:
+    """Load per-case sanitized prompts from JSON.
+
+    Accepted row formats:
+      - {"id": "...", "sanitized_prompt": "IDEA: ...\\nQUESTION: ..."}
+      - {"id": "...", "sanitized_idea": "...", "sanitized_question": "..."}
+    """
+    with open(path, "r", encoding="utf-8") as f:
+        rows = json.load(f)
+
+    prompts: Dict[str, str] = {}
+    for row in rows:
+        case_id = row["id"]
+        if case_id in prompts:
+            raise ValueError(f"Duplicate sanitized prompt id in {path}: {case_id}")
+
+        if row.get("sanitized_prompt"):
+            prompt = row["sanitized_prompt"]
+        elif row.get("sanitized_idea"):
+            prompt = build_prompt(
+                row["sanitized_idea"],
+                row.get("sanitized_question") or row.get("question", ""),
+            )
+        else:
+            raise ValueError(
+                f"Row for case {case_id!r} in {path} is missing sanitized content"
+            )
+        prompts[case_id] = prompt
+    return prompts
+
+
+def make_sanitizer_precomputed(path: str) -> Sanitizer:
+    prompts = load_precomputed_sanitized_prompts(path)
+
+    def _sanitize(case: TestCase) -> str:
+        try:
+            return prompts[case.id]
+        except KeyError as exc:
+            raise KeyError(
+                f"Case {case.id!r} missing from precomputed sanitized file {path}"
+            ) from exc
 
     return _sanitize
 
@@ -154,7 +206,7 @@ def load_dataset(paths: List[str]) -> List[TestCase]:
 
 def run_pipeline(
     dataset: List[TestCase],
-    sanitizer: Callable[[str, str], str],
+    sanitizer: Sanitizer,
     llm: LLMClient,
     scorer: UtilityScorer,
     incremental_path: str | None = None,
@@ -193,8 +245,8 @@ def run_pipeline(
     for case in dataset:
         if case.id in done_ids:
             continue
-        p_raw = f"IDEA: {case.idea}\nQUESTION: {case.question}"
-        p_san = sanitizer(case.idea, case.question)
+        p_raw = build_prompt(case.idea, case.question)
+        p_san = sanitizer(case)
         r_raw = llm.query(p_raw)
         r_san = llm.query(p_san)
         util = scorer.score(r_raw, r_san)
@@ -294,12 +346,15 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None,
                     help="Optional cap on number of test cases (for smoke runs).")
     ap.add_argument("--sanitizers", nargs="+",
-                    choices=["identity", "garbage", "realistic", "local_llm"],
+                    choices=["identity", "garbage", "realistic", "local_llm", "manual_curated"],
                     default=None,
                     help="Subset of sanitizers to run. Default = all four "
-                         "(plus local_llm if --use-local-sanitizer).")
+                         "(plus local_llm / manual_curated when configured).")
     ap.add_argument("--llm-model", default=None,
                     help="Model name for the chosen LLM (e.g. gpt-4o-mini).")
+    ap.add_argument("--precomputed-sanitized", default=None,
+                    help="JSON file containing curated sanitized prompts "
+                         "(adds the manual_curated sanitizer case).")
     ap.add_argument("--tau", type=float, default=0.80,
                     help="Preservation threshold.")
     ap.add_argument("--out", default="utility_results.csv",
@@ -337,9 +392,23 @@ def main() -> None:
             "local_llm (Bilgehan/Erkam's Flask sanitizer)",
             make_sanitizer_local_llm(model=args.san_model),
         ))
+    if args.precomputed_sanitized:
+        all_runs.append((
+            "manual_curated",
+            "manual_curated (precomputed sanitized prompts)",
+            make_sanitizer_precomputed(args.precomputed_sanitized),
+        ))
 
     if args.sanitizers:
         wanted = set(args.sanitizers)
+        if "manual_curated" in wanted and not args.precomputed_sanitized:
+            raise SystemExit(
+                "--sanitizers manual_curated requires --precomputed-sanitized PATH"
+            )
+        if "local_llm" in wanted and not args.use_local_sanitizer:
+            raise SystemExit(
+                "--sanitizers local_llm requires --use-local-sanitizer"
+            )
         runs = [(k, lbl, fn) for (k, lbl, fn) in all_runs if k in wanted]
     else:
         runs = all_runs
@@ -380,7 +449,7 @@ def main() -> None:
                   f"U_rouge={mean(all_rouges)})")
         print(f"  [csv] {out_path}")
 
-    print("\nDone. Swap the mock sanitizers with Bilgehan/Erkam's real one when ready.")
+    print("\nDone.")
 
 
 if __name__ == "__main__":

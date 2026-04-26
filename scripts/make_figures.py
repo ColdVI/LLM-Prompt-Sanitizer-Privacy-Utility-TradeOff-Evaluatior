@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
-DEFAULT_SANITIZERS = ["identity", "garbage", "realistic", "local_llm"]
+DEFAULT_SANITIZERS = ["identity", "garbage", "realistic", "local_llm", "manual_curated"]
 
 
 def load_utility_csvs(results_dir: Path, sanitizers: list[str]) -> pd.DataFrame:
@@ -106,8 +106,18 @@ def plot_tau_sensitivity(df: pd.DataFrame, out: Path) -> None:
     """Line chart: UPR vs tau for each sanitizer, excluding garbage (always 0)."""
     taus = [round(t, 2) for t in [i / 100 for i in range(50, 96, 5)]]
     sanitizers = [s for s in df["sanitizer"].unique() if s != "garbage"]
-    colors = {"identity": "tab:green", "realistic": "tab:blue", "local_llm": "tab:orange"}
-    markers = {"identity": "o", "realistic": "s", "local_llm": "^"}
+    colors = {
+        "identity": "tab:green",
+        "realistic": "tab:blue",
+        "local_llm": "tab:orange",
+        "manual_curated": "tab:red",
+    }
+    markers = {
+        "identity": "o",
+        "realistic": "s",
+        "local_llm": "^",
+        "manual_curated": "D",
+    }
 
     fig, ax = plt.subplots(figsize=(7, 4))
     for san in sanitizers:

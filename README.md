@@ -135,6 +135,35 @@ python scripts/run_utility_pipeline.py --data data/anil.json \
 
 Output: `results/utility_results_{identity,garbage,realistic,local_llm}.csv`.
 
+### 4a. Merge the full 250-case dataset
+
+```bash
+python3 scripts/prepare_merged_dataset.py
+```
+
+This writes `data/merged.json` from the source datasets currently present in
+`data/`.
+
+### 4b. Add a curated fifth sanitizer case
+
+If you want a deterministic human-authored/API-like baseline instead of the
+local Flask sanitizer, first generate curated sanitized prompts:
+
+```bash
+python3 scripts/generate_manual_curated_dataset.py
+```
+
+Then include them in the evaluation run:
+
+```bash
+python3 scripts/run_utility_pipeline.py \
+    --data data/merged.json \
+    --llm mock \
+    --precomputed-sanitized data/merged_manual_curated.json \
+    --sanitizers identity garbage realistic manual_curated \
+    --out results/utility_results.csv
+```
+
 ### 5. Generate report figures
 
 ```bash

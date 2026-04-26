@@ -1,0 +1,302 @@
+[
+  {
+    "id": "gen-001",
+    "idea": "We are building a subscription meal platform for dialysis patients that combines lab values, wearable hydration signals, and grocery inventory from partner supermarkets. Our recommendation engine adjusts sodium, potassium, and fluid targets daily and turns the output into prefilled carts inside a white-labeled clinic app. We plan to license the system to nephrology groups and take a small fulfillment fee on each basket.",
+    "question": "How should we scale the supplier integrations and delivery logistics without weakening the clinical trust that makes the product valuable?",
+    "domain": "health-food"
+  },
+  {
+    "id": "gen-002",
+    "idea": "We are creating a greenhouse monitoring network for tomato growers that combines low-cost leaf cameras, humidity probes, and thermal sensors on each row. Our model predicts mildew outbreaks up to five days earlier than manual scouting and automatically recommends precise ventilation and spraying schedules. The business model is hardware leasing plus a seasonal analytics subscription for export-focused farms.",
+    "question": "What is the best go-to-market strategy for large greenhouse operators that already use basic climate-control software but do not trust new AI vendors?",
+    "domain": "agriculture"
+  },
+  {
+    "id": "gen-003",
+    "idea": "We are launching an invoice-factoring platform for small textile exporters that pulls shipment milestones from freight forwarders and payment history from ERP systems. Our underwriting model prices short-term advances based on buyer reliability, seasonal order volatility, and production delays at the factory level. We earn revenue through a financing spread and a premium dashboard for treasury teams.",
+    "question": "How should we price risk for exporters with strong customers but very uneven seasonal cash flow so that we avoid attracting only the weakest applicants?",
+    "domain": "fintech"
+  },
+  {
+    "id": "gen-004",
+    "idea": "We are building an adaptive English tutor for vocational high schools that uses speech analysis, quiz history, and assignment pacing to tailor each lesson. The system focuses on hospitality, logistics, and manufacturing vocabulary instead of generic language exercises so schools can align it with job placement goals. We will sell annual licenses to private school networks and employer-sponsored training programs.",
+    "question": "How do we validate the learning gains well enough to convince school administrators and employer partners to renew after the first year?",
+    "domain": "edtech"
+  },
+  {
+    "id": "gen-005",
+    "idea": "We are creating a methane-monitoring service for landfills and oil facilities using fixed infrared cameras, drone flyovers, and weather-aware dispersion models. Our detection pipeline estimates both the leak location and the likely economic value of fixing it, which lets operators prioritize repairs by payback period. We charge annual monitoring contracts with premium incident reporting for regulators and insurers.",
+    "question": "How do we position the product to customers who care about cost savings first and climate reporting second without weakening the credibility of our environmental claims?",
+    "domain": "climate"
+  },
+  {
+    "id": "gen-006",
+    "idea": "We are building a zero-trust access layer for factory control networks that replaces shared administrator passwords with session-bound approvals and command recording. Our gateway inspects each action against plant-specific safety rules and blocks risky sequences before they reach the PLC or HMI. The offering is sold as an appliance plus an annual policy-management subscription.",
+    "question": "How do we convince conservative plant operators that adding a security broker improves privacy and resilience instead of creating a new single point of failure?",
+    "domain": "cybersecurity"
+  },
+  {
+    "id": "gen-007",
+    "idea": "We are designing a peptide-discovery platform for chronic wound care using protein language models and a high-throughput wet-lab screen. The system searches for sequences that suppress infection while accelerating tissue regeneration under diabetic wound conditions. We plan to license promising candidates to medical-device manufacturers after early animal validation.",
+    "question": "What partnership structure gives us enough funding for validation while preserving leverage if the first candidates show strong preclinical results?",
+    "domain": "biotech"
+  },
+  {
+    "id": "gen-008",
+    "idea": "We are building a digital-twin platform for precast concrete factories that tracks molds, curing rooms, and truck loading in real time. Our scheduling engine reduces idle time by predicting which product mix will block downstream resources several hours before a human planner notices. Revenue comes from a setup fee plus a per-line annual software subscription.",
+    "question": "How should we scale implementation across multiple plants when each factory has different legacy machines and almost no standardized data interfaces?",
+    "domain": "construction"
+  },
+  {
+    "id": "gen-009",
+    "idea": "We are creating a shelf-pricing optimizer for pharmacy chains that combines competitor price scraping, supplier rebates, and local inventory aging. The model recommends price changes at the SKU and store level while protecting mandatory margin floors and reimbursement constraints. We charge a percentage of measured gross-profit improvement above a baseline.",
+    "question": "How do we defend the value of our recommendations to retail customers who are skeptical of attribution claims from software vendors?",
+    "domain": "retail"
+  },
+  {
+    "id": "gen-010",
+    "idea": "We are building a charging orchestration platform for electric delivery fleets that schedules each vehicle across depot chargers, public chargers, and route-level battery buffers. Our optimizer factors in electricity tariffs, route urgency, battery health, and driver break windows to reduce both downtime and energy cost. We sell the system to courier fleets as software with optional depot consulting.",
+    "question": "How do we structure the go-to-market plan for fleet operators that are interested in electrification but fear disruptions during the transition period?",
+    "domain": "mobility"
+  },
+  {
+    "id": "gen-011",
+    "idea": "We are creating a contract-review assistant for procurement teams that extracts obligations, penalty clauses, and auto-renewal terms from vendor agreements. The proprietary layer maps each clause to the buyer's internal playbook and flags deviations in plain language for non-lawyer operators. We will charge per seat with a higher-priced workflow tier for enterprise legal departments.",
+    "question": "How do we handle customer privacy concerns when procurement teams want the speed of cloud processing but legal departments want all documents to remain on-premise?",
+    "domain": "legaltech"
+  },
+  {
+    "id": "gen-012",
+    "idea": "We are developing an injury-risk platform for professional football clubs using GPS vests, force-plate tests, and sleep-recovery metrics from athlete wearables. The model predicts soft-tissue injury probability and recommends modified training loads for each player before the next session. Revenue comes from club subscriptions and optional analyst support during the season.",
+    "question": "How do we prove customer value when coaches may blame any missed result on reduced training intensity suggested by the model?",
+    "domain": "sports"
+  },
+  {
+    "id": "gen-013",
+    "idea": "We are launching a rooftop solar financing marketplace for small manufacturers that do not want to manage installer bidding and energy modeling themselves. Our platform bundles remote site assessment, installer matching, and performance-backed financing offers into one workflow for factory owners. We earn fees from the financing partner and the selected installer on each closed project.",
+    "question": "What is the best customer acquisition channel for owners of small factories who rarely search for energy software but respond strongly to peer recommendations?",
+    "domain": "energy"
+  },
+  {
+    "id": "gen-014",
+    "idea": "We are building a dynamic cargo-insurance engine for freight brokers that updates pricing as shipment conditions change during transit. The model uses route risk, cargo type, driver behavior, and real-time weather exposure to price endorsements at the container or truck level. We plan to sell through brokers rather than directly to shippers.",
+    "question": "How do we gain distribution with brokers who already have preferred insurers and see new underwriting tools as extra operational friction?",
+    "domain": "insuretech"
+  },
+  {
+    "id": "gen-015",
+    "idea": "We are creating a hiring simulator for call centers that scores applicants through realistic voice scenarios instead of static questionnaires. The platform measures spoken clarity, objection handling, empathy, and screen-navigation speed inside a timed workflow that resembles the real job. We charge per candidate assessment and offer benchmarking against peer employers in the same sector.",
+    "question": "How do we prevent adverse selection from customers who only want to automate hiring decisions but will not invest in validating fairness and job fit over time?",
+    "domain": "hrtech"
+  },
+  {
+    "id": "gen-016",
+    "idea": "We are building an apartment-retrofit scoring engine for property managers that estimates insulation, boiler, and heat-pump upgrades by building block rather than unit by unit. The model combines utility bills, construction age, facade geometry, and neighborhood climate to rank projects by payback and carbon reduction. Revenue comes from software subscriptions plus referral fees from retrofit contractors.",
+    "question": "How do we turn the product into a repeatable go-to-market motion when each property portfolio has different data quality and different capital budgeting cycles?",
+    "domain": "proptech"
+  },
+  {
+    "id": "gen-017",
+    "idea": "We are developing a live-ops balancing engine for mobile strategy games that predicts when an in-game economy is heading toward inflation or player fatigue. The system simulates how event rewards, item sinks, and matchmaking changes will alter retention over the next two weeks before designers publish the update. We sell it as a subscription to mid-size studios with optional consulting for major launches.",
+    "question": "How do we position the product to game studios that value creative control and may see data-driven balancing as a threat to designer autonomy?",
+    "domain": "gaming"
+  },
+  {
+    "id": "gen-018",
+    "idea": "We are building a cold-chain route planner for independent pharmacies that deliver specialty medications to patients at home. Our platform combines fridge-capacity forecasts, courier routing, and patient delivery windows to reduce temperature excursions on high-value therapies. We charge pharmacies a monthly subscription tied to active delivery volume.",
+    "question": "How should we scale the service to multiple cities while preserving the high-touch customer support that pharmacies expect during controlled-substance deliveries?",
+    "domain": "logistics"
+  },
+  {
+    "id": "gen-019",
+    "idea": "We are creating a privacy-preserving research workspace for universities that lets faculty analyze pooled student and alumni data without exposing row-level records. The platform applies query controls, secure aggregation, and approval workflows so departments can answer policy questions without sending spreadsheets across email. We license the system to universities and national education bodies as a hosted service.",
+    "question": "How do we explain the privacy guarantees in language that university administrators can actually use when they present the project to ethics committees?",
+    "domain": "privacy"
+  },
+  {
+    "id": "gen-020",
+    "idea": "We are building a dubbing workflow for regional streaming studios that combines script segmentation, voice cloning, and lip-sync timing suggestions. Editors stay in control of final performance, but the system cuts the time spent on first-pass alignment and actor scheduling by more than half. We charge per completed episode with a higher tier for long-form series.",
+    "question": "How do we manage copyright and performer concerns so that media customers adopt the speed benefits without fearing long-term backlash from actors and unions?",
+    "domain": "media"
+  },
+  {
+    "id": "gen-021",
+    "idea": "We are creating a predictive-maintenance platform for textile mills using vibration sensors, energy signatures, and operator logs from looms and dyeing machines. Our model estimates failure likelihood and expected production loss so supervisors can schedule interventions during the least costly downtime window. Revenue comes from annual plant subscriptions and optional spare-parts forecasting.",
+    "question": "How do we convince factory owners that the system is worth paying for when their current maintenance culture depends more on experienced technicians than on data?",
+    "domain": "manufacturing"
+  },
+  {
+    "id": "gen-022",
+    "idea": "We are launching an itinerary optimizer for medical tourism agencies that coordinate flights, hotel stays, hospital appointments, and translation support. The platform matches each patient to clinics based on recovery timelines, surgeon capacity, and package pricing instead of manual spreadsheet planning. We take a software fee per patient and offer premium analytics for partner hospitals.",
+    "question": "What is the best go-to-market strategy for agencies that see software as helpful but still want human coordinators to own the customer relationship?",
+    "domain": "travel"
+  },
+  {
+    "id": "gen-023",
+    "idea": "We are building a relapse-monitoring platform for bipolar disorder care that tracks sleep patterns, medication adherence, self-reported mood, and passive phone-use changes. The system alerts care teams when risk rises and suggests a structured outreach workflow rather than attempting autonomous diagnosis or treatment. We plan to sell through psychiatric clinics and employer mental-health programs.",
+    "question": "How do we handle regulatory and privacy expectations in health settings where clinicians want early risk signals but cannot tolerate opaque black-box alerts?",
+    "domain": "mental-health"
+  },
+  {
+    "id": "gen-024",
+    "idea": "We are creating an acoustic drone-detection network for remote border facilities using directional microphones and compact radar cues. Our classifier distinguishes hobby drones, smuggling drones, and bird noise under harsh wind conditions better than camera-only systems at night. We sell the system as a ruggedized kit with annual software maintenance.",
+    "question": "How do we build a sales pipeline in defense-adjacent markets where procurement cycles are long and pilot budgets are much easier to obtain than full deployments?",
+    "domain": "defense"
+  },
+  {
+    "id": "gen-025",
+    "idea": "We are building a leak-detection platform for municipal water networks that combines pressure transients, acoustic signatures, and pipe-age records. The model prioritizes inspection zones and estimates expected water loss so crews can triage repairs instead of chasing vague complaints. Revenue comes from annual utility contracts plus usage-based monitoring for larger cities.",
+    "question": "How should we structure financing for water utilities that need the product but operate on fixed public budgets and slow tender cycles?",
+    "domain": "water"
+  },
+  {
+    "id": "gen-026",
+    "idea": "We are creating a spare-parts planning system for bus fleets that predicts component failures from telematics, workshop histories, and route conditions. The platform recommends how much stock each depot should hold so operators reduce both service interruptions and excess inventory. We charge per active vehicle with a premium module for procurement analytics.",
+    "question": "How do we prove the value of our inventory recommendations to fleet operators who already distrust vendor forecasts after years of stockouts and overbuying?",
+    "domain": "supply-chain"
+  },
+  {
+    "id": "gen-027",
+    "idea": "We are building a battery-optimization platform for telecom towers in regions with unstable grids and expensive diesel backup. Our control software chooses when to cycle batteries, start generators, and shift loads based on outage probability and battery degradation forecasts. We sell into tower operators as a software license tied to each site.",
+    "question": "How do we position the product against hardware vendors that bundle simpler energy dashboards for free with their power equipment?",
+    "domain": "telecom"
+  },
+  {
+    "id": "gen-028",
+    "idea": "We are launching a veterinary triage service for pet owners that combines symptom questionnaires, short video clips, and local clinic availability. The product routes low-risk cases to tele-advice and escalates urgent cases to in-person care with structured case summaries for the vet. We earn revenue per consultation and through clinic referral agreements.",
+    "question": "How do we manage liability and customer trust when the product must be fast enough for worried owners but cautious enough not to understate emergency symptoms?",
+    "domain": "pets"
+  },
+  {
+    "id": "gen-029",
+    "idea": "We are creating a permit-review assistant for municipalities that checks building applications against zoning rules, parking requirements, and document completeness. Reviewers stay in the loop, but the software highlights likely conflicts and missing evidence before the file enters a formal queue. We sell annual subscriptions to municipalities and regional planning agencies.",
+    "question": "How do we win public-sector customers that want efficiency improvements but are highly sensitive to procurement risk and political scrutiny?",
+    "domain": "govtech"
+  },
+  {
+    "id": "gen-030",
+    "idea": "We are building a demand-forecasting platform for modest-fashion brands that combines sell-through data, social trend signals, and fabric lead times. The model recommends initial buys and replenishment timing by collection, region, and store format rather than relying on designer intuition alone. Revenue comes from SaaS subscriptions and optional assortment-planning support.",
+    "question": "How do we handle the first season with a new brand customer when there is very little historical data but expectations for forecast accuracy are still high?",
+    "domain": "fashion"
+  },
+  {
+    "id": "gen-031",
+    "idea": "We are creating an error-mitigation layer for quantum workloads that plugs into existing circuit toolchains without forcing researchers to rewrite experiments. The software applies calibration-aware corrections and benchmark reporting so users can compare raw and adjusted outcomes in the same run. We plan to license the platform to labs and enterprise R&D groups.",
+    "question": "How do we maintain a durable position if major quantum hardware providers keep adding their own mitigation features directly into the default SDK?",
+    "domain": "quantum"
+  },
+  {
+    "id": "gen-032",
+    "idea": "We are building a feed-optimization platform for sea-bass farms that uses underwater cameras, pellet-dispersion models, and oxygen sensors. The system predicts appetite and waste in each cage so operators can cut feed cost without slowing growth or harming fish health. We charge farms a seasonal subscription with hardware sold through local distributors.",
+    "question": "How do we convince operators to trust automated recommendations when overfeeding is expensive but underfeeding feels even riskier to them?",
+    "domain": "marine"
+  },
+  {
+    "id": "gen-033",
+    "idea": "We are creating a maintenance copilot for airline mechanics that retrieves the right procedures, prior fixes, and parts availability during line maintenance. The tool is optimized for narrow maintenance windows and poor hangar connectivity, so it caches task packs locally and syncs later. We will license it per mechanic seat with enterprise deployment support.",
+    "question": "How do we handle certification and trust requirements in aerospace settings where even small workflow changes can trigger long validation processes?",
+    "domain": "aerospace"
+  },
+  {
+    "id": "gen-034",
+    "idea": "We are building a test-selection engine for software teams that predicts which automated tests are most relevant to each pull request. The model uses dependency graphs, historical failures, and code-diff semantics to cut CI time without increasing regression risk. We charge engineering organizations by active repository volume.",
+    "question": "How do we compete with platform vendors that offer basic test analytics for free when our value appears only after customers reach a certain CI scale?",
+    "domain": "devtools"
+  },
+  {
+    "id": "gen-035",
+    "idea": "We are creating a cluster-rightsizing platform for Kubernetes teams that combines workload forecasting, spot pricing, and scheduling constraints. The product recommends safer requests and limits, then automates selected changes with approval workflows for platform engineers. Revenue comes from savings-based pricing with a floor subscription for smaller teams.",
+    "question": "How do we position the offering against free cloud-native autoscaling tools that solve part of the cost problem but not the full operational workflow?",
+    "domain": "cloud"
+  },
+  {
+    "id": "gen-036",
+    "idea": "We are building a differential-privacy query layer for enterprise analytics teams that need to share aggregate insights across subsidiaries. The platform tracks privacy budget consumption by analyst, data domain, and reporting period while exposing a SQL-like interface to non-specialists. We license the system to regulated enterprises that cannot move raw data freely.",
+    "question": "How do we teach customer data teams to choose realistic privacy settings when they understand SQL very well but have almost no intuition for privacy budgets?",
+    "domain": "data"
+  },
+  {
+    "id": "gen-037",
+    "idea": "We are developing an AR picking assistant for warehouses that overlays bin locations, quantity checks, and exception notes directly in the worker's field of view. The system combines visual markers, inertial tracking, and warehouse map data so it still works in aisles where GNSS is unavailable. We sell the software with optional rugged headset bundles.",
+    "question": "How should we scale rollout across different warehouse layouts without turning every deployment into a custom mapping project?",
+    "domain": "ar"
+  },
+  {
+    "id": "gen-038",
+    "idea": "We are creating a buffet-waste forecasting platform for resort hotels that predicts demand by guest mix, weather, event schedule, and menu design. Kitchen teams receive morning production targets and midday adjustment suggestions instead of broad percentage rules from last season. We charge hotels a monthly subscription tied to the number of outlets managed.",
+    "question": "How do we reduce customer churn during the first month when forecast accuracy is still improving and kitchen teams are judging the product immediately?",
+    "domain": "food-waste"
+  },
+  {
+    "id": "gen-039",
+    "idea": "We are building a grasp-planning system for orchard robots that picks peaches and apricots with less bruising than current off-the-shelf grippers. The model combines fruit ripeness estimates, branch geometry, and force-feedback adjustments during the final approach. We plan to license the software stack to agricultural robot manufacturers rather than sell complete robots ourselves.",
+    "question": "What is the best partnership strategy if equipment makers want exclusivity in one crop category but we want to keep broader licensing optionality?",
+    "domain": "robotics"
+  },
+  {
+    "id": "gen-040",
+    "idea": "We are creating smart caption glasses for deaf and hard-of-hearing professionals that convert nearby speech into speaker-labeled captions in the lens view. The system is optimized for small meetings and noisy reception areas, where phone-based caption apps often fail or feel socially awkward. We intend to sell through employer accessibility budgets and higher-education support offices.",
+    "question": "How do we communicate the current error rate honestly enough to build trust without making accessibility buyers assume the product is not ready for deployment?",
+    "domain": "accessibility"
+  },
+  {
+    "id": "gen-041",
+    "idea": "We are building a digital identity wallet for migrant workers that stores employment credentials, housing records, and verified training certificates in one portable profile. Workers can selectively share only the claims needed for a job application or rental process instead of sending full document scans over messaging apps. We plan to partner with staffing agencies and NGOs for distribution.",
+    "question": "How do we handle privacy and adoption barriers for users who urgently need the service but have very low trust in digital identity systems?",
+    "domain": "identity"
+  },
+  {
+    "id": "gen-042",
+    "idea": "We are creating a return-fraud detection engine for online merchants that combines device signals, behavioral patterns, and return-history anomalies. The system flags suspicious claims while preserving a smooth workflow for loyal customers who deserve fast refunds. Revenue comes from a per-order monitoring fee and a savings share on prevented abuse.",
+    "question": "How do we balance customer experience against fraud reduction so ecommerce brands do not fear that stricter controls will hurt repeat purchase behavior?",
+    "domain": "ecommerce"
+  },
+  {
+    "id": "gen-043",
+    "idea": "We are building a model-serving control plane for ML teams that need traffic splitting, GPU placement, rollback automation, and cost attribution in one product. Our scheduler is designed for mixed GPU fleets and prioritizes both utilization and predictable latency for inference workloads. We charge by managed cluster size and offer enterprise support for regulated environments.",
+    "question": "How do we win mid-market ML customers when our strongest technical differentiators matter most to organizations running much larger GPU fleets?",
+    "domain": "ml-infra"
+  },
+  {
+    "id": "gen-044",
+    "idea": "We are creating a low-resource speech-transcription platform for regional languages used in community radio and local courts. The product combines weak supervision, speaker adaptation, and human correction tools so institutions can build searchable archives without hiring large transcription teams. We plan to license APIs and offer managed annotation services.",
+    "question": "How do we grow the business when each language market is small on its own and customers expect prices closer to mainstream transcription tools?",
+    "domain": "language"
+  },
+  {
+    "id": "gen-045",
+    "idea": "We are building a radar-based fall-detection platform for assisted-living facilities that avoids cameras in resident rooms. The system classifies falls, prolonged inactivity, and unusual nighttime movement while preserving resident dignity better than video monitoring. We sell the service to care operators as room-based subscriptions with nurse-alert integration.",
+    "question": "How do we get reimbursement or budget approval from care operators who like the privacy benefits but hesitate at new recurring technology costs?",
+    "domain": "elder-care"
+  },
+  {
+    "id": "gen-046",
+    "idea": "We are creating a nursery safety monitor that runs breathing and sleep-position checks on-device inside the camera rather than in the cloud. Parents receive alerts only when the model sees a meaningful risk pattern, and no raw video leaves the home by default. We plan to sell the hardware directly and offer an optional premium service for caregiver insights.",
+    "question": "How do we market a safety-critical consumer product without crossing into claims that could trigger medical-device expectations we are not prepared to meet yet?",
+    "domain": "child-care"
+  },
+  {
+    "id": "gen-047",
+    "idea": "We are building an AI sorter for municipal recycling centers that identifies mixed plastics, cartons, and contaminated packaging on fast conveyor belts. Our vision stack improves recovery rates without requiring a full facility rebuild, which makes it attractive to mid-size operators with tight capex limits. Revenue comes from equipment integration fees and a per-ton software royalty.",
+    "question": "How do we keep the classifier accurate as new packaging materials enter the stream without forcing customers into frequent disruptive retraining projects?",
+    "domain": "waste"
+  },
+  {
+    "id": "gen-048",
+    "idea": "We are creating a demand-responsive minibus platform for suburban municipalities that struggle with low fixed-route ridership. The optimizer combines rider requests, transfer timing, and driver shift constraints to create routes that feel more reliable than ad hoc shuttle services. We plan to sell the software to municipalities and contracted transit operators.",
+    "question": "How do we structure pilot programs so public transport agencies can test the service quickly but still collect enough evidence to justify a larger contract later?",
+    "domain": "transport"
+  },
+  {
+    "id": "gen-049",
+    "idea": "We are building a virtual power plant platform for homes with batteries, EV chargers, and rooftop solar. Our control engine decides when to store, discharge, or export power based on tariffs, grid events, and battery-health forecasts while keeping homeowner comfort constraints intact. We expect revenue from utility demand-response payments and a homeowner software subscription.",
+    "question": "How do we design customer incentives so homeowners stay engaged long enough to trust the automation and accept occasional constraints during grid events?",
+    "domain": "energy"
+  },
+  {
+    "id": "gen-050",
+    "idea": "We are creating a fertility-clinic operations platform that predicts appointment no-shows, medication timing conflicts, and lab-capacity bottlenecks across IVF cycles. The product helps clinics schedule staff, room usage, and patient reminders with fewer last-minute disruptions during sensitive treatment windows. We will charge clinics an annual subscription with optional implementation support.",
+    "question": "How do we handle customer privacy expectations in a reproductive-health workflow where operational efficiency matters but confidentiality matters even more?",
+    "domain": "health-operations"
+  }
+]
