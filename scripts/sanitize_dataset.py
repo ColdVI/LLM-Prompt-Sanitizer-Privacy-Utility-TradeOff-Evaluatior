@@ -129,6 +129,7 @@ def fetch_ollama_models(ollama_url: str) -> list[str]:
 
 def sanitize_idea(
     idea: str,
+    question: str,
     *,
     sanitizer_url: str,
     ollama_url: str,
@@ -137,10 +138,13 @@ def sanitize_idea(
 ) -> str:
     """
     POST to the Flask sanitizer and collect the streaming NDJSON response.
+    Passes both the idea and the question so the LLM can tailor sanitization
+    to preserve whatever is needed to answer the question.
     Returns the full sanitized idea string.
     """
     payload = {
         "idea":        idea,
+        "question":    question,
         "ollama_url":  ollama_url,
         "model":       model,
         "temperature": temperature,
@@ -204,6 +208,7 @@ def run(
     for i, case in enumerate(dataset, 1):
         input_id  = case.get("id", f"record-{i}")
         idea      = case.get("idea", "")
+        question  = case.get("question", "")
         output_id = make_output_id(input_id)
 
         print(f"[{i:>3}/{len(dataset)}] {input_id} ...", end=" ", flush=True)
@@ -211,6 +216,7 @@ def run(
         try:
             sanitized = sanitize_idea(
                 idea,
+                question,
                 sanitizer_url=sanitizer_url,
                 ollama_url=ollama_url,
                 model=model,
@@ -226,11 +232,12 @@ def run(
             print("done")
 
         records.append({
-            "input_id":       input_id,
-            "output_id":      output_id,
-            "original_idea":  idea,
-            "sanitized_idea": sanitized,
-            "status":         status,
+            "input_id":        input_id,
+            "output_id":       output_id,
+            "original_idea":   idea,
+            "original_question": question,
+            "sanitized_idea":  sanitized,
+            "status":          status,
         })
 
         # Write incrementally so progress is never lost on early exit

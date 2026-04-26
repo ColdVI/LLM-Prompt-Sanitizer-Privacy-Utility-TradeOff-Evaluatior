@@ -25,16 +25,28 @@ def get_ollama_client(base_url: str) -> OpenAI:
     )
 
 
+def build_user_message(raw_idea: str, question: str = "") -> str:
+    """Compose the user turn sent to the LLM."""
+    if question:
+        return (
+            "Sanitize the following startup idea, given the question being asked about it.\n\n"
+            f"IDEA: {raw_idea}\n\n"
+            f"QUESTION: {question}"
+        )
+    return f"Sanitize the following startup idea:\n\n{raw_idea}"
+
+
 def sanitize_prompt(raw_idea: str, base_url: str, model: str,
                     temperature: float = 0.2,
-                    system_prompt: str = DEFAULT_SYSTEM_PROMPT) -> str:
+                    system_prompt: str = DEFAULT_SYSTEM_PROMPT,
+                    question: str = "") -> str:
     """Non-streaming sanitization. Returns the full sanitized string."""
     client = get_ollama_client(base_url)
     response = client.chat.completions.create(
         model=model,
         messages=[
             {"role": "system", "content": system_prompt},
-            {"role": "user", "content": f"Sanitize the following startup idea:\n\n{raw_idea}"}
+            {"role": "user", "content": build_user_message(raw_idea, question)}
         ],
         temperature=temperature,
     )
@@ -53,10 +65,11 @@ def sanitize():
     Body (JSON):
       {
         "idea":          "<raw startup idea>",
-        "ollama_url":    "http://localhost:11434",   // optional, default shown
-        "model":         "llama3.1",                 // optional, default shown
-        "temperature":   0.2,                        // optional, default shown
-        "system_prompt": "..."                       // optional, overrides default
+        "question":      "<question about the idea>",  // optional but recommended
+        "ollama_url":    "http://localhost:11434",      // optional, default shown
+        "model":         "llama3.1",                   // optional, default shown
+        "temperature":   0.2,                          // optional, default shown
+        "system_prompt": "..."                         // optional, overrides default
       }
 
     Response: streaming NDJSON — each line is either
@@ -65,6 +78,7 @@ def sanitize():
     """
     body = request.get_json(force=True, silent=True) or {}
     idea          = body.get("idea", "").strip()
+    question      = body.get("question", "").strip()
     ollama_url    = body.get("ollama_url", "http://localhost:11434").rstrip("/")
     model         = body.get("model", "llama3.1")
     temperature   = float(body.get("temperature", 0.2))
@@ -81,7 +95,7 @@ def sanitize():
             "options": {"temperature": temperature},
             "messages": [
                 {"role": "system", "content": system_prompt},
-                {"role": "user",   "content": f"Sanitize the following startup idea:\n\n{idea}"}
+                {"role": "user",   "content": build_user_message(idea, question)}
             ]
         }
         try:
