@@ -1,0 +1,361 @@
+{
+  "metadata": {
+    "input_file": "data/anil.json",
+    "model": "gemma4:e4b",
+    "sanitizer_url": "http://localhost:5174/sanitize",
+    "timestamp": "2026-04-26T17:12:54",
+    "total_records": 50
+  },
+  "records": [
+    {
+      "input_id": "anil-001",
+      "output_id": "anil-001-san",
+      "original_idea": "A subscription meal delivery service that deeply integrates with wearable health tech. By analyzing biometric data from Apple Watch and Garmin devices alongside fitness routines, we generate personalized weekly recipes optimized for recovery, macros, and menstrual-cycle phases. We partner with local organic farms in Ankara to ensure fresh ingredients, and our in-house nutritionist team validates every plan. The proprietary layer is a meal-to-biometric feedback loop that adapts portion sizing based on next-day HRV readings.",
+      "sanitized_idea": "A subscription meal delivery service that deeply integrates with wearable health technology. By analyzing biometric data from various wearable devices alongside fitness routines, we generate personalized weekly recipes optimized for recovery, macronutrient goals, and physiological cycles. We source fresh ingredients through partnerships with local organic farms, and our in-house nutrition team validates every plan. The core proprietary element is an adaptive feedback system that adjusts portion sizing based on physiological metrics.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-002",
+      "output_id": "anil-002-san",
+      "original_idea": "A federated learning platform for autonomous drone swarms using MQTT-based gradient aggregation for agricultural monitoring over large farm regions in Türkiye. Each drone runs a locally fine-tuned YOLOv8 model for pest and crop-stress detection, and gradients are encrypted with our custom additive secret-sharing scheme before reaching the aggregator. The system targets cooperatives with 500+ hectares where cellular backhaul is intermittent, so we use LoRa mesh fallback with delta compression.",
+      "sanitized_idea": "A federated learning platform designed for autonomous drone swarms to monitor agricultural health over large-scale regions in an emerging market. The system utilizes a decentralized gradient aggregation mechanism, where each drone runs a locally fine-tuned computer vision model for detecting crop anomalies. To ensure data privacy, the gradients are secured using advanced cryptographic techniques before reaching the central aggregator. The solution is designed for large agricultural operations where standard cellular backhaul is intermittent, incorporating low-power mesh networking as a resilient fallback communication method.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-003",
+      "output_id": "anil-003-san",
+      "original_idea": "A privacy-preserving diagnostic platform using CKKS homomorphic encryption to let hospitals share patient genome data for rare-disease discovery without revealing individual records. The platform runs GWAS-style association tests and polygenic risk scoring entirely under encryption, with per-hospital key rotation managed via a threshold BLS signature scheme. We target the 300-hospital EU rare disease network and charge per encrypted compute-hour rather than per record.",
+      "sanitized_idea": "A privacy-preserving diagnostic platform using advanced homomorphic encryption techniques to allow healthcare institutions to share sensitive patient genomic data for rare-disease discovery without revealing individual records. The platform runs advanced genetic association testing and risk scoring entirely under encryption, with per-institution key rotation managed via advanced cryptographic key management protocols. We target a large network of healthcare institutions focused on rare diseases in a major geographic region and charge based on compute-hours rather than per record.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-004",
+      "output_id": "anil-004-san",
+      "original_idea": "An AI-driven micro-lending platform for gig economy workers in emerging markets that uses real-time income oracles from Uber, Bolt, and Trendyol Go payroll APIs. Our underwriting model is a gradient-boosted decision tree trained on 18 months of anonymized earnings volatility, augmented with a graph neural network that captures borrower-network effects among drivers sharing the same dispatch hubs. Loans are disbursed in under 90 seconds via a partnership with a Turkish BaaS provider, and repayment is auto-debited from the next payout.",
+      "sanitized_idea": "An AI-driven micro-lending platform for gig economy workers in emerging markets that uses real-time income data feeds from major ride-sharing and delivery service payroll APIs. Our underwriting model is a sophisticated machine learning system trained on historical earnings volatility, augmented with a network analysis component that captures borrower-network effects among workers sharing common operational hubs. Loans are disbursed quickly via a partnership with a regional financial infrastructure provider, and repayment is auto-debited from the next scheduled payout.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-005",
+      "output_id": "anil-005-san",
+      "original_idea": "An adaptive learning engine for children with dyslexia that combines webcam-based eye tracking with consumer-grade EEG headsets like Muse to estimate cognitive load in real time. Our proprietary model is a multimodal transformer that fuses gaze dwell times, saccade irregularities, and frontal theta-band power to decide when to re-sequence letters, switch to a phonemic-awareness task, or trigger a mini-break. We have LOIs from three private elementary school networks in Istanbul and are IRB-approved for a 200-child trial.",
+      "sanitized_idea": "An adaptive learning engine designed for children with learning disabilities that combines webcam-based eye tracking with wearable neurofeedback devices to estimate cognitive load in real time. The system utilizes an advanced AI model that fuses biometric data, such as gaze patterns and brainwave activity, to dynamically adjust the educational content, such as re-sequencing material or initiating focused breaks. The company has secured letters of intent from multiple private educational networks and is IRB-approved for a clinical trial involving a significant number of children.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-006",
+      "output_id": "anil-006-san",
+      "original_idea": "A carbon-offset marketplace for agroforestry projects in East Africa that uses Sentinel-2 and Planet Labs satellite imagery combined with drone-captured LiDAR to generate automated MRV reports. Our biomass-estimation model is a U-Net variant fine-tuned on 50,000 hectares of manually annotated African agroforestry plots, and we issue Verra-compliant credits on a Polygon-based registry. Buyers get a project-level dashboard with tree-level provenance and quarterly re-verification.",
+      "sanitized_idea": "A carbon-offset marketplace for agroforestry projects in an emerging market region that utilizes multi-source satellite imagery combined with aerial remote sensing data to generate automated MRV reports. Our proprietary biomass-estimation model is a specialized machine learning system trained on large-scale, annotated agroforestry data, and we issue industry-standard credits on a blockchain registry. Buyers receive a project-level dashboard providing granular provenance tracking and mandatory periodic re-verification.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-007",
+      "output_id": "anil-007-san",
+      "original_idea": "A zero-trust access broker for operational technology networks in water treatment plants and power substations that uses hardware-attested Intel SGX enclaves on each gateway. We replace traditional jump hosts with an ephemeral, session-bound credential model where engineers never see SCADA passwords and every command is signed, logged, and replay-protected. Our proprietary rule engine correlates commands against ISA-99 zone boundaries and flags violations in under 50 ms.",
+      "sanitized_idea": "A zero-trust access broker for critical utility infrastructure networks that utilizes hardware-secured enclaves on each gateway. We replace traditional jump hosts with an ephemeral, session-bound credential model where operators never see industrial control system credentials, and every command is signed, logged, and replay-protected. Our advanced correlation engine correlates commands against standardized operational zone boundaries and flags violations in near real-time.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-008",
+      "output_id": "anil-008-san",
+      "original_idea": "A protein-design platform using diffusion models inspired by RFdiffusion and ESMFold to generate novel plastic-degrading enzymes for polyethylene terephthalate and polystyrene. Our in-house wet lab validates top candidates with high-throughput microfluidic screening, and we license the best sequences to petrochemical recyclers at a fixed per-ton royalty. The moat is a proprietary corpus of 400,000 extremophile protein sequences sourced from hydrothermal vent metagenomes our founder collected during a postdoc.",
+      "sanitized_idea": "A protein-design platform utilizing advanced generative AI models to generate novel enzymes capable of degrading common plastics. Our internal laboratory validates top candidates using high-throughput screening methods, and we license the resulting sequences to industrial recyclers based on a per-unit royalty structure. Our core competitive advantage is a proprietary database of extremophile protein sequences sourced from deep-sea metagenomes.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-009",
+      "output_id": "anil-009-san",
+      "original_idea": "An autonomous warehouse-picking robot with a 6-degree-of-freedom arm and a bin-mounted RGB-D camera that uses a vision-language model for grasp planning. Instead of pre-programmed SKUs, operators describe the target item in natural Turkish or English, and our fine-tuned Qwen2-VL model generates the grasp pose. We target mid-size third-party logistics warehouses that cannot justify a 500K USD AutoStore deployment but need 3x the throughput of manual picking.",
+      "sanitized_idea": "An autonomous robotic picking system utilizing an advanced robotic arm and depth-sensing camera. Instead of requiring pre-programmed SKUs, the system accepts natural language descriptions from operators, which are then processed by a specialized vision-language model to generate the precise grasp pose. We target mid-size third-party logistics facilities that cannot justify the deployment of high-cost automated storage systems but require significantly increased picking throughput compared to manual operations.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-010",
+      "output_id": "anil-010-san",
+      "original_idea": "A dynamic last-mile delivery routing platform for apartment-dense Istanbul that uses a deep Q-network trained on three years of Yemeksepeti and Getir courier traces to predict building-level access times, including elevator wait, bell-response delay, and security-gate negotiation. Our edge application runs on the courier's phone and replans in real time as new orders are batched. We monetize as a per-delivery SaaS fee to dark-store operators.",
+      "sanitized_idea": "A dynamic last-mile delivery routing platform for dense urban areas that uses an advanced reinforcement learning model trained on extensive historical delivery data from major platforms to predict complex building access times, including wait times and security negotiation. A mobile application deployed on the courier's device replans in real time as new orders are batched. We monetize as a per-delivery SaaS fee to logistics operators.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-011",
+      "output_id": "anil-011-san",
+      "original_idea": "An in-store computer-vision platform for grocery chains that uses ceiling-mounted edge cameras with Coral TPUs to detect stockouts, planogram violations, and pricing errors in real time. Our detection model is a YOLOv8n distilled down to 4 MB so it runs at 15 FPS on the TPU without cloud backhaul. The differentiator is a weak-supervision pipeline that lets new SKUs be added from three reference photos in under five minutes, avoiding the 10,000-image retraining cycle used by incumbents.",
+      "sanitized_idea": "An in-store computer-vision platform for retail chains that uses edge computing cameras and specialized processors to detect inventory issues, layout violations, and pricing errors in real time. The system utilizes a highly optimized, low-latency detection model running entirely on the edge. Its key differentiator is a weak-supervision pipeline that allows new product identification using minimal input (e.g., a few reference photos), drastically reducing the need for massive, time-consuming data retraining cycles used by competitors.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-012",
+      "output_id": "anil-012-san",
+      "original_idea": "A procedural narrative engine for Turkish-language RPGs that uses a LLaMA 3 8B model fine-tuned on 40 classic Turkish novels, folk tales, and Dede Korkut stories to generate branching quests with culturally authentic dialogue. The engine exposes a Unity and Unreal plug-in where game designers specify a few high-level beats and receive fully voiced scene drafts. Our licensing model charges indie studios a flat per-title fee and large publishers a revenue share capped at two percent.",
+      "sanitized_idea": "A procedural narrative engine for role-playing games that utilizes a fine-tuned large language model trained on a specific, deep cultural literary corpus to generate branching quests with culturally authentic dialogue. The engine integrates with major game development platforms via a plug-in, allowing game designers to specify high-level narrative beats and receive fully voiced scene drafts. The licensing model charges smaller studios a flat per-title fee and larger publishers a revenue share with a defined cap.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-013",
+      "output_id": "anil-013-san",
+      "original_idea": "An AI-powered dubbing and localization platform for streaming studios that combines voice cloning with a lip-sync diffusion model to produce Netflix-tier dubs in 40 languages at one-tenth the cost of traditional ADR studios. Our voice cloning stack is a custom variant of XTTS trained on 12,000 hours of consented actor recordings, with per-actor opt-in royalties paid through a smart-contract escrow. We have a pilot with TRT Digital for Turkish content re-release in Arabic markets.",
+      "sanitized_idea": "An AI-powered localization and dubbing platform for major streaming studios that combines advanced voice cloning with synchronization modeling to produce high-quality localized content in numerous languages at a significantly reduced cost compared to traditional studios. The platform utilizes a proprietary voice cloning stack trained on consented actor recordings, incorporating a smart-contract escrow system for managing per-actor royalties. We have initiated a pilot program with a regional content provider for re-releasing content into an emerging market.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-014",
+      "output_id": "anil-014-san",
+      "original_idea": "A contract analysis platform for Turkish mid-market law firms that uses a retrieval-augmented Llama 3 70B fine-tuned on the Türk Ticaret Kanunu, published Yargıtay decisions, and 60,000 anonymized commercial contracts contributed by our design partners. Our system flags clauses that deviate from case-law consensus and generates Turkish-language redline suggestions with citations. Firms access it through an Office add-in and pay per reviewed contract with volume discounts.",
+      "sanitized_idea": "A contract analysis platform for mid-market law firms that utilizes an advanced AI model fine-tuned on specific jurisdictional legal codes, published court decisions, and a large corpus of anonymized commercial contracts. Our system flags clauses that deviate from established legal consensus and generates redline suggestions with citations. Firms access it through an office add-in and pay based on usage volume.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-015",
+      "output_id": "anil-015-san",
+      "original_idea": "A cognitive-behavioral-therapy companion app that runs entirely on-device, using an on-phone speech emotion recognition model derived from wav2vec 2.0 to tailor its interventions without sending audio to the cloud. Sessions are 15-minute guided dialogues with an LLM fine-tuned on Beck-Institute-approved CBT transcripts, and a licensed clinician reviews weekly progress through a clinician dashboard. We target Turkish-speaking users in Germany and the Netherlands, a population badly underserved in native-language therapy.",
+      "sanitized_idea": "A cognitive-behavioral-therapy companion app that operates entirely on-device, utilizing an on-phone speech emotion recognition model to tailor its interventions without sending audio to the cloud. Sessions consist of guided dialogues with an LLM fine-tuned on established CBT transcripts, and a licensed clinician reviews weekly progress through a clinician dashboard. We target a specific linguistic minority in Western European markets, a population badly underserved in native-language therapy.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-016",
+      "output_id": "anil-016-san",
+      "original_idea": "A property valuation platform for Turkish real-estate investors that blends Sentinel-2 imagery, Google Street View scrapes, municipal permit filings, and population-density heatmaps from anonymized mobile telemetry into a gradient-boosted model that estimates fair value within plus-or-minus three percent. We offer it as an API to iBuyers and portfolio funds, with a per-query pricing model. The proprietary signal is permit-velocity: how quickly new construction permits are being issued within a 500-meter radius.",
+      "sanitized_idea": "A property valuation platform for real-estate investors that blends satellite imagery data, geospatial visual data, local governmental filing data, and anonymized population movement data into an advanced machine learning model that provides highly accurate valuation estimates. We offer it as an API to real estate investment firms and portfolio funds, with a per-query pricing model. The proprietary signal is permit-velocity: measuring the rate at which new construction permits are being issued within a defined radius.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-017",
+      "output_id": "anil-017-san",
+      "original_idea": "An e-scooter battery-swap network for dense European cities that uses IoT lock telemetry and a predictive state-of-charge routing algorithm to tell riders where the next fully charged scooter will be in three minutes. Our back-end is a custom graph neural network trained on the city's hourly demand grid plus weather, and it coordinates with a fleet of electric cargo bikes that hot-swap batteries without returning scooters to a warehouse. We launch in Amsterdam and Milan.",
+      "sanitized_idea": "A battery-swap network for micro-mobility devices in dense urban areas. This system utilizes real-time sensor data and a predictive routing system to guide users to the nearest fully charged unit. The back-end relies on an advanced AI model trained on local demand patterns and environmental factors, coordinating with a specialized fleet of electric vehicles that perform on-site battery swaps without requiring return to a central depot. Initial deployment will target major metropolitan regions.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-018",
+      "output_id": "anil-018-san",
+      "original_idea": "A small-satellite imagery-analytics platform for illegal-deforestation detection that uses a custom spiking neural network running on a FPGA payload aboard a 6U CubeSat to pre-filter hyperspectral tiles before downlink. Only tiles with suspected clearing activity are transmitted to the ground station, cutting downlink bandwidth costs by a factor of 200. We sell monitoring contracts to the Brazilian IBAMA and to Indonesia's KLHK, and license our hyperspectral filters to larger constellation operators.",
+      "sanitized_idea": "An imagery-analytics platform for detecting illegal deforestation that utilizes an AI-based processing system on a small satellite payload to pre-filter hyperspectral data before downlink. Only tiles with suspected clearing activity are transmitted to the ground station, significantly reducing bandwidth costs. We sell monitoring contracts to regional environmental agencies and license our advanced filtering technology to larger constellation operators.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-019",
+      "output_id": "anil-019-san",
+      "original_idea": "A generative-design platform for additive-manufacturing engineers that produces load-optimized lattice structures for aerospace brackets and medical implants. Our proprietary geometry-aware diffusion model generates candidates, and we validate each with an in-loop finite-element simulation before returning the top five designs. The user specifies load cases, material limits, and manufacturability constraints in a CAD plug-in. We target tier-two aerospace suppliers who cannot afford nTop seats for every engineer.",
+      "sanitized_idea": "A generative-design platform for additive-manufacturing engineers that produces load-optimized lattice structures for high-stress structural components in the aerospace and medical fields. The platform utilizes an advanced generative model to create design candidates, which are then validated using integrated simulation techniques before returning the top five optimized designs. Users specify load cases, material limits, and manufacturability constraints through a CAD plug-in. We target mid-sized industrial suppliers who require specialized design optimization tools.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-020",
+      "output_id": "anil-020-san",
+      "original_idea": "A virtual-power-plant orchestration platform that aggregates residential solar-plus-battery installations across Germany and the Netherlands and coordinates them via OpenADR 2.0b signals using a federated reinforcement-learning policy. Each home's battery runs a local PPO agent that optimizes self-consumption while participating in day-ahead and intraday wholesale bids when the aggregator calls. Homeowners get a revenue share paid monthly through SEPA.",
+      "sanitized_idea": "A virtual-power-plant orchestration platform that aggregates distributed residential energy storage assets across multiple regional markets. The platform coordinates these assets using standardized communication protocols and advanced AI optimization algorithms. Each asset utilizes a local AI agent to optimize self-consumption while participating in wholesale energy markets when the aggregator calls. Homeowners receive a revenue share paid monthly through standardized payment rails.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-021",
+      "output_id": "anil-021-san",
+      "original_idea": "A BIM-integrated construction-defect detection platform that uses drone-mounted LiDAR and RGB cameras to scan work-in-progress buildings nightly and compare as-built geometry against the Revit model. Our 3D CNN classifier flags deviations greater than five millimeters and categorizes them by trade, then generates an RFI draft in the contractor's PM software. We target Turkish mega-projects where rework costs are typically 12 percent of contract value.",
+      "sanitized_idea": "A BIM-integrated construction-defect detection platform that utilizes advanced aerial scanning technology to scan work-in-progress buildings. The system compares the as-built geometry against the digital design model. An AI-based classification system detects and categorizes deviations based on predefined thresholds, and subsequently automates the generation of deficiency reports within the contractor's project management software. The solution targets large-scale construction projects in emerging markets where rework costs represent a significant portion of contract value.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-022",
+      "output_id": "anil-022-san",
+      "original_idea": "A predictive-maintenance platform for CNC machine tools that uses wireless vibration accelerometers and a LSTM autoencoder trained on 8,000 spindle-hours from partner machine shops to forecast bearing failures up to 120 hours in advance. The device is a retrofit box with magnetic mounts, so customers do not replace existing controllers. We charge per machine per month and include replacement parts inventory optimization.",
+      "sanitized_idea": "A predictive-maintenance platform for industrial machinery that utilizes wireless vibration sensors and an AI-based model trained on operational data to forecast component failures with significant advance warning. The system is designed as a non-invasive hardware attachment, ensuring customers do not need to replace existing controllers. The revenue model involves a recurring fee per machine, supplemented by inventory optimization services.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-023",
+      "output_id": "anil-023-san",
+      "original_idea": "A parametric crop-insurance product for smallholder farmers in Anatolia that pays out automatically when Sentinel-2 NDVI drops below a contract-specified threshold during the critical growth window. Our smart contracts are on a Polygon sidechain, and we use a Chainlink-style oracle network of three independent satellite providers to avoid single-source manipulation. Farmers pay premiums via mobile money and receive payouts in Turkish lira within 48 hours of the trigger.",
+      "sanitized_idea": "A parametric crop-insurance product designed for smallholder farmers in an agricultural region. The product automatically triggers payouts when satellite-derived vegetation indices drop below a predefined threshold during the critical growth window. The smart contracts are deployed on a decentralized ledger system, utilizing a decentralized oracle network sourced from multiple independent data providers. Premiums are paid via mobile payment methods, and payouts are issued in local currency within a rapid timeframe of the trigger event.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-024",
+      "output_id": "anil-024-san",
+      "original_idea": "A bias-audited technical-interview scoring platform for engineering hiring that uses three independently fine-tuned LLM judges and a calibration layer to score candidate solutions while enforcing inter-rater reliability above 0.85 Cohen's kappa. Our differentiator is a dataset of 50,000 rater-calibrated coding responses from a consortium of Turkish and German tech employers, and we publish quarterly bias-audit reports broken down by gender, university tier, and age band.",
+      "sanitized_idea": "A bias-audited technical-interview scoring platform for engineering hiring that utilizes multiple independently fine-tuned AI judges and a calibration layer to score candidate solutions while enforcing high inter-rater reliability. Our differentiator is a large dataset of rater-calibrated coding responses from a consortium of international tech employers, and we publish quarterly bias-audit reports broken down by demographic factors.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-025",
+      "output_id": "anil-025-san",
+      "original_idea": "An AI-curated travel-itinerary engine that uses a graph neural network over TripAdvisor, OpenStreetMap points of interest, weather forecasts, and flight-price time series to produce personalized weekly itineraries for couples and small groups. Users answer 12 lifestyle questions, and we return a day-by-day plan with booking links and a single-click reservation bundle. We take a 6 percent affiliate fee from hotels, restaurants, and activity partners.",
+      "sanitized_idea": "An AI-curated travel-itinerary engine that utilizes an advanced machine learning model drawing from various public data sources, including location data, weather patterns, and dynamic pricing information, to generate personalized weekly travel plans for small groups. Users complete a detailed profile questionnaire, and the platform delivers a comprehensive, actionable, day-by-day itinerary with integrated booking capabilities. The business model generates revenue through a percentage-based commission fee charged to partnered service providers, such as accommodations, dining establishments, and activity vendors.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-026",
+      "output_id": "anil-026-san",
+      "original_idea": "A form-correction fitness-coaching app that uses smartphone MediaPipe pose estimation to analyze squat, deadlift, and bench-press technique against a proprietary biomechanical-risk model developed with two Turkish orthopedic surgeons. The app gives adaptive feedback and adjusts load recommendations based on detected compensations over the last 10 sets. Subscriptions are 99 TL per month with a free tier capped at three lifts per week.",
+      "sanitized_idea": "A fitness-coaching application that utilizes smartphone pose estimation technology to analyze major strength training movements against a proprietary biomechanical-risk model developed by medical experts. The application provides adaptive feedback and adjusts load recommendations based on detected compensations over recent sets. Access is offered via a paid subscription model, with a limited free tier available.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-027",
+      "output_id": "anil-027-san",
+      "original_idea": "A digital-art authentication system that replaces NFT-based provenance with hardware-bound certificates rooted in a physical unclonable function embedded in each displayed frame. Perceptual hashes of the artwork are signed by the frame's PUF-derived key and anchored on a permissioned blockchain, so resale chain-of-custody is independent of any specific marketplace. We target galleries and estates managing artists' digital legacies.",
+      "sanitized_idea": "An art provenance verification system that replaces existing digital ledger methods with hardware-bound certificates rooted in a unique hardware security mechanism embedded in the display unit. Digital fingerprints of the artwork are secured by the unit's unique key and anchored on a private ledger, ensuring the resale chain-of-custody is independent of any specific marketplace. We target institutions and estates managing artists' digital legacies.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-028",
+      "output_id": "anil-028-san",
+      "original_idea": "An AI mastering plugin for music producers that uses a custom audio-transformer trained on 20,000 Grammy-winning masters under a licensed dataset from a major music-engineering school. The plugin runs as a VST3 in Logic, Ableton, and FL Studio, and lets producers select a reference track by drag-and-drop to match its tonal balance, dynamic range, and stereo image within one dB across octave bands. We sell a perpetual license at 299 USD with yearly model updates.",
+      "sanitized_idea": "An AI mastering plugin for music producers that utilizes an advanced audio-processing model trained on a large, licensed corpus of professional audio recordings. The plugin operates as a VST3 compatible with major Digital Audio Workstations (DAWs), allowing producers to select a reference track to match its tonal balance, dynamic range, and stereo image across various frequency bands. The business model involves an initial purchase of a license, supplemented by ongoing model updates.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-029",
+      "output_id": "anil-029-san",
+      "original_idea": "A virtual try-on platform for fashion e-commerce that builds a personal 3D body model from six selfies using neural radiance fields and drapes garments on it with a physics-based cloth-simulation layer. Our proprietary innovation is a fabric-stiffness predictor that infers cloth behavior from garment product photos alone, avoiding the manual digitization step that incumbents require. We integrate with Shopify and charge per garment digitized plus a per-try-on query fee.",
+      "sanitized_idea": "A virtual try-on platform for fashion e-commerce that constructs a personal 3D body model from multiple user images using advanced 3D modeling techniques and simulates garment draping with a physics-based layer. Our proprietary innovation is a material behavior predictor that infers cloth properties from garment product photos alone, eliminating the need for manual digitization required by competitors. We integrate with major e-commerce platforms and utilize a usage-based fee structure.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-030",
+      "output_id": "anil-030-san",
+      "original_idea": "A veterinary diagnostic chatbot for Turkish pet owners that uses a LLaMA 3 70B fine-tuned on the Merck Veterinary Manual, 5,000 anonymized Turkish clinic case notes, and a symptom-photo classifier based on a ResNet-152. Owners describe symptoms, upload photos, and receive a triage recommendation plus a list of the three nearest vets that accept walk-ins. We earn revenue through a 12 USD per consultation fee and a referral share from partnered clinics.",
+      "sanitized_idea": "A veterinary diagnostic chatbot designed for pet owners in a specific regional market. The system utilizes a large language model trained on comprehensive veterinary literature, combined with an image recognition system for symptom analysis, and local anonymized clinical data. Owners input symptoms and upload photos to receive a triage recommendation, along with a list of nearby veterinary clinics. Revenue is generated through a consultation fee and a referral share from partnered clinics.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-031",
+      "output_id": "anil-031-san",
+      "original_idea": "An error-mitigation middleware for quantum computing that sits between Qiskit or Cirq and the IBM Quantum or IonQ back-ends, applying zero-noise extrapolation and probabilistic error cancellation under the hood. Researchers call our library with the same circuit API and receive expectation values with quantifiably better fidelity, for a small overhead in shots. We license per CPU-year to national labs and large financial-services quantum teams.",
+      "sanitized_idea": "An error-mitigation middleware for quantum computing that operates between standard quantum SDKs and major quantum hardware back-ends, applying advanced noise mitigation algorithms and error correction techniques. Researchers can utilize our library with a consistent circuit API and receive expectation values with significantly improved fidelity, incurring only minimal computational overhead. We license our service based on usage metrics to academic research institutions and large enterprise quantum teams.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-032",
+      "output_id": "anil-032-san",
+      "original_idea": "A coral-reef monitoring platform using autonomous underwater vehicles equipped with stereo cameras and a YOLOv8-based species classifier fine-tuned on 300,000 Red Sea and Mediterranean reef images. Dives are fully programmed with adaptive pathing, and reef-health scores are reported against a baseline bleaching index to marine conservation groups and dive resorts. We monetize through annual monitoring contracts with NGOs funded by the Prince Albert II of Monaco Foundation.",
+      "sanitized_idea": "A marine ecosystem monitoring platform utilizing autonomous underwater vehicles equipped with stereo cameras and an AI-based species classification system. The system is trained on a large dataset of reef images from specific global regions. The monitoring process uses optimized navigation protocols, and the platform reports ecological health scores against standardized metrics to conservation groups and dive resorts. Revenue is generated through annual monitoring contracts with NGOs supported by major philanthropic foundations.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-033",
+      "output_id": "anil-033-san",
+      "original_idea": "A UAV traffic-management platform for urban airspace that uses 5G network slicing to prioritize delivery and emergency drone flights, with an LSTM trajectory-prediction module that anticipates conflicts up to 45 seconds ahead. We integrate with local civil aviation authorities' airspace databases and provide fleet operators an SDK for BVLOS flight planning. Our first customer is a Turkish medical-logistics operator delivering blood samples between Ankara hospitals.",
+      "sanitized_idea": "A UAV traffic-management platform for urban airspace that utilizes dedicated network resources to prioritize critical and emergency drone flights, incorporating an advanced predictive modeling system that anticipates conflicts over a defined time horizon. We integrate with local civil aviation authorities' airspace databases and provide fleet operators with an SDK for beyond visual line of sight (BVLOS) flight planning. Our initial customer is a medical-logistics operator handling critical medical deliveries between regional facilities.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-034",
+      "output_id": "anil-034-san",
+      "original_idea": "An open-source threat-intelligence aggregator that ingests feeds from MISP, AlienVault OTX, and 40 vendor-specific CTI providers, then uses a graph neural network over MITRE ATT&CK techniques to attribute incidents to known threat-actor clusters. The commercial offering is a managed SIEM-integration layer that pushes high-confidence alerts into Splunk, Elastic, and Sentinel. We target Turkish banks and critical-infrastructure SOCs.",
+      "sanitized_idea": "An open-source threat-intelligence aggregator that ingests feeds from multiple industry sources and vendor-specific CTI providers, then uses an advanced behavioral modeling system over industry frameworks to attribute incidents to known threat-actor clusters. The commercial offering is a managed SIEM-integration layer that pushes high-confidence alerts into major security information and event management (SIEM) platforms. We target financial institutions and critical-infrastructure Security Operations Centers (SOCs) in a specific regional market.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-035",
+      "output_id": "anil-035-san",
+      "original_idea": "A smart irrigation controller for Anatolian vineyards that uses battery-powered LoRa soil-moisture sensors every half hectare and a cloud-side evapotranspiration model based on local Meteoroloji Genel Müdürlüğü data. Our scheduling algorithm combines a physics-based ET0 computation with a LightGBM crop-specific water-demand predictor to cut water use by 30 to 40 percent without affecting yield. The controller retrofits to existing drip-irrigation solenoid valves.",
+      "sanitized_idea": "A smart irrigation controller designed for specialized agriculture that utilizes battery-powered soil-moisture sensors and a cloud-side evapotranspiration model based on local meteorological data. The scheduling algorithm combines established hydrological computations with an advanced predictive modeling system to achieve a substantial reduction in water usage without compromising crop yield. The controller is designed to retrofit existing irrigation infrastructure.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-036",
+      "output_id": "anil-036-san",
+      "original_idea": "An AI-based recyclables sorter for municipal recycling facilities that uses conveyor-mounted RGB-D cameras and a multimodal vision-language model to classify items into 22 categories including polymer type. Our robotic pick-and-place arms, sourced from a Turkish industrial automation partner, achieve 45 picks per minute per lane at 94 percent accuracy on contaminated streams. We sell as a turnkey retrofit to MRF operators with a capex plus per-ton recovery royalty model.",
+      "sanitized_idea": "An AI-based recyclables sorter for municipal recycling facilities that utilizes advanced sensing technology and a multimodal vision system to classify items into multiple material categories. Our automated sorting mechanisms achieve high throughput and accuracy rates on contaminated streams. We sell as a turnkey retrofit solution to recycling facility operators using a capital expenditure plus per-ton recovery royalty model.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-037",
+      "output_id": "anil-037-san",
+      "original_idea": "An EEG-driven speech-synthesis system for late-stage ALS patients that uses a 64-channel dry-electrode cap and a Transformer decoder trained on intra-operative ECoG data generously shared by the University Hospital Utrecht. The patient imagines speaking, and our decoder produces text at 20 words per minute with a 90 percent accuracy on a 2,000-word vocabulary. We partner with ALS clinics in the Netherlands, Germany, and Türkiye for initial deployment.",
+      "sanitized_idea": "An EEG-driven speech-synthesis system designed for late-stage ALS patients. The system utilizes advanced EEG hardware and an AI decoder trained on clinical data sourced from major academic medical centers. The technology allows patients to generate text through imagined speech, demonstrating high throughput and accuracy metrics. Initial deployment is planned through partnerships with specialized clinics across multiple international regions.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-038",
+      "output_id": "anil-038-san",
+      "original_idea": "An AI-monitored nursery camera for newborns that uses a near-infrared sensor and a Temporal Convolutional Network to detect unsafe sleep positions, breathing irregularities, and prolonged silence that may indicate distress. All inference runs on a dedicated NPU inside the camera so no video ever leaves the home, and alerts reach the parent's phone via end-to-end encrypted push. We charge a 299 USD hardware fee plus an optional 9.99 per month monitoring service.",
+      "sanitized_idea": "An AI-monitored monitoring system for infants that utilizes advanced sensors and an embedded AI system to detect potential signs of distress, such as unsafe sleep positions, breathing irregularities, or prolonged periods of silence. All data processing occurs locally on the device, ensuring maximum privacy and that video feeds never leave the home. Alerts are delivered to the parent's mobile device via end-to-end encrypted push notifications. The business model involves an initial hardware purchase fee plus an optional recurring monitoring service fee.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-039",
+      "output_id": "anil-039-san",
+      "original_idea": "A fall-detection system for dementia-care facilities that uses 60-GHz mmWave radar mounted in each resident's room and a transformer classifier trained on 15,000 staged-fall sequences from a clinical-gerontology partner. The system detects falls in under two seconds with a 0.3 percent false positive rate and alerts staff via their existing DECT handsets. Data is anonymized because mmWave produces no identifiable imagery, sidestepping GDPR concerns around cameras.",
+      "sanitized_idea": "A fall-detection system designed for long-term care facilities that utilizes advanced radar sensing mounted in individual resident rooms and an AI classifier trained on extensive clinical fall sequences. The system is capable of rapid fall detection with high accuracy, alerting staff via existing facility communication systems. Data privacy is maintained because the sensing technology produces non-identifiable data, thereby addressing major data compliance concerns.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-040",
+      "output_id": "anil-040-san",
+      "original_idea": "A low-resource neural machine translation platform for Kurdish (Kurmanji and Sorani), Laz, and Zazaki using back-translation pipelines and a character-level transformer adapted from mBART-50. Our corpus is collected from community-submitted parallel sentences, Bible translations, and radio broadcast transcripts, with a custom human-in-the-loop quality-validation workflow. We sell API access to NGOs, translation agencies, and two Turkish public broadcasters.",
+      "sanitized_idea": "A low-resource neural machine translation platform for multiple low-resource languages utilizing advanced neural machine translation techniques based on transformer architectures. Our corpus is collected from diverse, community-sourced parallel corpora, including religious and broadcast media texts, supported by a custom human-in-the-loop quality-validation workflow. We sell API access to Non-Governmental Organizations (NGOs), professional translation services, and regional public media outlets.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-041",
+      "output_id": "anil-041-san",
+      "original_idea": "A pair of lightweight AR glasses that translate Turkish Sign Language to spoken Turkish in real time using a stereo-camera 3D CNN running on a custom Qualcomm AR2 chip. Our dataset is 400 hours of TİD signed video from a partnership with the Turkish Deaf Federation, annotated by a rotating team of 15 native signers. We price the glasses at 799 USD and target public services, hospitals, and universities.",
+      "sanitized_idea": "An AR wearable device that translates a specific sign language to spoken language in real time using advanced computer vision technology. The system is trained on a substantial, curated dataset derived from a partnership with a local disability organization, annotated by expert signers. The device is targeted at institutional sectors, including public services, healthcare facilities, and educational institutions.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-042",
+      "output_id": "anil-042-san",
+      "original_idea": "A decentralized identity wallet for European citizens that uses BBS+ selective-disclosure signatures to let users present age, residency, or employment claims without revealing the underlying document. Unlocking the wallet requires face biometrics computed entirely on-device using a FaceNet variant hardened with presentation-attack detection. We integrate with EUDI Wallet reference architecture and target adoption via partnerships with Dutch and German municipalities.",
+      "sanitized_idea": "A decentralized identity wallet for citizens in a major economic bloc that utilizes selective-disclosure signatures to allow users to present various personal attributes (such as age or residency) without revealing the underlying documents. Wallet access requires on-device biometric authentication using advanced anti-spoofing measures. The system integrates with an established digital identity framework and targets adoption through partnerships with local government authorities.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-043",
+      "output_id": "anil-043-san",
+      "original_idea": "A tamper-evident cold-chain tracking system for pharmaceutical shipments that uses NFC-enabled time-temperature loggers recording every 30 seconds, with data written to a Hyperledger Fabric permissioned network accessible to the shipper, forwarder, carrier, and receiver. Our proprietary contribution is a low-power cryptographic anchoring scheme that lets the logger prove it was not tampered with between reads, without needing a persistent cellular connection.",
+      "sanitized_idea": "A tamper-evident cold-chain tracking system for sensitive shipments that utilizes NFC-enabled environmental loggers recording data at high frequency, with data written to a permissioned distributed ledger accessible to all involved stakeholders (shipper, forwarder, carrier, and receiver). Our proprietary contribution is a low-power cryptographic anchoring scheme that allows the logger to prove integrity between readings, even without continuous network connectivity.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-044",
+      "output_id": "anil-044-san",
+      "original_idea": "A dynamic pricing engine for Turkish marketplace sellers on Trendyol and Hepsiburada that uses contextual multi-armed bandits to optimize price, coupon, and ad-spend jointly. We scrape competitor prices every 15 minutes and feed them into a Thompson-sampling policy that respects seller-set margin floors. Sellers plug us into their marketplace seller API and pay a percentage of incremental profit attributed via a synthetic-control causal-inference framework.",
+      "sanitized_idea": "A dynamic pricing engine for marketplace sellers on major e-commerce platforms that uses advanced optimization algorithms to jointly optimize pricing, promotions, and advertising spend. The system monitors competitor prices in near real-time and feeds this data into statistical optimization models that respect minimum profit margins. Sellers integrate the system via their platform APIs and pay a performance-based revenue share calculated using advanced attribution modeling.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-045",
+      "output_id": "anil-045-san",
+      "original_idea": "An AI code-review bot for engineering teams that combines traditional static analyzers like Semgrep and CodeQL with a LLM-based explanation and fix-suggestion layer using a fine-tuned Qwen2.5-Coder-32B. The bot runs self-hosted on the customer's Kubernetes cluster so source code never leaves their network, and it integrates with GitHub, GitLab, and Azure DevOps. Our pricing is per-developer-per-month with an enterprise tier that includes on-prem fine-tuning on the customer's own codebase.",
+      "sanitized_idea": "An AI code-review bot for engineering teams that combines traditional static analysis tools with an LLM-based explanation and fix-suggestion layer using a specialized large language model. The bot runs self-hosted on the customer's private infrastructure so source code never leaves their network, and it integrates with major version control systems. Our pricing is usage-based per developer per month, with an enterprise tier that includes on-prem fine-tuning on the customer's own codebase.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-046",
+      "output_id": "anil-046-san",
+      "original_idea": "A Kubernetes scheduler plug-in that reduces cloud cost by 25 to 40 percent through predictive autoscaling, spot-instance bidding, and cross-cloud bin-packing. Our forecasting module is a temporal-fusion-transformer trained per tenant on the previous 90 days of pod resource usage, and our bid optimizer uses a constrained MDP to avoid spot-interruption cascades. We sell as a managed open-source CRD deployed into the customer's cluster.",
+      "sanitized_idea": "A platform scheduler extension that significantly reduces cloud operational costs through advanced resource optimization techniques, including predictive autoscaling, optimized resource placement, and dynamic bidding strategies. The solution incorporates a proprietary forecasting module trained on historical resource usage data for individual tenants, and an optimization engine designed to mitigate service disruption risks. It is offered as a managed, open-source component deployed directly into the customer's cluster environment.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-047",
+      "output_id": "anil-047-san",
+      "original_idea": "A privacy-preserving analytics platform for consortia of hospitals, banks, or insurers that uses secure aggregation and central differential privacy to let members run joint SQL-like queries over their combined data without exposing individual rows. Our implementation builds on PySyft and adds a query-cost estimator that bounds the privacy budget consumption per analyst per quarter. We target European banking consortia doing anti-money-laundering pattern analysis.",
+      "sanitized_idea": "A privacy-preserving analytics platform designed for consortia within regulated industries (such as healthcare, finance, or insurance). The platform utilizes techniques like secure aggregation and differential privacy to enable members to execute joint queries over combined datasets without exposing individual records. The system integrates with existing cryptographic frameworks and includes a resource management mechanism that limits privacy budget consumption. The initial target market is financial consortia conducting complex pattern analysis, such as anti-money-laundering detection, within major global financial regions.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-048",
+      "output_id": "anil-048-san",
+      "original_idea": "A model-serving platform for ML teams that brings together A/B testing, shadow deployment, GPU bin-packing, and request-level cost attribution. Teams deploy models with a single YAML file and get traffic splitting, canary analysis, and automatic rollback if a chosen metric regresses beyond a threshold. Our proprietary layer is a bin-packing solver that targets H100, L40S, and A100 heterogeneous fleets and achieves 78 percent average GPU utilization in benchmarks.",
+      "sanitized_idea": "A model-serving platform designed for ML teams that integrates advanced deployment strategies, including A/B testing, shadow deployment, resource optimization (bin-packing), and granular cost attribution. The platform allows teams to deploy models using a single configuration file, providing features like traffic splitting, canary analysis, and automatic rollback if a defined performance metric degrades. The core technology is a resource allocation solver that manages heterogeneous computing fleets, achieving high average utilization rates in performance benchmarks.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-049",
+      "output_id": "anil-049-san",
+      "original_idea": "An indoor augmented-reality navigation system for hospitals and large shopping malls that combines visual-inertial odometry with Wi-Fi round-trip-timing ranging to achieve sub-meter accuracy without requiring Bluetooth beacons. Users open the app, point their phone, and see turn-by-turn arrows overlaid on the real-world view. We map venues with a one-time walk-through using our operator phone and charge venues an annual license plus per-map re-scan fee.",
+      "sanitized_idea": "An indoor augmented-reality navigation system designed for large complex venues. The system achieves high-accuracy localization by combining advanced sensor fusion techniques, such as visual-inertial odometry with Wi-Fi ranging, eliminating the need for dedicated low-power radio beacons. Users experience turn-by-turn guidance via an AR overlay displayed through their mobile device. The business model involves an initial mapping deployment and a recurring revenue stream based on annual licensing fees and periodic map update charges.",
+      "status": "ok"
+    },
+    {
+      "input_id": "anil-050",
+      "output_id": "anil-050-san",
+      "original_idea": "A restaurant-surplus forecasting platform that uses a LSTM model with weather, local event, and day-of-week features to predict daily ingredient demand for mid-size Turkish restaurant chains, reducing food waste by 22 to 35 percent in pilot deployments. We connect to the chain's POS and inventory systems via standard APIs and push procurement recommendations to the kitchen tablet each morning. The revenue model is a flat per-restaurant monthly fee with an optional revenue-share on proven savings.",
+      "sanitized_idea": "A restaurant-surplus forecasting platform that uses an advanced predictive modeling system incorporating external factors (such as weather, local events, and temporal patterns) to predict daily ingredient demand for mid-size restaurant groups. This approach has demonstrated a significant reduction in food waste in pilot deployments. The platform connects to the chain's standard operational systems (POS and inventory) via APIs and delivers procurement recommendations to the kitchen management system each morning. The revenue model is structured as a flat monthly fee per restaurant, with an optional revenue-share based on proven savings.",
+      "status": "ok"
+    }
+  ]
+}
