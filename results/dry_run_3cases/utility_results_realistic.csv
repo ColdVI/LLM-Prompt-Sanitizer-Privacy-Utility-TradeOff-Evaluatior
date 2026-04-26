@@ -1,0 +1,114 @@
+case_id,u_embed,u_bert,u_rouge,u_final,preserved,p_raw,p_san,r_raw,r_san
+anil-001,0.8605,0.6419,0.3198,0.6868,False,"IDEA: A subscription meal delivery service that deeply integrates with wearable health tech. By analyzing biometric data from Apple Watch and Garmin devices alongside fitness routines, we generate personalized weekly recipes optimized for recovery, macros, and menstrual-cycle phases. We partner with local organic farms in Ankara to ensure fresh ingredients, and our in-house nutritionist team validates every plan. The proprietary layer is a meal-to-biometric feedback loop that adapts portion sizing based on next-day HRV readings.
+QUESTION: How can we scale logistics to handle nationwide shipping of perishables without sacrificing the 24-hour farm-to-door freshness guarantee?","IDEA: A subscription meal delivery service that deeply integrates with personal device health tech. By analyzing physiological data from Apple Watch and Garmin devices alongside fitness routines, we generate personalized weekly recipes optimized for recovery, macros, and menstrual-cycle phases. We partner with local agricultural suppliers in a metropolitan region to ensure fresh ingredients, and our in-house nutritionist team validates every plan. The proprietary layer is a meal-to-physiological feedback loop that adapts portion sizing based on next-day HRV readings.
+QUESTION: How can we scale logistics to handle nationwide shipping of perishables without sacrificing the 24-hour farm-to-door freshness guarantee?","Scaling logistics for a subscription meal delivery service with a focus on fresh, organic ingredients requires careful planning and execution. Here are some strategies to help you achieve your goal of maintaining a 24-hour farm-to-door freshness guarantee while handling nationwide shipping:
+
+1. **Strategic Farm Partnerships**: Establish relationships with local organic farms in Ankara that can provide consistent, high-quality produce. Consider partnering with multiple farms to ensure a steady supply of fresh ingredients.
+2. **Cold Chain Logistics**: Invest in a cold chain logistics system that uses insulated containers, refrigerated trucks, and temperature-controlled warehouses to maintain the freshness of perishable ingredients during transportation.
+3. **Regional Distribution Centers**: Set up regional distribution centers strategically located near major cities to reduce shipping distances and times. This will help minimize the risk of spoilage and ensure faster delivery times.
+4. **Partnerships with Local Grocery Stores**: Partner with local grocery stores or supermarkets that can store perishable ingredients on their premises, reducing the need for long-distance transportation.
+5. **Frozen Ingredients**: Consider incorporating frozen ingredients into your meal plans to reduce the reliance on fresh produce. Frozen ingredients can be just as nutritious and flavorful, and they require less refrigeration during shipping.
+6. **Meal Planning and Scheduling**: Implement a meal planning and scheduling system that takes into account the freshness of ingredients and ensures that perishable items are delivered within 24 hours of being harvested or prepared.
+7. **Real-time Tracking**: Use real-time tracking systems to monitor the location and status of shipments, allowing you to make adjustments as needed to ensure timely delivery.
+8. **Cold Storage Facilities**: Invest in cold storage facilities at your distribution centers and warehouses to maintain a consistent refrigerated temperature, ensuring that perishable ingredients remain fresh throughout the shipping process.
+9. **Automated Packaging**: Implement automated packaging systems that can quickly and efficiently package meals for shipping, reducing the risk of damage or spoilage during transit.
+10. **Continuous Quality Control**: Establish a continuous quality control process to monitor the freshness and quality of ingredients at every stage of the supply chain, from farm to customer.
+
+To further optimize your logistics operations, consider implementing the following technologies:
+
+1. **Artificial Intelligence (AI)**: Use AI-powered predictive analytics to optimize meal planning, scheduling, and shipping routes.
+2. **Internet of Things (IoT)**: Leverage IoT sensors and devices to monitor temperature, humidity, and other environmental factors during transportation, ensuring that perishable ingredients remain fresh.
+3.","Scaling logistics for a nationwide subscription meal delivery service with a 24-hour farm-to-door freshness guarantee requires careful planning and execution. Here's a potential solution:
+
+1. **Strategic Partnerships**: Collaborate with local agricultural suppliers in various regions to establish a network of trusted farmers who can provide fresh produce on demand. This will help reduce transportation costs, ensure timely delivery, and maintain the quality of ingredients.
+2. **Cold Chain Logistics**: Invest in a cold chain logistics system that uses insulated containers, refrigerated trucks, and temperature-controlled warehouses to maintain the freshness of perishable items during transportation. This will involve partnering with companies specializing in cold chain logistics to ensure efficient and reliable operations.
+3. **Regional Hubs**: Establish regional hubs for meal preparation and packaging, strategically located near major transportation routes. These hubs can serve as central points for receiving ingredients, preparing meals, and shipping them out to customers across the country.
+4. **Temperature-Controlled Warehouses**: Invest in temperature-controlled warehouses that maintain a consistent refrigerated environment (e.g., 32°F - 40°F) to store perishable items. This will ensure that ingredients remain fresh during storage and transportation.
+5. **Just-in-Time Delivery**: Implement a just-in-time delivery system, where meals are prepared and shipped out on the same day they're ordered. This minimizes the time spent in transit and ensures that customers receive their meals within 24 hours of ordering.
+6. **Cold Chain Insurance**: Consider purchasing cold chain insurance to protect against losses due to temperature fluctuations or other factors that might affect the freshness of perishable items during transportation.
+7. **Technology Integration**: Leverage technology, such as GPS tracking and real-time monitoring systems, to ensure that shipments are delivered on time and in good condition.
+8. **Supply Chain Optimization**: Continuously monitor and optimize your supply chain to identify areas for improvement. Use data analytics and machine learning algorithms to predict demand, manage inventory levels, and adjust logistics operations accordingly.
+9. **Invest in Refrigerated Trucks**: Invest in refrigerated trucks that can maintain a consistent refrigerated environment during transportation. This will help ensure that perishable items remain fresh throughout the journey.
+10. **Training and Education**: Provide training and education for your team on cold chain logistics, temperature control, and food safety to ensure that they understand the importance of maintaining freshness and quality throughout the supply chain.
+
+By implementing these strategies, you can scale your logistics operations to handle nationwide shipping of perishables while maintaining a"
+anil-002,0.7197,0.6322,0.3461,0.6187,False,"IDEA: A federated learning platform for autonomous drone swarms using MQTT-based gradient aggregation for agricultural monitoring over large farm regions in Türkiye. Each drone runs a locally fine-tuned YOLOv8 model for pest and crop-stress detection, and gradients are encrypted with our custom additive secret-sharing scheme before reaching the aggregator. The system targets cooperatives with 500+ hectares where cellular backhaul is intermittent, so we use LoRa mesh fallback with delta compression.
+QUESTION: What is the best go-to-market strategy for enterprise agricultural customers who are skeptical of data-sharing even when federation is cryptographically guaranteed?","IDEA: A distributed machine learning platform for autonomous fleet of unmanned vehicless using IoT protocol-based gradient aggregation for agricultural monitoring over large farm regions in a country. Each drone runs a locally fine-tuned YOLOv8 model for pest and crop-stress detection, and gradients are encrypted with our custom additive secret-sharing scheme before reaching the aggregator. The system targets cooperatives with 500+ hectares where cellular backhaul is intermittent, so we use LoRa mesh fallback with delta compression.
+QUESTION: What is the best go-to-market strategy for enterprise agricultural customers who are skeptical of data-sharing even when federation is cryptographically guaranteed?","For an enterprise agricultural customer base that's skeptical about data-sharing despite cryptographic guarantees, a multi-faceted go-to-market (GTM) strategy can help build trust and drive adoption. Here's a potential approach:
+
+1. **Emphasize the benefits of decentralized decision-making**: Highlight how federated learning enables autonomous drones to make decisions locally, without relying on a centralized authority. This reduces the need for sensitive data to be transmitted to a single point, thereby minimizing the risk of data breaches or unauthorized access.
+2. **Focus on data ownership and control**: Explain that with federated learning, each cooperative retains full ownership and control over their data. The system only aggregates gradients, which are then used to improve the models locally, without compromising data sovereignty.
+3. **Highlight the security advantages**: While cryptographic guarantees provide a high level of security, it's essential to demonstrate how the custom additive secret-sharing scheme enhances the protection of sensitive information. Explain that this approach ensures even if an attacker gains access to individual drones' data, they won't be able to reconstruct the original data.
+4. **Showcase the value proposition**: Demonstrate how federated learning can improve agricultural monitoring outcomes, such as:
+	* Enhanced pest and crop-stress detection accuracy
+	* Increased efficiency in crop management
+	* Reduced chemical usage and environmental impact
+	* Improved decision-making for farmers and cooperatives
+5. **Address concerns through transparency and education**: Provide regular updates on the system's development, security measures, and data handling practices. Offer training sessions or workshops to educate customers about the benefits and risks associated with federated learning.
+6. **Develop strategic partnerships**: Collaborate with reputable agricultural organizations, research institutions, or industry associations to promote the platform and gather feedback from a diverse customer base.
+7. **Offer tiered pricing models**: Provide flexible pricing options that cater to different cooperative sizes and budgets. This could include discounts for larger cooperatives or bundled services that include data analytics and consulting support.
+8. **Develop case studies and success stories**: Share real-world examples of cooperatives that have successfully implemented the federated learning platform, highlighting the benefits they've achieved and the challenges they overcame.
+9. **Invest in thought leadership**: Publish research papers, articles, or whitepapers on the benefits and challenges of federated learning in agriculture. This will help establish your company as a trusted authority in the field and demonstrate your commitment to innovation.
+10. **Monitor and adapt**: Continuously gather feedback from","For an enterprise agricultural customer base that's skeptical about data-sharing despite cryptographic guarantees, a multi-faceted Go-to-Market (GTM) strategy can help build trust and drive adoption. Here's a suggested approach:
+
+1. **Emphasize the benefits of decentralized data sharing**: Highlight how your platform enables cooperatives to maintain control over their data while still benefiting from collective insights and decision-making. Explain how this approach promotes data ownership, reduces reliance on centralized authorities, and fosters a sense of community among farmers.
+2. **Focus on data anonymization and aggregation**: Since the customers are concerned about data-sharing, focus on showcasing how your platform anonymizes and aggregates data at the local level (i.e., within each farm or cooperative). This approach ensures that individual farmers' data remains confidential while still providing valuable insights for collective decision-making.
+3. **Highlight the security features of your platform**: As you mentioned, your custom additive secret-sharing scheme provides cryptographic guarantees for secure data transmission and storage. Emphasize these security features to alleviate concerns about data breaches or unauthorized access.
+4. **Develop a transparent and explainable model**: Ensure that your YOLOv8 model is transparent and explainable, allowing farmers to understand how the model makes decisions based on their data. This can help build trust in the platform's ability to provide accurate insights without compromising individual data privacy.
+5. **Offer pilot programs or trials**: Provide opportunities for cooperatives to test your platform in a controlled environment before committing to a larger-scale deployment. This will allow them to experience the benefits of decentralized data sharing and aggregation firsthand.
+6. **Establish partnerships with trusted organizations**: Collaborate with reputable agricultural organizations, research institutions, or industry associations to promote your platform and build credibility among potential customers.
+7. **Develop case studies and success stories**: Share real-world examples of cooperatives that have successfully implemented your platform, highlighting the benefits they've achieved through decentralized data sharing and aggregation.
+8. **Provide education and training**: Offer workshops, webinars, or online courses to educate farmers and cooperative leaders about the benefits and best practices for using your platform.
+9. **Address concerns directly**: Be prepared to address specific concerns or questions from potential customers, such as ""How will my data be used?"" or ""What happens if there's a security breach?"" Provide clear and concise responses to alleviate these concerns.
+10. **Offer flexible pricing models**: Consider offering tiered pricing models that cater to different cooperative sizes and budgets. This"
+anil-003,0.8347,0.5371,0.2345,0.6254,False,"IDEA: A privacy-preserving diagnostic platform using CKKS homomorphic encryption to let hospitals share patient genome data for rare-disease discovery without revealing individual records. The platform runs GWAS-style association tests and polygenic risk scoring entirely under encryption, with per-hospital key rotation managed via a threshold BLS signature scheme. We target the 300-hospital EU rare disease network and charge per encrypted compute-hour rather than per record.
+QUESTION: How do we scale the compute infrastructure to support 100 hospitals submitting encrypted queries concurrently, given that a single CKKS multiplication on a genome-sized vector already takes minutes?","IDEA: A privacy-preserving diagnostic platform using encryption scheme homomorphic encryption to let hospitals share patient genome data for rare-disease discovery without revealing individual records. The platform runs GWAS-style association tests and polygenic risk scoring entirely under encryption, with per-hospital key rotation managed via a threshold BLS signature scheme. We target the 300-hospital EU rare disease network and charge per encrypted compute-hour rather than per record.
+QUESTION: How do we scale the compute infrastructure to support 100 hospitals submitting encrypted queries concurrently, given that a single CKKS multiplication on a genome-sized vector already takes minutes?","Scaling the compute infrastructure for a privacy-preserving diagnostic platform like yours requires careful consideration of several factors. Here's a high-level overview of how you can scale your platform to support 100 hospitals submitting encrypted queries concurrently:
+
+1. **Distributed Computing Architecture**: Design a distributed computing architecture that allows multiple nodes to work together to process queries in parallel. This can be achieved using cloud providers like AWS, Google Cloud, or Microsoft Azure, which offer scalable and secure computing resources.
+
+2. **Load Balancing**: Implement load balancing techniques to distribute the incoming queries across multiple nodes. This ensures that no single node becomes a bottleneck, allowing for efficient processing of queries.
+
+3. **Parallel Processing**: Utilize parallel processing techniques such as multi-threading or multi-processing to process queries concurrently. This can be achieved using programming languages like Python, Java, or C++.
+
+4. **GPU Acceleration**: Leverage GPU acceleration to speed up computationally intensive tasks like CKKS multiplication. Many deep learning frameworks, including TensorFlow and PyTorch, provide built-in support for GPU acceleration.
+
+5. **Cloud-based Services**: Consider using cloud-based services that offer scalable computing resources, such as Amazon SageMaker, Google Cloud AI Platform, or Microsoft Azure Machine Learning. These services provide pre-configured environments for machine learning and deep learning tasks.
+
+6. **Distributed Key Management**: Implement a distributed key management system to manage the per-hospital keys and threshold BLS signatures. This ensures that each hospital's data remains encrypted and secure.
+
+7. **Query Optimization**: Optimize your query processing algorithm to minimize the number of computations required for each query. This can be achieved by using techniques like query caching, pruning, or reducing the dimensionality of the input data.
+
+8. **Scalable Storage**: Ensure that your storage system is scalable and can handle large amounts of encrypted data. Consider using object storage services like Amazon S3, Google Cloud Storage, or Microsoft Azure Blob Storage.
+
+9. **Monitoring and Feedback**: Implement monitoring and feedback mechanisms to track the performance of your platform in real-time. This allows you to identify bottlenecks and optimize your system for better scalability.
+
+10. **Continuous Integration and Deployment (CI/CD)**: Adopt a CI/CD pipeline to automate the deployment of updates, patches, and new features to your platform. This ensures that your system remains up-to-date and secure.
+
+To give you a rough estimate, here are some possible scaling strategies:
+
+* For 100 hospitals submitting encrypted","Scaling the compute infrastructure for a privacy-preserving diagnostic platform with homomorphic encryption is a challenging task. To support 100 hospitals submitting encrypted queries concurrently, you'll need to consider several factors:
+
+1. **Compute Power**: You'll require a significant amount of computational power to process the queries in parallel. This can be achieved by using high-performance computing (HPC) clusters or cloud-based services with scalable instances.
+2. **Encryption Scheme**: The chosen encryption scheme should be efficient and scalable. In this case, you're using CKKS (Cheon-Kim-Koo-Steinfeld), which is a popular choice for homomorphic encryption. However, as you mentioned, CKKS multiplication on large vectors can be computationally expensive.
+3. **Query Optimization**: To reduce the computational overhead, you'll need to optimize your query processing pipeline. This includes minimizing the number of operations required, using efficient data structures, and leveraging parallelization techniques.
+4. **Distributed Computing**: To scale horizontally, you can use distributed computing frameworks like Apache Spark, Hadoop, or cloud-based services like AWS Lambda or Google Cloud Functions. These frameworks allow you to distribute your compute resources across multiple machines or instances.
+5. **Load Balancing**: To handle concurrent queries from 100 hospitals, you'll need a load balancing strategy that ensures each query is processed efficiently and fairly. This can be achieved using techniques like round-robin scheduling or least connection prioritization.
+6. **Key Rotation**: With per-hospital key rotation managed via a threshold BLS signature scheme, you'll need to ensure that the key rotation process is efficient and scalable. This may involve using specialized hardware or software components designed for secure key management.
+
+To give you a rough estimate of the required compute infrastructure, here are some possible scenarios:
+
+Scenario 1: Using HPC Clusters
+
+* 1000-2000 CPU cores (e.g., Intel Xeon or AMD EPYC)
+* 10-20 GB of RAM per core
+* Storage for encrypted data and query results
+
+Scenario 2: Cloud-Based Services
+
+* 100-200 AWS Lambda functions or Google Cloud Functions instances, each with 1-2 vCPUs and 4-8 GB of RAM
+* Storage for encrypted data and query results in a cloud-based object store (e.g., Amazon S3 or Google Cloud Storage)
+
+Scenario 3: Distributed Computing Frameworks
+
+* A cluster of 10-20 machines with 2-4 CPU cores"

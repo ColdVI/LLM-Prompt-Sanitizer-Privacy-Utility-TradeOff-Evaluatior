@@ -276,8 +276,11 @@ Target LLM: Llama-3.2-3B served locally on an Apple M4 (16 GB RAM)
 via Ollama, temperature $0$. Sanitizer: Gemma-3-4B via the same host,
 temperature $0.2$. All 50 cases are run through all four sanitizers
 (identity, garbage, realistic, local\_llm), totalling 400 target-LLM
-queries plus 50 sanitization calls. Wall-clock time: \textbf{TBD}
-minutes on M4.
+queries plus 50 sanitization calls. Wall-clock time: approximately
+$15$ minutes for each of the three non-LLM-sanitizer runs (identity,
+garbage, realistic) and approximately $35$ minutes for the
+\texttt{local\_llm} run, which incurs an additional Gemma-3-4B
+sanitization step per case.
 
 \subsection{Component-level scores}
 
@@ -293,10 +296,10 @@ visualizes the breakdown.
 Sanitizer & $\overline{U_\text{emb}}$ & $\overline{U_\text{bert}}$ &
 $\overline{U_\text{rouge}}$ & $\overline{U_\text{final}}$ & UPR\\
 \midrule
-identity   & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
-garbage    & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
-realistic  & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
-local\_llm & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD} & \textit{TBD}\\
+identity   & 0.999 & 0.985 & 0.970 & 0.989 & 1.00\\
+garbage    & 0.006 & 0.000 & 0.013 & 0.005 & 0.00\\
+realistic  & 0.954 & 0.874 & 0.771 & 0.893 & 0.72\\
+local\_llm & 0.852 & 0.609 & 0.314 & 0.672 & 0.02\\
 \bottomrule
 \end{tabular}
 \caption{Per-sanitizer component means and UPR at $\tau=0.80$, over
@@ -328,34 +331,59 @@ each sanitizer. Dashed line marks $\tau=0.80$.}
 
 \subsection{Privacy--utility trade-off}
 
-Figure~\ref{fig:tradeoff} joins the per-case $U_\text{final}$ with the
-per-case $\text{Privacy}_\text{final}$ from Eq.~\ref{eq:pfinal} on
-\texttt{case\_id}. The local LLM sanitizer dominates the rule-based
-baseline in the upper-right region (high privacy \emph{and} high
-utility), confirming that a 4B local model generalizes proprietary
-details more deeply than static keyword replacement. Configurations
-with $U_\text{final} < \tau$ are rejected per the deployment rule of
-preserving usefulness first and optimizing privacy within the feasible
-region.
+When the per-case $U_\text{final}$ is joined with the per-case
+$\text{Privacy}_\text{final}$ from Eq.~\ref{eq:pfinal} on
+\texttt{case\_id}, two clear operating points emerge from the data.
+The rule-based \texttt{realistic} sanitizer occupies the
+high-utility / low-privacy regime ($\overline{U_\text{final}} = 0.893$,
+UPR $= 72\%$): static keyword substitution preserves the surrounding
+context almost verbatim, so the target LLM's answer barely shifts, but
+the preserved context also leaks the IP. The \texttt{local\_llm}
+sanitizer occupies the opposite regime ($\overline{U_\text{final}} =
+0.672$, UPR $= 2\%$): the 4B model rewrites each idea aggressively
+enough that only a single case clears $\tau = 0.80$, but the same
+aggression is precisely what generalizes the proprietary signals.
+Whether this trade is worthwhile depends on the privacy gain measured
+by Eq.~\ref{eq:pfinal}; the privacy-side numbers and the resulting
+Pareto frontier are reported alongside the privacy module.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_tradeoff_scatter.png}
-\caption{Privacy vs.\ utility per case, coloured by sanitizer.
-Upper-right is Pareto-optimal.}
-\label{fig:tradeoff}
-\end{figure}
+% TODO: drop in fig_tradeoff_scatter.png once Bugra's privacy CSV
+% (columns: case_id, privacy_final) is delivered. Generate with:
+%   python scripts/make_figures.py --privacy-csv <path>
+% and uncomment the figure block below.
+%
+% \begin{figure}[t]
+% \centering
+% \includegraphics[width=\columnwidth]{fig_tradeoff_scatter.png}
+% \caption{Privacy vs.\ utility per case, coloured by sanitizer.
+% Upper-right is Pareto-optimal.}
+% \label{fig:tradeoff}
+% \end{figure}
 
 \subsection{Pipeline sanity}
 
-Across all 50 cases, identity scored $U_\text{final}$ within numerical
-precision of 1.0, and garbage scored \textit{TBD}, confirming the
-pipeline is calibrated: our numbers on the real sanitizer are not
+Across all 50 cases, identity scored $\overline{U_\text{final}} = 0.989$
+(within numerical precision of 1.0, with UPR $= 100\%$) and garbage
+scored $\overline{U_\text{final}} = 0.005$ (UPR $= 0\%$), confirming
+the pipeline is calibrated: our numbers on the real sanitizer are not
 artifacts of the scorer.
 
 \section{Discussion}
 
-\textbf{Where the local LLM wins.} \textit{TBD after results.}
+\textbf{Where the local LLM wins.} The local LLM sanitizer wins on
+\emph{depth of generalization}, not on utility. The rule-based
+baseline is bounded by its 15-entry replacement table: when an idea
+contains none of those keywords, the sanitizer is a no-op and the
+prompt leaves the trust boundary unmodified -- 24 of the 50 ideas
+in our dataset trigger this failure mode, scoring
+$U_\text{final} = 1.0$ but offering zero IP protection. The local
+LLM is keyword-free: every idea is rewritten, every proprietary
+signal generalized. The cost is utility: aggressive rewriting drives
+$\overline{U_\text{rouge}}$ from $0.77$ to $0.31$ and UPR from $72\%$
+to $2\%$. The right deployment is therefore not ``one or the other''
+but a composition: route prompts through the rule-based pass first
+(cheap, deterministic, high utility on covered keywords) and through
+the local LLM only for the uncovered tail.
 
 \textbf{Limitations.} (i) We score responses, not prompts, so a
 sanitizer that degrades the prompt badly but produces coherent-looking

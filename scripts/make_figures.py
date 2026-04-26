@@ -40,6 +40,8 @@ def load_utility_csvs(results_dir: Path, sanitizers: list[str]) -> pd.DataFrame:
 
 
 def summarize(df: pd.DataFrame, tau: float) -> pd.DataFrame:
+    df = df.copy()
+    df["preserved_at_tau"] = df["u_final"] >= tau
     grouped = df.groupby("sanitizer").agg(
         N=("case_id", "count"),
         mean_u_embed=("u_embed", "mean"),
@@ -47,7 +49,7 @@ def summarize(df: pd.DataFrame, tau: float) -> pd.DataFrame:
         mean_u_rouge=("u_rouge", "mean"),
         mean_u_final=("u_final", "mean"),
         std_u_final=("u_final", "std"),
-        UPR=("preserved", "mean"),
+        UPR=("preserved_at_tau", "mean"),
     ).round(4)
     grouped["tau"] = tau
     return grouped.reset_index()

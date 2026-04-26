@@ -28,6 +28,13 @@ tradeoff_graph.png
 logs/
 *.log
 
+# Track the banked 50-case results + figures (override the
+# utility_results*.csv rule above for the canonical results dir).
+!results/utility_results_*.csv
+!results/dry_run_3cases/utility_results_*.csv
+!results/fig_*.png
+!results/summary.csv
+
 # --- ML model caches (downloaded on first run) ---
 .cache/
 ~/.cache/huggingface/
