@@ -4,6 +4,7 @@ Produces:
   results/fig_component_means.png      per-metric mean bar chart per sanitizer
   results/fig_upr_by_sanitizer.png     UPR bar chart per sanitizer
   results/fig_ufinal_hist.png          U_final distribution overlay
+  results/fig_tau_sensitivity.png      UPR vs tau line chart per sanitizer
   results/fig_tradeoff_scatter.png     privacy_final vs u_final scatter
                                        (only if privacy CSV provided)
   results/summary.csv                  aggregated per-sanitizer stats
@@ -101,6 +102,35 @@ def plot_ufinal_hist(df: pd.DataFrame, tau: float, out: Path) -> None:
     plt.close(fig)
 
 
+def plot_tau_sensitivity(df: pd.DataFrame, out: Path) -> None:
+    """Line chart: UPR vs tau for each sanitizer, excluding garbage (always 0)."""
+    taus = [round(t, 2) for t in [i / 100 for i in range(50, 96, 5)]]
+    sanitizers = [s for s in df["sanitizer"].unique() if s != "garbage"]
+    colors = {"identity": "tab:green", "realistic": "tab:blue", "local_llm": "tab:orange"}
+    markers = {"identity": "o", "realistic": "s", "local_llm": "^"}
+
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for san in sanitizers:
+        sub = df[df["sanitizer"] == san]
+        uprs = [(sub["u_final"] >= t).mean() * 100 for t in taus]
+        ax.plot(taus, uprs,
+                label=san,
+                color=colors.get(san, None),
+                marker=markers.get(san, "o"),
+                linewidth=2, markersize=5)
+
+    ax.axvline(0.80, color="black", linestyle="--", linewidth=1, label=r"$\tau=0.80$ (chosen)")
+    ax.set_xlabel(r"Threshold $\tau$")
+    ax.set_ylabel("UPR (%)")
+    ax.set_title(r"Utility Preservation Rate vs. threshold $\tau$")
+    ax.set_ylim(-5, 105)
+    ax.set_xticks(taus)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+
+
 def plot_tradeoff(util_df: pd.DataFrame, privacy_csv: Path, out: Path) -> None:
     priv = pd.read_csv(privacy_csv)
     if "privacy_final" not in priv.columns or "case_id" not in priv.columns:
@@ -139,6 +169,7 @@ def main() -> None:
     plot_component_means(summary, rd / "fig_component_means.png")
     plot_upr(summary, args.tau, rd / "fig_upr_by_sanitizer.png")
     plot_ufinal_hist(df, args.tau, rd / "fig_ufinal_hist.png")
+    plot_tau_sensitivity(df, rd / "fig_tau_sensitivity.png")
 
     if args.privacy_csv and os.path.exists(args.privacy_csv):
         plot_tradeoff(df, Path(args.privacy_csv), rd / "fig_tradeoff_scatter.png")

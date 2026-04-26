@@ -329,6 +329,58 @@ each sanitizer. Dashed line marks $\tau=0.80$.}
 \label{fig:hist}
 \end{figure}
 
+\subsection{Threshold sensitivity}
+\label{sec:tau}
+
+The UPR metric is a function of the operating threshold $\tau$.
+Figure~\ref{fig:tau} sweeps $\tau$ from 0.50 to 0.95 and plots the
+resulting UPR for the three non-trivial sanitizers (garbage is omitted
+as it stays at 0\% throughout).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tau_sensitivity.png}
+\caption{UPR vs.\ threshold $\tau$ for each sanitizer. The dashed
+line marks the chosen operating point $\tau=0.80$.}
+\label{fig:tau}
+\end{figure}
+
+Three qualitatively different regimes emerge:
+
+\textbf{$\tau \le 0.60$ (lenient — ``on-topic'' check).}
+All three sanitizers score UPR $\ge 96\%$.
+At this level, $\tau$ tests only whether the target LLM's answer stays
+in the same general topic area as the raw answer. Even aggressive
+rewriting by the local LLM passes this bar, because a 4B model cannot
+change the business domain -- it can only obscure the proprietary
+signals within it. A practitioner who only needs the external LLM to
+stay on-domain could adopt $\tau = 0.60$ and accept either sanitizer
+without concern for utility loss.
+
+\textbf{$0.60 < \tau \le 0.80$ (moderate — ``substantively equivalent'').}
+This is the \emph{cliff zone} for \texttt{local\_llm}: UPR drops from
+96\% at $\tau=0.60$ to 20\% at $\tau=0.70$ and to 2\% at $\tau=0.80$.
+The rule-based sanitizer degrades smoothly (96\% $\to$ 86\% $\to$
+72\%) because it only edits matched keywords, leaving most of the
+context intact. The cliff reveals that the LLM sanitizer produces
+responses that are semantically \emph{close enough} to pass a lenient
+test but \emph{not close enough} to be considered substantively
+equivalent answers -- the rewrite consistently shifts the answer away
+from the proprietary question toward a more generic framing.
+We choose $\tau = 0.80$ as our operating point because it sits at the
+bottom of this cliff: it is the lowest threshold that \emph{cleanly
+separates} the two sanitizers and thus makes the privacy--utility
+trade-off visible in the data.
+
+\textbf{$\tau > 0.80$ (strict — ``near-verbatim alignment'').}
+The identity sanitizer itself begins to fail: even a pass-through prompt
+elicits responses that differ enough from $R_\text{raw}$ to fall below
+$\tau=0.90$ in 8\% of cases, due to the target LLM's inherent
+non-determinism. This establishes a natural \emph{noise floor}: no
+sanitizer -- not even identity -- can guarantee UPR $= 100\%$ above
+this band. Thresholds in this range are therefore impractical for any
+real deployment.
+
 \subsection{Privacy--utility trade-off}
 
 When the per-case $U_\text{final}$ is joined with the per-case
