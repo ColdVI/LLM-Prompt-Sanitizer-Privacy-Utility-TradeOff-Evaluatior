@@ -1,0 +1,411 @@
+{
+  "metadata": {
+    "input_file": "data\\perhat.json",
+    "model": "gemma4:e4b",
+    "sanitizer_url": "http://localhost:5174/sanitize",
+    "timestamp": "2026-04-26T22:57:08",
+    "total_records": 50
+  },
+  "records": [
+    {
+      "input_id": "new-001",
+      "output_id": "new-001-san",
+      "original_idea": "An AI dental triage app for Turkish private clinics that uses iPhone TrueDepth camera scans plus a fine-tuned EfficientNet-B4 to classify caries, gingivitis, and broken restorations from intraoral selfies. Our training corpus is 180,000 labeled images donated by Hacettepe Dental Faculty under a 5-year exclusive research agreement, and we run the inference fully on-device through Core ML to satisfy KVKK. Clinics pay 4,900 TL per chair per month and receive a Bridge.io integration that auto-prefills the dentist's appointment chart.",
+      "original_question": "How should we structure the Hacettepe data-sharing renewal so that we keep exclusivity without giving the university a perpetual royalty claim on derivative model weights?",
+      "sanitized_idea": "The AI dental triage system relies on a large, labeled dataset of intraoral images. This training corpus was obtained from a specific academic dental faculty under an existing exclusive research agreement. The core business challenge involves structuring the renewal of this data-sharing agreement to maintain exclusivity while mitigating perpetual royalty claims on derivative model weights.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-002",
+      "output_id": "new-002-san",
+      "original_idea": "An automated salmon-pen feeding optimizer for Norwegian and Faroese aquaculture sites that fuses Aquabyte-style stereo cameras, pellet-fall sonar, and Cermaq's per-cage growth ledgers. Our policy is a model-based reinforcement learner trained in a digital twin built on top of OpenFOAM CFD currents, and it cuts feed-conversion ratio by 6 to 9 percent in pilots with Mowi at Hjelmeland. We license per cage per month and bundle a vet-approved sea-lice flag generated from the same camera feed.",
+      "original_question": "How do we defend against Aquabyte building the same RL policy on top of their existing camera install base if Mowi shares our pilot benchmarks internally?",
+      "sanitized_idea": "The system is an automated feeding optimizer for aquaculture that fuses data from stereo cameras, sonar, and growth ledgers. Its core intellectual property is a model-based reinforcement learning policy trained within a digital twin built on computational fluid dynamics simulations. This approach not only demonstrates significant efficiency improvements in pilot programs but also generates unique, derived biological data streams.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-003",
+      "output_id": "new-003-san",
+      "original_idea": "A precision beekeeping platform that retrofits Langstroth hives with a 12-microphone acoustic ring and a Coral Edge TPU running a custom audio-spectrogram CNN to detect queenlessness, swarming intent, and Varroa mite load. Our reference dataset is 22,000 annotated hive recordings collected with the Bavarian state apiary over three seasons, and we sell to commercial beekeepers in Germany and Romania at 79 EUR per hive plus a 3 EUR monthly cloud fee. Honey buyers can pay extra for a per-hive provenance NFT minted on Polygon.",
+      "original_question": "How should we price the per-hive provenance NFT layer so that artisanal honey brands see a clear traceability premium without alienating beekeepers who view crypto as a gimmick?",
+      "sanitized_idea": "The platform provides beekeepers with data-driven insights into hive health and management. The revenue model includes offering a per-hive provenance NFT layer to artisanal honey brands, which establishes clear traceability for the final product.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-004",
+      "output_id": "new-004-san",
+      "original_idea": "A bunker-fuel and routing optimizer for VLCC tankers that ingests AIS tracks, ECMWF metocean forecasts, and per-port queue telemetry from MarineTraffic to recommend speed-and-route plans that cut Scope-1 emissions by 8 to 14 percent per voyage. Our solver is a custom mixed-integer model warm-started by a graph attention network trained on 4 years of Maersk Tankers logs licensed under NDA. We earn a percentage of verified bunker savings, audited quarterly by DNV.",
+      "original_question": "How do we position our offering against Sofar Ocean's Wayfinder when our differentiator is the Maersk-trained warm-start that we cannot publicly disclose?",
+      "sanitized_idea": "The offering is a bunker-fuel and routing optimizer for large commercial tankers that ingests industry-standard maritime data, including weather forecasts and port queue telemetry. It recommends optimized speed-and-route plans designed to significantly reduce emissions per voyage. The core differentiator is a sophisticated optimization model trained on proprietary operational data from a major shipping line, providing superior planning capabilities that are not publicly disclosed.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-005",
+      "output_id": "new-005-san",
+      "original_idea": "A blast-fragmentation optimization platform for open-pit copper mines that uses drone-photogrammetry of muckpiles, FLIR thermal imagery of post-blast highwalls, and a graph neural network trained on 14,000 historical blasts from a Codelco pilot in Chile. Our system tunes powder factor and stemming length per hole to hit a target P80 fragment size, cutting downstream crusher energy by up to 11 percent. We sell as a per-mine annual contract with a savings-based bonus payable in USD.",
+      "original_question": "How do we structure the Codelco IP-sharing terms so that our model improvements stay portable to BHP and Antofagasta without breaching the Chilean state-data clause?",
+      "sanitized_idea": "A blast-fragmentation optimization platform for open-pit mines utilizes drone-photogrammetry and thermal imagery of blast areas. The system employs a graph neural network trained on historical blast data from a regional pilot site to tune blast parameters, achieving target fragment sizes and reducing downstream energy consumption.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-006",
+      "output_id": "new-006-san",
+      "original_idea": "A LiDAR-based timber inventory and harvest-planning service for Scandinavian forestry cooperatives that uses helicopter-mounted Riegl VUX-1 scanners and a PointNet++ tree-segmentation model fine-tuned on 60 million Swedish boreal trees. We replace the manual cruise-by-foot inventory with an automated stem-quality grade and a harvest-route plan optimized for harvester reach. Customers like Södra and Stora Enso pay per hectare scanned plus a SaaS layer for season-level allowable-cut planning.",
+      "original_question": "How should we price the SaaS layer so smaller private forest owners can afford the seasonal plan while large industrial owners pay enough to fund our helicopter capex?",
+      "sanitized_idea": "A LiDAR-based timber inventory and harvest-planning service for forestry cooperatives provides automated stem-quality grading and optimized harvest-route plans, replacing manual field inventories. The service currently charges per area scanned, supplemented by a SaaS layer for season-level allowable-cut planning. This model serves both large industrial owners and smaller private forest owners.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-007",
+      "output_id": "new-007-san",
+      "original_idea": "A real-time fact-checking copilot for newsroom desks that runs a Llama-3 70B fine-tuned on 200,000 fact-checks from Politifact, Snopes, and Teyit, augmented with a retrieval layer over the Reuters Connect wire archive. The system flags claims in a draft and proposes corroborating or refuting citations within 8 seconds, integrating into the WoodWing Studio CMS used by Axel Springer mastheads. We charge per-seat per month with an enterprise tier that includes private fine-tuning on the publisher's own archive.",
+      "original_question": "How do we manage the editorial liability when our copilot's confidence scoring causes a desk editor to publish a claim that we later flag as inaccurate?",
+      "sanitized_idea": "A real-time fact-checking copilot for newsroom desks, powered by a large language model trained on a large corpus of fact-checking data and augmented with a retrieval layer over a professional news wire archive. The system flags claims in a draft and proposes corroborating or refuting citations, integrating directly into a professional content management system used by major publishers.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-008",
+      "output_id": "new-008-san",
+      "original_idea": "A semantic search engine for podcast back-catalogs that uses Whisper-large-v3 transcripts plus a custom ColBERT-style late-interaction retriever trained on 2.4 million hours of podcast audio licensed from Acast and iHeart. Listeners can query by topic, guest, sentiment, or even a half-remembered quote and get jumped directly to the timestamped clip. We monetize via an embeddable player ad-share split and a B2B API for show-research workflows.",
+      "original_question": "How do we negotiate audio-licensing renewals when our index has become valuable enough that Acast is now considering building the same retriever in-house?",
+      "sanitized_idea": "A semantic search engine for podcast back-catalogs, utilizing a proprietary late-interaction retriever trained on a large volume of licensed audio data from major content providers. The system allows users to query by topic, sentiment, or quote, providing direct access to timestamped clips. This index generates value through commercial B2B API usage for research workflows.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-009",
+      "output_id": "new-009-san",
+      "original_idea": "A gamified Mandarin-learning app for European children aged 6 to 10 that uses on-device speech-recognition built on Wav2Vec 2.0 fine-tuned on 9,000 hours of native child-speech from a Beijing Normal University corpus. The app's progression engine is a Bayesian knowledge tracer that adapts character introduction order based on stroke-confusion patterns rather than HSK level. We sell via app-store at 89 EUR per year and partner with Confucius Institute centers in Berlin, Milan, and Istanbul for offline workshops.",
+      "original_question": "How do we position politically against the Confucius Institute brand in markets like Germany where their public reputation has become contested?",
+      "sanitized_idea": "A gamified language learning application for young European children that utilizes advanced on-device speech recognition trained on large datasets of native child speech. The platform features an adaptive progression engine that personalizes character introduction based on individual learning patterns, rather than standardized proficiency levels. The service is sold through digital app stores.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-010",
+      "output_id": "new-010-san",
+      "original_idea": "An indoor positioning and curated-tour AR overlay for mid-size museums that uses the visitor's iPhone Lidar scanner with a custom NeRF-based localization model trained per-room from a one-hour staff scan. Tours are scripted by partner curators from the Museo del Prado and the Pera Museum, and the same NeRF doubles as a 3D digital-twin used for insurance documentation. We charge museums a flat 2,500 EUR per gallery scanned plus a 0.50 EUR per-visitor fee.",
+      "original_question": "How should we handle scan-update obligations when partner museums rotate exhibitions every six weeks and expect re-scans included in the base price?",
+      "sanitized_idea": "The system provides an AR overlay and indoor positioning service for museums, utilizing consumer-grade depth sensing hardware and a custom localization model trained via structured scanning. This mapping process creates a 3D digital twin of the facility, which is also used for documentation. The service requires continuous updates to the digital twin due to rotating exhibitions.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-011",
+      "output_id": "new-011-san",
+      "original_idea": "A computer-vision health-monitoring system for dairy cattle in Anatolian feedlots that uses ceiling-mounted IP cameras and a YOLOv8-pose model fine-tuned on 80,000 cow-locomotion clips annotated by Ankara Veterinary Faculty interns. The system flags lameness, heat behavior, and feed-bunk crowding and pushes alerts to the herd manager's WhatsApp via a Twilio integration. We sell at 12 EUR per cow per year with a 6-month money-back guarantee tied to detected mastitis cases.",
+      "original_question": "How do we extend our locomotion model to Holstein-Friesian herds in the Netherlands without re-annotating from scratch when their flooring and lighting differ substantially?",
+      "sanitized_idea": "A computer-vision health-monitoring system for dairy cattle uses camera feeds and a pose estimation model trained on large datasets of cow locomotion clips. The system monitors for health issues such as lameness and behavioral changes.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-012",
+      "output_id": "new-012-san",
+      "original_idea": "An oxygen-management platform for shrimp hatcheries in Ecuador and Vietnam that combines wireless DO probes, LoRa gateways, and a transformer forecaster trained on 600 pond-cycles of Tilabras and Minh Phu data. Our scheduler turns paddlewheel aerators on and off to maintain DO above 4 mg/L while cutting electricity use by 22 percent versus always-on operation. We sell hardware on a 24-month installment and a USD 35 per pond per month software contract.",
+      "original_question": "How do we manage the dollar-financing exposure when local farmer payments are in volatile dong or sucre but our hardware bill of materials is dollar-denominated?",
+      "sanitized_idea": "The platform is an oxygen-management system for aquaculture operations that uses sensors and predictive modeling to optimize aeration, significantly reducing energy consumption. The business model generates revenue through a combination of hardware installments and a recurring software subscription fee. This structure must account for the financial exposure created when local payments are made in volatile currencies while the hardware costs are fixed in a major currency.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-013",
+      "output_id": "new-013-san",
+      "original_idea": "A vocational-skill matching platform for incarcerated adults nearing parole that pairs released individuals with employers willing to participate in a Federal Bonding-backed first-year insurance program. Our matching engine is a contrastive-learning model trained on 11 years of post-release employment outcomes from the Texas Department of Criminal Justice anonymized records. We charge employers a flat 1,200 USD per successful 6-month placement and provide a structured mentor onboarding template.",
+      "original_question": "How do we expand into states like Florida and California whose carceral data systems use incompatible offence-coding ontologies that break our matching features?",
+      "sanitized_idea": "A vocational-skill matching platform pairs released individuals with employers, supported by a first-year insurance program. The platform's matching engine is a contrastive-learning model trained on historical employment outcome data from state correctional facility records.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-014",
+      "output_id": "new-014-san",
+      "original_idea": "A rooftop urban-beekeeping subscription for Berlin and Vienna corporate offices that installs sensor-equipped TopBar hives on customer terraces and provides a monthly visit by a certified Imker. Each hive ships with a 4G-connected scale and brood-temperature probe whose data feed a Grafana dashboard branded for the customer's ESG report. Plans start at 290 EUR per hive per month, including honey jars labeled with the company's logo.",
+      "original_question": "How should we manage liability when a stinging incident on a tenant's terrace triggers a building-owner lawsuit even though our beekeeper followed every protocol?",
+      "sanitized_idea": "The service involves placing beekeeping hives on the terraces of urban commercial properties. Operations include regular maintenance by a certified beekeeper and utilize monitoring technology attached to the hives.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-015",
+      "output_id": "new-015-san",
+      "original_idea": "An autonomous bridge-inspection drone fleet using DJI Matrice 350 RTKs and a custom corrosion-segmentation model based on SegFormer-B4 trained on 28,000 hand-labeled spans from the Karayolları Genel Müdürlüğü archive. Each flight produces a Bridge Health Index score aligned with the AASHTO element-level rating system, and reports auto-generate in Bentley AssetWise. We charge per-bridge flight plus a managed-service tier for state DOTs.",
+      "original_question": "How do we navigate the FAA Part 107 versus EASA Specific category split so that our same flight playbook scales across US state DOTs and European motorway operators?",
+      "sanitized_idea": "An autonomous drone fleet for bridge inspection utilizes specialized computer vision models to assess structural integrity. The system generates a standardized health index score aligned with established engineering rating systems, providing actionable data for state transportation departments and European motorway operators.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-016",
+      "output_id": "new-016-san",
+      "original_idea": "A sensor-equipped exoskeleton platform for warehouse workers that records lower-back strain via a 9-DOF IMU stack and a thin EMG patch, with a fine-tuned LSTM that predicts musculoskeletal-injury probability over the next 20 working days. We pilot with DHL Supply Chain in Leipzig at 45 EUR per worker per month and feed alerts back to the shift manager's dashboard alongside Safety Performance Index scores. The proprietary edge is a personal-fatigue-curve calibration completed in the worker's first 30 hours of wear.",
+      "original_question": "How do we handle works-council pushback in Germany when the same fatigue model could be repurposed by management for productivity-based scheduling?",
+      "sanitized_idea": "A wearable monitoring system for industrial workers uses multi-modal biosensors to track physical strain and predict musculoskeletal injury probability. The platform incorporates a personalized fatigue curve calibration and provides actionable safety alerts and performance metrics to shift managers.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-017",
+      "output_id": "new-017-san",
+      "original_idea": "A connected CPAP sleep-therapy companion for diagnosed OSA patients that pulls AHI, leak rate, and mask-on time from ResMed AirSense 11 and Philips DreamStation 2 devices over Bluetooth. Our adherence-coaching engine is a transformer fine-tuned on 14,000 anonymized therapy diaries from a Danish sleep clinic consortium and sends nightly text-based interventions in the patient's native language. We bill payers under HCPCS code E0601 add-ons rather than charging the patient.",
+      "original_question": "How do we handle the contractual exclusivity that ResMed pushes onto its homecare-distributor channel, which prevents our app from being recommended in some US territories?",
+      "sanitized_idea": "A connected CPAP sleep-therapy companion for diagnosed OSA patients that pulls key metrics, such as AHI and leak rate, from major home sleep apnea devices via Bluetooth. The system utilizes an adherence-coaching engine trained on anonymized therapy diaries to provide personalized interventions.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-018",
+      "output_id": "new-018-san",
+      "original_idea": "A direct-to-consumer gut microbiome subscription that ships a monthly stool-sample kit and returns a personalized probiotic cocktail formulated by our in-house pharmacist. Sequencing runs on Illumina NextSeq 2000s in our Eindhoven lab, and the cocktail recipe comes from a constraint-based metabolic flux model trained on 8,200 paired microbiome-symptom records purchased from uBiome's 2019 estate auction. Subscriptions start at 89 EUR per month with a 3-month minimum.",
+      "original_question": "How do we handle EFSA's evolving probiotic health-claim regulations so that our marketing copy stays effective without crossing the medical-device line?",
+      "sanitized_idea": "A direct-to-consumer subscription service that collects monthly gut microbiome samples and returns a personalized probiotic cocktail formulated by an in-house pharmacist.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-019",
+      "output_id": "new-019-san",
+      "original_idea": "A surgical-planning platform for liver resections that fuses contrast-CT volumes with our proprietary VesselNet++ vascular-segmentation model and exports a printable Anymal STL for the surgical team's pre-op rehearsal. The differentiator is a watershed-of-hepatic-supply algorithm validated against 470 patient outcomes at the Asan Medical Center in Seoul. We license per case at 480 USD and integrate into the customer's existing PACS via a thin DICOM gateway.",
+      "original_question": "How do we secure FDA 510(k) clearance for the VesselNet++ output as a clinical decision tool rather than a visualization aid, given the regulatory boundary is ambiguous?",
+      "sanitized_idea": "A surgical-planning platform for liver resections that fuses contrast-CT volumes with a vascular-segmentation model. The model's output is validated against a large dataset of patient outcomes in a clinical setting.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-020",
+      "output_id": "new-020-san",
+      "original_idea": "A low-clinker cement formulation platform for ready-mix plants in Türkiye and Egypt that uses calcined-clay supplementary cementitious materials with a proprietary activator blend protected by Turkish patent TR-2024-1109. Our recipe-recommender is a Bayesian optimizer trained on 12,000 cube-strength tests from a six-plant pilot with Akçansa, and it adapts mix design to local clay reactivity in under 24 hours. We license the activator at a per-ton royalty and provide on-site lab calibration.",
+      "original_question": "How do we extend the activator-blend patent into Egypt and Morocco when their patent offices have a longer pendency than our customers' procurement cycles can tolerate?",
+      "sanitized_idea": "The platform provides a low-clinker cement formulation using calcined-clay supplementary materials and a proprietary activator blend, protected by patent. The system optimizes mix design based on local clay reactivity for ready-mix plants. The business model involves licensing the activator via a per-ton royalty and providing on-site lab calibration services.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-021",
+      "output_id": "new-021-san",
+      "original_idea": "A satellite IoT backhaul service for remote oil and gas wellpads that uses an Astrocast nanosatellite constellation and a custom protocol stack that compresses SCADA poll messages by 87 percent. Our edge gateway is a Yocto-based device with a 6-month battery life and supports Modbus TCP, DNP3, and OPC-UA. We sell hardware at 1,490 USD and a per-message airtime plan that beats Iridium SBD by 40 percent on operator math.",
+      "original_question": "How do we manage long-term constellation risk when Astrocast's launch cadence may not keep pace with the satellite-attrition rate over our 5-year customer contracts?",
+      "sanitized_idea": "The service provides satellite IoT backhaul connectivity for remote industrial sites, utilizing a nanosatellite constellation. The system includes an edge gateway device that supports standard industrial control protocols and employs a custom protocol stack to optimize the transmission of industrial control system data.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-022",
+      "output_id": "new-022-san",
+      "original_idea": "A myoelectric prosthetic hand controller that uses an 8-channel adhesive sEMG patch and a transformer-based gesture decoder trained on 3,400 amputee-hours collected at the University of Pittsburgh's RNEL lab. Our differentiator is an at-home calibration flow that completes in 7 minutes versus the 90-minute clinic session typical for incumbents. We sell to prosthetists at 6,900 USD per device and bill US private insurers under HCPCS L7185.",
+      "original_question": "How do we expand into European reimbursement systems where each country's prosthetic-coding equivalent of HCPCS L7185 follows different evidence requirements?",
+      "sanitized_idea": "A myoelectric prosthetic hand controller utilizes sEMG patches and advanced decoding algorithms. Its key differentiator is a rapid, at-home calibration flow compared to lengthy clinical setup sessions. The product is currently sold to prosthetists and billed under a specific US reimbursement code.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-023",
+      "output_id": "new-023-san",
+      "original_idea": "A smart-textile platform for industrial workwear that weaves capacitive strain sensors directly into Carhartt-style canvas using our patented conductive yarn, Filament-X. The garment streams posture data at 50 Hz over BLE to a foreman's tablet running a fall-prediction model trained on 1,200 simulated falls at our Aachen partner lab. We sell jackets at 219 EUR each plus a 9 EUR per worker per month analytics fee.",
+      "original_question": "How do we defend the Filament-X conductive-yarn patent against Chinese OEM textile manufacturers who could reverse-engineer the structure from a single garment teardown?",
+      "sanitized_idea": "A smart-textile platform designed for industrial workwear that integrates capacitive strain sensors directly into the fabric using a patented conductive yarn.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-024",
+      "output_id": "new-024-san",
+      "original_idea": "A managed DNS-over-HTTPS resolver and DNS-firewall product for Turkish small-and-medium businesses that uses a graph-based malware-domain classifier trained on 280 million resolutions per day from our partner ISP TurkNet. Customers point their office router at our resolver, and our threat feed blocks new C2 domains within 18 minutes of first global appearance on average. Subscriptions start at 690 TL per month for up to 50 endpoints.",
+      "original_question": "How do we manage the upstream-data dependency on TurkNet so that a contract renegotiation by their new owners does not break our threat-feed timeliness overnight?",
+      "sanitized_idea": "The product is a managed DNS-over-HTTPS resolver and DNS-firewall that utilizes a graph-based malware-domain classifier. This classifier is trained on a massive daily resolution data stream provided by a key ISP partner, enabling rapid threat detection of new command-and-control domains.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-025",
+      "output_id": "new-025-san",
+      "original_idea": "An on-device LLM inference runtime for Snapdragon-8 Gen 3 phones that runs a quantized Qwen2.5-7B at 11 tokens per second with 1.8 GB resident memory, using our custom mixed-INT4-INT8 kernel and a learned KV-cache eviction policy. We license the runtime to handset OEMs at 0.42 USD per shipped device and to app developers via an embeddable SDK with per-MAU pricing. The proprietary contribution is the eviction policy, trained with RL on 14,000 chat traces.",
+      "original_question": "How do we defend the licensing model when Qualcomm itself is reportedly bundling a similar runtime in its next reference SDK at no incremental fee to OEMs?",
+      "sanitized_idea": "The core offering is a high-performance, on-device LLM inference runtime. This runtime is differentiated by a proprietary optimization technique, such as a learned cache eviction policy trained using reinforcement learning. The business model involves licensing this technology to handset OEMs and providing developers with an embeddable SDK utilizing a usage-based pricing structure.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-026",
+      "output_id": "new-026-san",
+      "original_idea": "A differentially private synthetic-data generation platform for European banks needing to share customer datasets with model vendors during procurement. We use a custom marginal-preserving GAN trained per-tenant with epsilon budgets enforced at the column level via the OpenDP library. Outputs ship with a per-attribute fidelity report and a privacy-attack red-team certificate signed by our security partner KU Leuven COSIC. Pricing is 32,000 EUR per dataset plus 8,000 EUR per quarterly refresh.",
+      "original_question": "How do we convince bank chief data officers that an epsilon of 1.5 is meaningfully private when their internal legal teams have no intuition for what that number protects against?",
+      "sanitized_idea": "A platform that generates differentially private synthetic customer data for financial institutions sharing datasets with model vendors. The system enforces privacy budgets at the column level using advanced generative models. To build trust with legal teams, the solution provides per-attribute fidelity reports and security certificates from independent auditors, allowing the explanation of the privacy parameter $\\epsilon$ in practical, non-technical terms.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-027",
+      "output_id": "new-027-san",
+      "original_idea": "An enterprise video search platform for compliance teams that indexes Microsoft Teams and Zoom recordings using Whisper-large-v3 for transcripts and InternVideo2 for frame embeddings. Our retrieval layer supports natural-language queries like 'show me where the CFO said our Q3 revenue forecast was at risk' and returns timestamped clips with speaker attribution. We sell per active GB indexed per month and integrate with Purview, OneTrust, and Relativity.",
+      "original_question": "How do we handle the eDiscovery legal-hold requirement that prevents customers from deleting videos even when our retention-cost-per-GB is becoming a budget concern?",
+      "sanitized_idea": "An enterprise video search platform for compliance teams indexes recordings from enterprise communication platforms. It enables natural-language querying to retrieve attributed, timestamped clips, and integrates with major compliance and eDiscovery platforms. The platform's cost structure must accommodate data retention requirements imposed by legal holds, which override standard data deletion policies.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-028",
+      "output_id": "new-028-san",
+      "original_idea": "An automated VAT and corporate-tax filing assistant for Turkish e-commerce sellers that pulls invoice data from Trendyol and Shopify, reconciles it against e-Arşiv records from GİB, and pre-fills the monthly KDV-1 form. The reconciliation engine uses a fuzzy-matching pipeline based on a custom SBERT model fine-tuned on 4 million Turkish invoice descriptions. We charge 199 TL per month for sellers with under 1 million TL annual turnover and a tiered model above that.",
+      "original_question": "How do we keep our reconciliation accuracy when GİB issues a new e-fatura schema version on short notice and customer filings still need to go out the same week?",
+      "sanitized_idea": "The service is an automated tax compliance filing assistant for e-commerce sellers. It pulls invoice data from major e-commerce platforms and reconciles it against government-mandated digital record systems. The core functionality uses a custom natural language processing model trained on large volumes of local financial documents to maintain reconciliation accuracy, even when government schema versions change rapidly.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-029",
+      "output_id": "new-029-san",
+      "original_idea": "A wildfire ignition-risk forecast for Mediterranean utilities that combines GOES-18 and Meteosat fire-detection feeds, ERA5 reanalysis, and our custom dead-fuel-moisture model trained on 3 years of pole-mounted sensors deployed with EDP and Endesa. Outputs are 6-hour ahead spatial heat maps used to trigger Public Safety Power Shutoffs and pre-position crews. We sell to utilities at 230,000 EUR per service area per year.",
+      "original_question": "How do we structure the utility contract liability when a forecast miss leads to a shutdown that didn't prevent an actual ignition that occurred 3 km outside our predicted polygon?",
+      "sanitized_idea": "The service provides a wildfire ignition-risk forecast for utilities, combining satellite fire-detection feeds, atmospheric reanalysis data, and a proprietary dead-fuel-moisture model trained on historical sensor data. The output is a spatial heat map predicting ignition risk hours in advance, which is used to trigger public safety power shutoffs and pre-position emergency crews.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-030",
+      "output_id": "new-030-san",
+      "original_idea": "A drone-based seed-planting service for post-fire reforestation in Portugal and Greece that flies a swarm of custom hexacopters dropping ProSeed pellets engineered with a slow-release mycorrhizal coating. Drop patterns are computed by a multi-agent path planner that respects slope, soil type, and prior-burn severity from Sentinel-2 dNBR maps. We charge per hectare seeded plus a survival-bonus per surviving sapling counted at month 18.",
+      "original_question": "How should we structure the survival bonus contract when severe drought years can drive sapling mortality far above our model's expectations through no fault of our planting protocol?",
+      "sanitized_idea": "A reforestation service utilizes aerial planting technology to establish saplings in post-fire areas. Planting protocols are optimized using environmental data such as slope, soil type, and burn severity. The revenue structure combines a per-hectare planting fee with a performance-based survival bonus tied to sapling count at a specific time interval.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-031",
+      "output_id": "new-031-san",
+      "original_idea": "An olive-oil authentication platform for export-grade extra-virgin producers in Ayvalık and Andalusia that uses a portable NIR spectrometer paired with a 1D-CNN classifier trained on 14,200 reference spectra from the IOC certified-laboratory archive. The system distinguishes adulteration with sunflower or pomace oil within 90 seconds at the bottling line. We sell the SciAps-Olea spectrometer at 6,400 EUR and a 220 EUR per month model-update SaaS.",
+      "original_question": "How do we keep the IOC reference-spectra license intact when our customers begin using the same hardware to authenticate olive oils from origins the IOC has not certified?",
+      "sanitized_idea": "The platform utilizes portable spectroscopic hardware paired with a machine learning classifier. This system is trained on a proprietary dataset of reference spectra from a major industry certification body to authenticate olive oils and detect adulteration.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-032",
+      "output_id": "new-032-san",
+      "original_idea": "A wine-fraud detection service for auction houses and high-end restaurants that uses isotopic-ratio mass spectrometry on a single drop drawn through the cork with a Coravin needle. Our reference database contains 91,000 vintage-and-domaine-tagged samples sourced from a confidential Bordeaux negociant partnership. Per-bottle test pricing starts at 95 EUR with volume discounts for Christie's and Acker.",
+      "original_question": "How do we expand our reference database into Italian and Spanish vintages without revealing to those negociants which French houses already supply us under exclusivity?",
+      "sanitized_idea": "A wine-fraud detection service for high-end establishments utilizes advanced spectrometry on minimal wine samples drawn through the cork. The service is built upon a large reference database of vintage-and-domaine-tagged samples sourced from a specific wine region.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-033",
+      "output_id": "new-033-san",
+      "original_idea": "A roast-curve optimization platform for specialty coffee roasters that connects to Probat and Loring drum-roasters via our custom RS-485 to MQTT bridge and runs a Gaussian-process Bayesian optimizer over the bean-temperature versus airflow profile. The objective is a sensory-score predictor trained on 3,800 cuppings from the Cup of Excellence database. We license per roaster at 149 USD per month with a 2-week free trial.",
+      "original_question": "How do we handle the head-roaster pushback that automating the development-time-ratio decision diminishes the craft and brand value of their work?",
+      "sanitized_idea": "A roast-curve optimization platform for coffee roasters uses an optimization model to adjust roasting parameters. This system predicts sensory quality using large datasets of cupping scores, automating the development-time-ratio decision.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-034",
+      "output_id": "new-034-san",
+      "original_idea": "A halal supply-chain certification platform that anchors slaughter-line attestations on a Quorum permissioned ledger shared between abattoirs, JAKIM-licensed certifiers, and downstream importers in the Gulf. Each carcass gets an RFID tag whose chain-of-custody is signed by the on-site certifier's hardware token, and importers scan to confirm. We charge 0.04 USD per kg processed plus a 12,000 USD per facility integration fee.",
+      "original_question": "How do we resolve the conflict between JAKIM's recent insistence on a closed national ledger and our cross-border interoperability story for Gulf importers?",
+      "sanitized_idea": "The platform provides a supply-chain certification system that records attestations on a permissioned distributed ledger technology, tracking the chain-of-custody from abattoirs to regional importers. This system involves local regulatory certifiers and requires physical tracking via tagged goods. The core challenge is designing the ledger structure to satisfy national requirements for a closed, localized record while maintaining the necessary interoperability for cross-border trade.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-035",
+      "output_id": "new-035-san",
+      "original_idea": "A funeral-planning concierge for Turkish diaspora families in Germany that coordinates Diyanet washing services, refrigerated transport via our partner DHL Forwarding, and Konya cemetery plot reservations within a 36-hour SLA. Our backend uses a constraint solver that books across time zones and language requirements, and pricing is a flat 4,200 EUR all-in. We market via Turkish-language Facebook groups and partnerships with three German Sparkasse-affiliated insurers offering pre-paid funeral plans.",
+      "original_question": "How do we structure the cemetery-plot inventory contracts in Konya so that we can guarantee 36-hour interment availability during high-mortality winter months?",
+      "sanitized_idea": "The service coordinates funeral logistics, specifically managing cemetery plot reservations in a regional location. The core challenge is structuring contracts to guarantee interment availability within a short timeframe, even during periods of high demand.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-036",
+      "output_id": "new-036-san",
+      "original_idea": "A wedding-design AI for Turkish couples that generates moodboards, vendor shortlists, and a budget allocation by ingesting the couple's Pinterest activity and a 22-question lifestyle quiz. The recommendation engine is a hybrid graph-collab-filter trained on 38,000 weddings from our partner platform Düğün.com. We earn a 4 percent referral commission from venues and photographers booked through our checkout flow.",
+      "original_question": "How do we defend our recommendation-quality moat once Düğün.com inevitably builds an in-house AI feature on the same booking-history dataset?",
+      "sanitized_idea": "An AI-powered wedding planning tool that generates moodboards, vendor shortlists, and budget allocations. The system utilizes a recommendation engine trained on large-scale wedding data, differentiating itself by ingesting user social media activity and a detailed lifestyle assessment alongside traditional booking data.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-037",
+      "output_id": "new-037-san",
+      "original_idea": "An ML-driven adoption-matching platform for a consortium of Italian and Spanish foster-care agencies that uses a privacy-preserving similarity model over family-questionnaire embeddings and child-needs vectors. Embeddings are produced by a fine-tuned mDeBERTa under FedML so no raw record leaves any agency. The platform is funded by an EU Horizon Europe grant and charges nothing to families.",
+      "original_question": "How do we plan for revenue continuity when the Horizon Europe grant ends in 2027 and member agencies have no procurement category for AI adoption tooling?",
+      "sanitized_idea": "An ML-driven adoption-matching platform designed for a consortium of regional foster-care agencies. The platform utilizes a privacy-preserving similarity model over family and child needs vectors, ensuring that raw records remain within the participating agencies. Currently supported by grant funding, the service does not charge fees to families.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-038",
+      "output_id": "new-038-san",
+      "original_idea": "A stroke-rehabilitation gym chain in three Istanbul districts that pairs Tyromotion robotic upper-limb devices with a custom progress-tracking suite running on a Raspberry Pi cluster per gym. Therapy plans are personalized by an LSTM trained on 1,400 patient trajectories collected at our flagship Maslak clinic. We bill Türk SGK under physical-medicine codes and offer a private-pay package at 8,900 TL per month.",
+      "original_question": "How do we handle the SGK reimbursement gap for the device-assisted therapy hours that exceed the standard physical-medicine session cap of 30 per quarter?",
+      "sanitized_idea": "A regional rehabilitation center provides device-assisted therapy using robotic upper-limb devices and personalized treatment plans. The service is billed through a national health insurance system using specific medical codes, and also includes a private pay revenue stream.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-039",
+      "output_id": "new-039-san",
+      "original_idea": "A VR social-skills training platform for autistic teenagers built on Meta Quest 3 with hand and eye tracking enabled. Scenarios are co-designed with clinicians at the University of Cambridge Autism Research Centre and adapt difficulty using a contextual bandit over 38 micro-skill axes. We sell to school districts at 1,200 GBP per headset per year including a clinician dashboard.",
+      "original_question": "How do we handle the sensory-overstimulation risk that has surfaced in our pilot, where some students react adversely to the headset's haptic feedback during high-arousal scenes?",
+      "sanitized_idea": "A VR social-skills training platform designed for autistic teenagers, featuring clinically co-designed scenarios and advanced tracking capabilities.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-040",
+      "output_id": "new-040-san",
+      "original_idea": "A pediatric speech-therapy app that uses an on-device wav2vec 2.0 fine-tuned on Turkish child speech to detect lisping, stuttering, and articulation errors in real time during a 12-minute daily session. We work with İstanbul Üniversitesi-Cerrahpaşa Speech and Language Pathology Department to validate exercises against the ASHA Goldman-Fristoe norms adapted for Turkish phonemes. Subscriptions are 249 TL per month, and pediatric clinics get a white-label tier.",
+      "original_question": "How do we extend coverage to bilingual Turkish-German children whose articulation patterns sit between the two language norms our model is trained on?",
+      "sanitized_idea": "A pediatric speech-therapy application uses a custom model trained on a specific language's child speech to detect articulation errors in real time. The system validates exercises against established phonetic norms for that language.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-041",
+      "output_id": "new-041-san",
+      "original_idea": "A post-COVID anosmia recovery program that ships a kit of 16 calibrated odor pens (developed with Givaudan's R&D team) and pairs it with an iPhone app that walks the user through a 12-week graded retraining protocol. Progress is tracked with a brief Sniffin' Sticks-style weekly self-test, and a clinician reviews monthly. Kits are 189 EUR with a 49 EUR refill subscription.",
+      "original_question": "How do we expand into reimbursement under the German DiGA framework when our outcome data so far is observational rather than RCT-grade?",
+      "sanitized_idea": "A post-COVID anosmia recovery program that combines calibrated odor stimuli with a digital retraining protocol. The intervention utilizes a structured, multi-week graded retraining regimen, supported by weekly self-assessments and monthly clinical oversight to track user progress.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-042",
+      "output_id": "new-042-san",
+      "original_idea": "A tinnitus management platform that combines a custom audiologist-tuned notched-music therapy with a CBT-I sleep companion built on a fine-tuned Phi-3 mini running entirely on the user's iPhone. The notched-frequency selection uses a brief threshold test that's been validated against a 220-patient study at Charité Berlin. We sell directly at 14.99 EUR per month and partner with hearing-aid retailers in Germany for upsell.",
+      "original_question": "How do we balance our consumer wellness positioning with the temptation to make stronger therapeutic claims that would require BfArM Class IIa certification?",
+      "sanitized_idea": "A tinnitus management platform that combines audiologist-tuned notched-music therapy with a CBT-I sleep companion. The platform utilizes a brief threshold test for notched-frequency selection, a process validated by a clinical study.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-043",
+      "output_id": "new-043-san",
+      "original_idea": "A vestibular-rehabilitation AR app for vertigo patients that uses Apple Vision Pro's eye-tracking to administer adapted Cawthorne-Cooksey exercises and adjust intensity from real-time nystagmus detection. The detection model is a 3D-CNN trained on 17,000 video oculography clips contributed by the Johns Hopkins Vestibular NeuroEngineering Lab. We license at 2,200 USD per clinician seat per year through ENT and physiotherapy practices.",
+      "original_question": "How do we manage the dependence on Vision Pro hardware when its US-only retail availability is constraining our growth into European ENT clinics that can't easily import devices?",
+      "sanitized_idea": "A virtual reality application for vestibular rehabilitation that uses advanced consumer wearable eye-tracking technology to administer standardized exercises and adjust intensity based on real-time nystagmus detection. The system relies on a robust detection model trained on clinical oculography data.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-044",
+      "output_id": "new-044-san",
+      "original_idea": "A migraine-prediction app that fuses Apple Watch HRV, ambient-light exposure from the iPhone's ALS, atmospheric-pressure data from a 3000-station Tomorrow.io feed, and the user's menstrual cycle to forecast attack probability 24 to 48 hours ahead. Our model is a multimodal transformer trained on 41,000 patient-months from a UCB Pharma-sponsored study. We monetize via a freemium app with a 6.99 EUR per month premium tier and aggregate de-identified data licensing to pharma R&D.",
+      "original_question": "How do we negotiate the de-identified-data licensing terms with UCB so they don't claim derivative-IP rights over our prediction model trained on their study cohort?",
+      "sanitized_idea": "A migraine-prediction application that fuses multiple physiological and environmental data streams, including consumer wearable metrics and atmospheric data, to forecast attack probability. The core is a multimodal prediction model trained on a large cohort dataset provided by a pharmaceutical partner. Revenue is generated through the licensing of aggregate, de-identified data to the pharmaceutical research and development sector.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-045",
+      "output_id": "new-045-san",
+      "original_idea": "A VR exposure-therapy platform for veterans with combat-PTSD that ships pre-built scenarios of urban-patrol and IED contexts authored with consulting from a Walter Reed therapy team. The intensity-control loop is governed by a bandit policy over the patient's GSR and heart-rate response captured via a Polar H10 strap. We bill the US VA under telehealth CPT codes and price scenarios in 6-session bundles.",
+      "original_question": "How do we expand the same platform to first-responder PTSD use cases when the scenario authoring is currently bottlenecked on Walter Reed's military-only consultants?",
+      "sanitized_idea": "The platform is a VR exposure-therapy tool for trauma-related PTSD, utilizing pre-built scenarios of combat and high-stress operational contexts. The therapy employs physiological monitoring, such as heart rate and galvanic skin response, to control therapeutic intensity. Currently, scenario authoring is bottlenecked by military-specific clinical consultants.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-046",
+      "output_id": "new-046-san",
+      "original_idea": "A climbing-route grading and recommendation platform that uses 360-degree video from a phone-mounted GoPro Max and a SAM-2 segmentation pipeline to extract holds, then suggests beta sequences with a transformer trained on 3,400 graded routes from Kalymnos and Geyikbayırı. Climbers get personalized grade recommendations after logging 15 sends. We monetize via a 4.99 EUR per month premium tier with affiliate revenue from Petzl and Tendon gear suppliers.",
+      "original_question": "How do we maintain crag-owner goodwill when some local route-setters object to our automated grading because it conflicts with their long-standing community consensus grades?",
+      "sanitized_idea": "A platform that uses video input and advanced AI models trained on large datasets of graded routes to automatically suggest beta sequences and provide personalized grade recommendations. This system generates automated grading that may conflict with established local community consensus.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-047",
+      "output_id": "new-047-san",
+      "original_idea": "A surf-conditions forecasting service for short-board surfers along the Atlantic coast of France and Portugal that downscales WaveWatch III model output with a graph neural network conditioned on local bathymetry from EMODnet. Forecasts are shown as a per-spot 'rideability' score for the next 8 hours, validated against rider-uploaded session ratings. We charge 8.99 EUR per month and sell aggregated demand data to wetsuit retailers like Decathlon.",
+      "original_question": "How do we sustain the rider-uploaded session-rating loop when the most expert surfers prefer to keep their favorite low-traffic spots out of any public database?",
+      "sanitized_idea": "A surf-conditions forecasting service provides per-spot 'rideability' scores for surfers. The service is validated against user-uploaded session ratings, creating a continuous data loop.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-048",
+      "output_id": "new-048-san",
+      "original_idea": "A snowboard-and-ski wax recommendation app that uses a phone-camera snow-crystal classifier (a fine-tuned MobileNetV3) plus weather and ski-area information to suggest the optimal Swix or Toko wax SKU for the day. Recommendations are validated by our partnership with the Austrian National Ski Federation's wax-tech team. We earn affiliate revenue when users buy through our links and a 19 EUR per month tier for race teams that need full historical logs.",
+      "original_question": "How do we convince serious wax-techs that the model genuinely outperforms their craft when their personal calibration on a home-mountain snowpack is hard to beat statistically?",
+      "sanitized_idea": "The app provides optimal wax recommendations by combining a camera-based snow-crystal classification model with local weather and ski-area data. The system's recommendations are validated through a partnership with a major national sports federation's technical team.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-049",
+      "output_id": "new-049-san",
+      "original_idea": "A dynamic lift-queue routing app for European ski resorts that ingests RFID lift-pass scans, weather, and grooming logs, and routes skiers to the nearest underused lift via a custom Bellman-Ford policy weighted by skill level. We have an exclusive 3-year contract with the Dolomiti Superski consortium covering 12 resorts and 1,200 km of slopes. Resorts pay an annual fixed fee plus a per-active-skier-day fee.",
+      "original_question": "How do we handle the resort-management concern that routing skiers away from popular lifts will affect food-and-beverage revenue at the slope-side restaurants located near those lifts?",
+      "sanitized_idea": "A dynamic routing system for mountain resorts that ingests operational data, including usage patterns, weather conditions, and maintenance logs. The system uses optimization algorithms to direct skiers to underutilized lifts based on their skill level and the lift's current capacity.",
+      "status": "ok"
+    },
+    {
+      "input_id": "new-050",
+      "output_id": "new-050-san",
+      "original_idea": "A marathon training-plan generator that takes a runner's Strava history, weekly schedule, and target race date and outputs a personalized 16-week plan adapted weekly using a recurrent policy. The plan-quality model was trained on 78,000 anonymized Strava plans culminating in completed marathons under 4 hours. We charge 9.99 EUR per month and partner with Nike Run Club for promotional codes.",
+      "original_question": "How do we differentiate against Strava's own announced AI-coach feature when our training data ultimately came from their public-facing API in the first place?",
+      "sanitized_idea": "A personalized training plan generator that accepts a runner's historical running data, weekly schedule, and target race date. It outputs an adaptive plan using a model trained on a large dataset of successful, anonymized running plans.",
+      "status": "ok"
+    }
+  ]
+}
