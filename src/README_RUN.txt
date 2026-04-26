@@ -3,7 +3,9 @@
 Inside of cs475 directory, run the following commands
 
 `python -m venv venv`
-`venv\Scripts\activate`
+`venv\Scripts\activate` (`source venv/bin/activate` for mac)
+
+(note if you're using mac: `python` command may not exist, try replacing it with `python3`).
 
 2- Install dependencies:
 
@@ -31,7 +33,7 @@ right click on sanitizer_tester.html and click 'open with live server' (you may 
 
 Inside a separate terminal on your PC (windows):
 
-`ollama serve`
+`ollama serve` (note: you may not have to do this on mac.)
 
 Additional notes:
 
