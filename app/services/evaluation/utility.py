@@ -1,14 +1,20 @@
 """Composite utility scorer for the local-LLM prompt-sanitizer project.
 
-Implements the multi-metric utility definition from the project slides:
+Implements the multi-metric utility definition used in the final 250-case
+evaluation:
 
-    U_final = 0.5 * U_embed + 0.3 * U_bert + 0.2 * U_rouge
+    U_final = 0.5 * U_embed + 0.3 * U_bert + 0.2 * U_judge
+
+U_rouge (longest-common-subsequence F1) is still computable as an audit
+column, but is no longer part of the composite. ROUGE-L was found to
+penalize semantically-equivalent paraphrases too aggressively to serve
+as a utility signal; an LLM-as-judge similarity score replaces it.
 
 A sanitized prompt is considered "utility preserving" when U_final >= tau
 (default tau = 0.80). Aggregated across the dataset, the fraction of
 preserved cases is reported as the Utility Preservation Rate (UPR).
 
-All three metrics compare the TARGET LLM's response to the raw prompt
+All component metrics compare the TARGET LLM's response to the raw prompt
 against its response to the sanitized prompt — not the prompts themselves.
 
 When ``use_real_metrics=True`` (the default), this class uses the project
@@ -28,9 +34,10 @@ from typing import Any, List
 class UtilityScore:
     u_embed: float
     u_bert: float
-    u_rouge: float
+    u_judge: float
     u_final: float
     preserved: bool
+    u_rouge: float = 0.0  # audit-only; not in composite
 
 
 class UtilityScorer:
@@ -39,18 +46,18 @@ class UtilityScorer:
         tau: float = 0.80,
         w_embed: float = 0.5,
         w_bert: float = 0.3,
-        w_rouge: float = 0.2,
+        w_judge: float = 0.2,
         embed_model: str = "all-MiniLM-L6-v2",
         bert_model: str = "distilbert-base-uncased",
         use_real_metrics: bool = True,
     ):
         self._validate_tau(tau)
-        self._validate_weights(w_embed, w_bert, w_rouge)
+        self._validate_weights(w_embed, w_bert, w_judge)
 
         self.tau = tau
         self.w_embed = w_embed
         self.w_bert = w_bert
-        self.w_rouge = w_rouge
+        self.w_judge = w_judge
         self.embed_model = embed_model
         self.bert_model = bert_model
         self.use_real_metrics = use_real_metrics
@@ -103,21 +110,28 @@ class UtilityScorer:
 
     # ---------- composite ----------
 
-    def combine_scores(self, u_embed: float, u_bert: float, u_rouge: float) -> float:
+    def combine_scores(self, u_embed: float, u_bert: float, u_judge: float) -> float:
         """Combine already-computed component scores into U_final."""
         return self._clamp01(
             self.w_embed * u_embed +
             self.w_bert * u_bert +
-            self.w_rouge * u_rouge
+            self.w_judge * u_judge
         )
 
-    def score(self, r_raw: str, r_san: str) -> UtilityScore:
+    def score(self, r_raw: str, r_san: str, u_judge: float | None = None) -> UtilityScore:
+        """Score one (r_raw, r_san) pair.
+
+        ``u_judge`` is supplied externally because it requires an LLM call.
+        When omitted, U_final is computed with u_judge=0 — useful only for
+        local sanity checks; production runs must pass a real judge score.
+        """
         e = self.u_embed(r_raw, r_san)
         b = self.u_bert(r_raw, r_san)
-        r = self.u_rouge(r_raw, r_san)
-        final = self.combine_scores(e, b, r)
+        r = self.u_rouge(r_raw, r_san)  # audit-only; not in composite
+        j = u_judge if u_judge is not None else 0.0
+        final = self.combine_scores(e, b, j)
         return UtilityScore(
-            u_embed=e, u_bert=b, u_rouge=r,
+            u_embed=e, u_bert=b, u_rouge=r, u_judge=j,
             u_final=final, preserved=(final >= self.tau),
         )
 
@@ -284,13 +298,13 @@ class UtilityScorer:
             raise ValueError(f"tau must be in [0, 1], got {tau}")
 
     @staticmethod
-    def _validate_weights(w_embed: float, w_bert: float, w_rouge: float) -> None:
-        weights = (w_embed, w_bert, w_rouge)
+    def _validate_weights(w_embed: float, w_bert: float, w_judge: float) -> None:
+        weights = (w_embed, w_bert, w_judge)
         if any(weight < 0.0 for weight in weights):
             raise ValueError(f"weights must be non-negative, got {weights}")
         total = sum(weights)
         if not math.isclose(total, 1.0, rel_tol=0.0, abs_tol=1e-9):
             raise ValueError(
-                "weights must sum to 1.0 in (embed, bert, rouge) order, "
+                "weights must sum to 1.0 in (embed, bert, judge) order, "
                 f"got {weights} (sum={total})"
             )
