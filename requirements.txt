@@ -30,6 +30,7 @@ spacy
 transformers
 torch
 sentence-transformers
+keybert
 bert-score
 rouge-score
 openai
