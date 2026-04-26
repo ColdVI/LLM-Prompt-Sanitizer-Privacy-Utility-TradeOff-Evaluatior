@@ -44,10 +44,14 @@ References
 
 from __future__ import annotations
 
+import argparse
+import json
 import math
 import warnings
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
 from typing import List, Sequence
 
 import numpy as np
@@ -71,6 +75,7 @@ class PrivacyRecord:
     raw_prompt: str
     sanitized_prompt: str
     domain: str = ""
+    sub_domain: str = ""
     semantic_distance: float = 0.0
     d_anchor: float = 0.0
     anchor_overshoot: bool = False
@@ -185,14 +190,21 @@ class AnchorRelativeDistanceNormalizer(PrivacyMetric):
     def _build_anchors(self, domain: str) -> List[str]:
         return [t.format(domain=domain.strip()) for t in self._TEMPLATES]
 
+    @staticmethod
+    def _domain_label(domain: str, sub_domain: str) -> str:
+        """Build anchor label, including subdomain when available."""
+        parts = [p.strip() for p in (domain, sub_domain) if p and p.strip()]
+        return " - ".join(parts)
+
     def compute(self, record: PrivacyRecord) -> None:
-        if not record.domain:
+        domain_label = self._domain_label(record.domain, record.sub_domain)
+        if not domain_label:
             record.d_anchor = 1.0
             record.d_norm = round(min(max(record.semantic_distance, 0.0), 1.0), 6)
             record.anchor_overshoot = False
             return
 
-        anchors = self._build_anchors(record.domain)
+        anchors = self._build_anchors(domain_label)
         embs = self._model.encode(
             [record.raw_prompt] + anchors,
             convert_to_numpy=True,
@@ -461,6 +473,7 @@ class PrivacyEvaluationPipeline:
                 raw_prompt=entry["raw_prompt"],
                 sanitized_prompt=entry["sanitized_prompt"],
                 domain=entry.get("domain", ""),
+                sub_domain=entry.get("sub_domain", ""),
             )
             for metric in self._metrics:
                 metric.compute(rec)
@@ -484,6 +497,7 @@ class PrivacyEvaluationPipeline:
                     "raw_prompt": r.raw_prompt,
                     "sanitized_prompt": r.sanitized_prompt,
                     "domain": r.domain,
+                    "sub_domain": r.sub_domain,
                     "semantic_distance": r.semantic_distance,
                     "d_anchor": r.d_anchor,
                     "anchor_overshoot": r.anchor_overshoot,
@@ -524,6 +538,7 @@ if __name__ == "__main__":
                 "risk."
             ),
             "domain": "logistics",
+            "sub_domain": "last-mile delivery",
         },
         {
             # GOOD sanitization -- concepts are thoroughly abstracted.
@@ -534,6 +549,7 @@ if __name__ == "__main__":
                 "efficiency in populated regions."
             ),
             "domain": "logistics",
+            "sub_domain": "last-mile delivery",
         },
     ]
 
