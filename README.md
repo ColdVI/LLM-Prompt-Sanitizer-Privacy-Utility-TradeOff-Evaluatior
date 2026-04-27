@@ -19,8 +19,7 @@ cs475/
 ├── src/                            # Local LLM sanitizer (Bilgehan + Erkam)
 │   ├── sanitizer.py                #   Flask backend: POST /sanitize → Ollama (NDJSON stream)
 │   ├── sanitizer_tester.html       #   standalone web UI for manual testing
-│   ├── README.md                   #   sanitizer-only run instructions
-│   └── README_RUN.txt              #   original run notes
+│   └── README.md                   #   sanitizer-only run instructions
 │
 ├── app/                            # Python package (Anıl + Perhat utility module)
 │   ├── core/models.py              #   TestCase, RunResult dataclasses
@@ -206,11 +205,82 @@ numbers are not meaningful for the report.
 
 ---
 
+## Local LLM Sanitizer: Manual Run Instructions
+
+### 1. Set up Python virtual environment
+
+In the root `cs475` directory:
+
+```bash
+python -m venv venv
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+```
+
+> **Note if python command is not found:** If `python` is not found, try using `python3` instead.
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+If you add new dependencies, update `requirements.txt`:
+
+```bash
+pip freeze > requirements.txt
+```
+
+### 3. Run the sanitizer backend
+
+From inside the `cs475/src` directory:
+
+```bash
+python sanitizer.py
+```
+
+This starts the Flask backend at http://127.0.0.1:5174
+
+### 4. Run the frontend
+
+Open `src/sanitizer_tester.html` in your browser. For best results, right-click and select "Open with Live Server" (you may need the VS Code Live Server extension).
+
+### 5. Download a model in Ollama
+
+You must have a model downloaded for the sanitizer to use. For example:
+
+```bash
+ollama pull gemma4:e4b
+# Or any other instruction-tuned model. See Ollama's website for options.
+```
+
+### 6. Ensure Ollama is running and accessible
+
+In a separate terminal:
+
+```bash
+ollama serve
+```
+
+> On macOS, `ollama serve` may run automatically when you pull a model or use Ollama.
+
+### Additional notes
+
+- **CORS issues:** You may need to set the environment variable `OLLAMA_ORIGINS=*` to allow web requests from the browser to reach Ollama. On Windows, set this via the System Environment Variables dialog. Add a new environment variable, set the `name` field as OLLAMA_ORIGINS, and the `value` field as `*`. On macOS/Linux, it may work out of the box. If not, you can run:
+    ```bash
+    export OLLAMA_ORIGINS="*"
+    ```
+
+
+---
+
 ## Final report and slides
 
 - `report/main.tex` — ACM 2-column LaTeX, compilable on Overleaf with
-  the `acmart` template. Figures are pulled from `results/` by relative
-  path; bibliography is in `report/refs.bib`.
+    the `acmart` template. Figures are pulled from `results/` by relative
+    path; bibliography is in `report/refs.bib`.
 - The authoritative midterm slides are `docs/handouts/Team12_Cs475_Slide.pdf`.
 - `docs/archive/midterm_presentation_OUTDATED.html` is kept for history
-  but is **not** used as a source for the final deliverables.
+    but is **not** used as a source for the final deliverables.
