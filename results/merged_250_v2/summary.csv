@@ -1,5 +1,0 @@
-sanitizer,N,mean_u_embed,mean_u_bert,mean_u_rouge,mean_u_final,std_u_final,UPR,tau
-garbage,250,0.7021,0.7117,0.5772,0.68,0.337,0.52,0.8
-identity,250,1.0,1.0,1.0,1.0,0.0,1.0,0.8
-manual_curated,250,0.9936,0.9837,0.9814,0.9882,0.0215,1.0,0.8
-realistic,250,0.9984,0.9963,0.9955,0.9972,0.0119,1.0,0.8

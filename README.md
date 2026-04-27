@@ -1,281 +1,135 @@
-# CS475 Team 12 — Privacy-Preserving Local LLM Prompt Sanitizer
+# CS475 Prompt Sanitization Evaluation
 
-**Evaluating the Privacy–Utility Trade-off of a Local LLM Prompt Sanitizer**
-for IP protection when using cloud LLMs.
+This repository evaluates a local prompt sanitizer for preserving utility while
+reducing idea leakage before prompts are sent to an external LLM.
 
-Bilkent University · CS475 · Spring 2026
-Team 12: Perhat Amanlyyev · Anıl Keskin · Buğra Malkara · Bilgehan Tuğcu · Erkam Uysal
+The current pipeline has four main stages:
 
----
+1. Sanitize raw idea/question datasets.
+2. Generate target-LLM answers for raw and sanitized prompts.
+3. Compute utility scores from answer pairs and judge scores.
+4. Compute privacy scores and generate report plots.
 
-## Repository layout
+## Repository Layout
 
-```
-cs475/
-├── README.md                       # this file
-├── .env.example                    # .env example
-├── requirements.txt                # Python deps
-│
-├── src/                            # Local LLM sanitizer (Bilgehan + Erkam)
-│   ├── sanitizer.py                #   Flask backend: POST /sanitize → Ollama (NDJSON stream)
-│   ├── sanitizer_tester.html       #   standalone web UI for manual testing
-│   └── README.md                   #   sanitizer-only run instructions
-│
-├── app/                            # Python package (Anıl + Perhat utility module)
-│   ├── core/models.py              #   TestCase, RunResult dataclasses
-│   └── services/
-│       ├── evaluation/
-│       │   ├── utility.py          #   UtilityScorer (composite U_final, slide 13)
-│       │   └── privacy.py          #   privacy scoring glue (Buğra)
-│       └── llm/
-│           ├── base.py             #   LLMClient contract
-│           ├── mock.py             #   MockLLM (offline, deterministic)
-│           ├── openai_client.py    #   OpenAILLM target backend
-│           └── ollama_client.py    #   OllamaLLM target backend (fully local)
-│
-├── scripts/
-│   ├── run_utility_pipeline.py     # end-to-end orchestrator (incremental, resumable)
-│   └── make_figures.py             # generates report figures from CSVs
-│
-├── data/anil.json                  # 50 proprietary idea/question pairs (Anıl's set)
-├── tests/                          # unit tests
-├── results/                        # CSVs + figures (gitignored, generated)
-│   └── dry_run_3cases/             #   3-case dry-run CSVs from initial wiring test
-│
-├── report/                         # Final report — ACM 2-column LaTeX
-│   ├── main.tex
-│   └── refs.bib
-│
-└── docs/
-    ├── MANUAL.md                   # detailed utility-module manual
-    ├── audit_report.md             # internal audit of the utility module
-    ├── figures/                    # relevant diagrams
-    ├── archive/                    # outdated artefacts kept for history
-    │   ├── midterm_presentation_OUTDATED.html
-    │   └── initial_data.json
-    └── papers/                     # related-work PDFs (DYNTEXT, Preempt, SentenceDP, …)
-```
+- `data/raw/` - original per-person datasets.
+- `data/sanitized/` - sanitized outputs and `merged_sanitized.json`.
+- `data/answers/` - target-LLM answers for raw and sanitized prompts.
+- `data/judge prompts/` - manual/LLM judge batches and score CSVs.
+- `results/` - utility and privacy CSV outputs.
+- `plots/` - generated analysis figures.
+- `scripts/` - pipeline scripts.
+- `llm/` - target LLM client interface and Gemini implementation.
+- `utility/` - utility metric implementation.
+- `sanitizer/` - local sanitizer service and sanitizer-specific docs.
 
-> **Legacy code in `app/` and `scripts/`:** files such as `app/api.py`,
-> `app/main.py`, `app/services/sanitization/*`, `scripts/benchmark_quality.py`,
-> and `scripts/visualize_tradeoff.py` predate the project's pivot from PII
-> scrubbing to IP protection. They are intentionally kept to avoid breaking
-> teammate integrations and are not used by the current pipeline.
+## Setup
 
----
+Create a virtual environment and install dependencies:
 
-## Running end-to-end (fully local — no API key)
-
-Prereqs: macOS or Linux · ~12 GB free disk · ~12 GB free RAM.
-
-### 1. Ollama + models
-
-```bash
-brew install ollama                           # or curl -fsSL https://ollama.com/install.sh | sh
-ollama serve &                                # leave running
-ollama pull gemma4:e4b                         # sanitizer model (~9.7 GB)
-ollama pull llama3.2:3b                       # target LLM   (~2.0 GB)
-```
-
-### 2. Python environment
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### 3. Flask sanitizer backend
+Copy `.env.example` to `.env` and set your Gemini API key:
 
-```bash
-python src/sanitizer.py &                     # listens on http://127.0.0.1:5174
+```powershell
+GEMINI_API_KEY=your-gemini-key-here
 ```
 
-### 4. Run the utility pipeline
+The target LLM client currently supports Gemini through `llm.build_llm`.
 
-The orchestrator runs each requested sanitizer over the dataset, scores
-every case with the composite metric `U_final = 0.5·U_embed +
-0.3·U_bert + 0.2·U_rouge`, and writes per-sanitizer CSVs.
+## Common Workflows
 
-**Per-case incremental save**: every case is appended to its CSV the
-moment it finishes, so Ctrl-C / kill leaves valid partial data.
-Re-running the same command **resumes** from the last completed
-`case_id`.
+### Merge Sanitized Datasets
 
-```bash
-# Full run (all 4 sanitizers: identity, garbage, realistic, local_llm)
-python scripts/run_utility_pipeline.py \
-    --data data/anil.json \
-    --llm ollama --llm-model llama3.2:3b \
-    --use-local-sanitizer --san-model gemma3:4b \
-    --out results/utility_results.csv
-
-# Run only specific sanitizers (useful for resuming or PC-thermal management)
-python scripts/run_utility_pipeline.py --data data/anil.json \
-    --llm ollama --llm-model llama3.2:3b \
-    --sanitizers realistic --out results/utility_results.csv
-
-python scripts/run_utility_pipeline.py --data data/anil.json \
-    --llm ollama --llm-model llama3.2:3b \
-    --use-local-sanitizer --san-model gemma3:4b \
-    --sanitizers local_llm --out results/utility_results.csv
-
-# Smoke run (3 cases) to verify wiring
-python scripts/run_utility_pipeline.py --data data/anil.json \
-    --llm ollama --llm-model llama3.2:3b \
-    --use-local-sanitizer --san-model gemma3:4b \
-    --limit 3 --out results/utility_results.csv
+```powershell
+python scripts/build_merged_sanitized.py
 ```
 
-Output: `results/utility_results_{identity,garbage,realistic,local_llm}.csv`.
+This reads `data/sanitized/sanitized_*_gemma4_e4b_*.json` and writes
+`data/sanitized/merged_sanitized.json`.
 
-### 4a. Merge the full 250-case dataset
+### Generate Target Answers
 
-```bash
-python3 scripts/prepare_merged_dataset.py
+Raw answers:
+
+```powershell
+python scripts/generate_answers.py `
+  --side raw `
+  --provider gemini `
+  --out data/answers/answers_raw_gemini.json
 ```
 
-This writes `data/merged.json` from the source datasets currently present in
-`data/`.
+Sanitized answers:
 
-### 4b. Add a curated fifth sanitizer case
-
-If you want a deterministic human-authored/API-like baseline instead of the
-local Flask sanitizer, first generate curated sanitized prompts:
-
-```bash
-python3 scripts/generate_manual_curated_dataset.py
+```powershell
+python scripts/generate_answers.py `
+  --side san `
+  --provider gemini `
+  --out data/answers/answers_san_gemini.json
 ```
 
-Then include them in the evaluation run:
+Both answer-generation scripts are resumable. Re-running with the same output
+file skips already completed IDs.
 
-```bash
-python3 scripts/run_utility_pipeline.py \
-    --data data/merged.json \
-    --llm mock \
-    --precomputed-sanitized data/merged_manual_curated.json \
-    --sanitizers identity garbage realistic manual_curated \
-    --out results/utility_results.csv
+### Build Utility CSVs
+
+To rebuild utility results from existing answer files and judge scores:
+
+```powershell
+python scripts/run_utility_pipeline.py `
+  --skip-answer-generation `
+  --raw-answers data/answers/answers_raw_gemma3_12b_structured.json `
+  --san-answers data/answers/answers_san_gemma3_12b_structured.json `
+  --prefix gemma3_12b_structured
 ```
 
-### 5. Generate report figures
+This writes:
 
-```bash
-python scripts/make_figures.py --results-dir results \
-    [--privacy-csv path/to/bugra_privacy.csv]
+- `results/utility_results_gemma3_12b_structured.csv`
+- `results/utility_summary_gemma3_12b_structured.csv`
+
+For a fast smoke test without loading BERT/SentenceTransformer metric models,
+add `--no-real-metrics`. Do not use that flag for final reported results.
+
+### Privacy Evaluation
+
+Run privacy evaluation over all sanitized datasets:
+
+```powershell
+python scripts/run_privacy_evaluation_all_sanitized.py
 ```
 
-Produces:
-- `results/fig_component_means.png`
-- `results/fig_upr_by_sanitizer.png`
-- `results/fig_ufinal_hist.png`
-- `results/fig_tradeoff_scatter.png` (only if a privacy CSV is provided)
-- `results/summary.csv`
+This reads `data/sanitized/sanitized_*.json` and writes a timestamped CSV under
+`results/`.
 
----
+### Plot Generation
 
-## Running with OpenAI as the target LLM
+Generate report-style figures:
 
-Put `OPENAI_API_KEY=sk-...` in `.env`, then pass `--llm openai`:
-
-```bash
-python scripts/run_utility_pipeline.py \
-    --data data/anil.json --llm openai --llm-model gpt-4o-mini \
-    --use-local-sanitizer --san-model gemma3:4b \
-    --out results/utility_results.csv
+```powershell
+python scripts/make_figures_250.py
 ```
 
-This matches the slides' framing (the "target" LLM is the cloud
-provider whose IP exposure we are mitigating) and runs much faster
-than fully local.
+Generate the plain-vs-structured comparison plots:
 
-## Smoke test (no Ollama, no API key)
-
-```bash
-python scripts/run_utility_pipeline.py --data data/anil.json
+```powershell
+python scripts/generate_plain_structured_plots.py
 ```
 
-Uses `MockLLM` as the target. Verifies pipeline wiring only — the
-numbers are not meaningful for the report.
+## Validation
 
----
+The scripts were checked with:
 
-## Local LLM Sanitizer: Manual Run Instructions
-
-### 1. Set up Python virtual environment
-
-In the root `cs475` directory:
-
-```bash
-python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On macOS/Linux:
-source venv/bin/activate
+```powershell
+python -m compileall -q scripts
 ```
 
-> **Note if python command is not found:** If `python` is not found, try using `python3` instead.
+And each script supports `--help` successfully.
 
-### 2. Install dependencies
+Some workflows are intentionally not run during quick validation because they
+call external APIs or load large model checkpoints.
 
-```bash
-pip install -r requirements.txt
-```
-
-If you add new dependencies, update `requirements.txt`:
-
-```bash
-pip freeze > requirements.txt
-```
-
-### 3. Run the sanitizer backend
-
-From inside the `cs475/src` directory:
-
-```bash
-python sanitizer.py
-```
-
-This starts the Flask backend at http://127.0.0.1:5174
-
-### 4. Run the frontend
-
-Open `src/sanitizer_tester.html` in your browser. For best results, right-click and select "Open with Live Server" (you may need the VS Code Live Server extension).
-
-### 5. Download a model in Ollama
-
-You must have a model downloaded for the sanitizer to use. For example:
-
-```bash
-ollama pull gemma4:e4b
-# Or any other instruction-tuned model. See Ollama's website for options.
-```
-
-### 6. Ensure Ollama is running and accessible
-
-In a separate terminal:
-
-```bash
-ollama serve
-```
-
-> On macOS, `ollama serve` may run automatically when you pull a model or use Ollama.
-
-### Additional notes
-
-- **CORS issues:** You may need to set the environment variable `OLLAMA_ORIGINS=*` to allow web requests from the browser to reach Ollama. On Windows, set this via the System Environment Variables dialog. Add a new environment variable, set the `name` field as OLLAMA_ORIGINS, and the `value` field as `*`. On macOS/Linux, it may work out of the box. If not, you can run:
-    ```bash
-    export OLLAMA_ORIGINS="*"
-    ```
-
-
----
-
-## Final report and slides
-
-- `report/main.tex` — ACM 2-column LaTeX, compilable on Overleaf with
-    the `acmart` template. Figures are pulled from `results/` by relative
-    path; bibliography is in `report/refs.bib`.
-- The authoritative midterm slides are `docs/handouts/Team12_Cs475_Slide.pdf`.
-- `docs/archive/midterm_presentation_OUTDATED.html` is kept for history
-    but is **not** used as a source for the final deliverables.

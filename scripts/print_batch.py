@@ -1,4 +1,4 @@
-"""Print one batch of cases from data/merged_sanitized.json (or judge pairs
+"""Print one batch of cases from data/sanitized/merged_sanitized.json (or judge pairs
 from already-generated answers) as a JSON blob you can paste into ChatGPT
 or Claude alongside one of the three prompt templates in MANUAL_PROMPTS.md.
 
@@ -11,7 +11,7 @@ Usage:
 
     # Judge pairs (needs both answers files to exist already)
     python scripts/print_batch.py --side judge --batch 0 --size 25 \\
-        --raw data/answers_raw_gpt.json --san data/answers_san_gpt.json
+        --raw data/answers/answers_raw_gpt.json --san data/answers/answers_san_gpt.json
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from pathlib import Path
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/merged_sanitized.json")
+    ap.add_argument("--data", default="data/sanitized/merged_sanitized.json")
     ap.add_argument("--side", choices=["raw", "san", "judge"], required=True)
     ap.add_argument("--batch", type=int, required=True, help="0-indexed batch number")
     ap.add_argument("--size", type=int, default=25)

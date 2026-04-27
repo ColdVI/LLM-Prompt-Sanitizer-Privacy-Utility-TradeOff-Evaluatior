@@ -712,7 +712,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--plain", default="results/utility_results_gemma3_12b_plain.csv")
     ap.add_argument("--structured", default="results/utility_results_gemma3_12b_structured.csv")
-    ap.add_argument("--privacy", default="data/results_privacy_all_sanitized_20260427_010409.csv")
+    ap.add_argument("--privacy", default="results/results_privacy_all_sanitized_20260427_010409.csv")
     ap.add_argument("--out-dir", default="plots")
     ap.add_argument("--tau", type=float, default=0.70)
     args = ap.parse_args()

@@ -45,6 +45,8 @@ class UtilityScore:
 
 
 class UtilityScorer:
+
+    # these parts include adjustable w_embed, w_bert, w_judge multipliers for testing
     def __init__(
         self,
         tau: float = 0.7,

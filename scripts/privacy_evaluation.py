@@ -519,6 +519,15 @@ class PrivacyEvaluationPipeline:
 # ─────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Run a small built-in privacy-evaluation demo."
+    )
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Run the built-in two-case demo. This is also the default action.",
+    )
+    parser.parse_args()
 
     raw_drone = (
         "We are building a drone-based delivery network that uses "

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-sanitize_dataset.py — Batch-sanitize a data/*.json file via the local LLM sanitizer.
+sanitize_dataset.py — Batch-sanitize a data/raw/*.json file via the local LLM sanitizer.
 
 The script:
-  1. Lets you pick a JSON file from the data/ folder (interactive or --file).
+  1. Lets you pick a JSON file from the data/raw/ folder (interactive or --file).
   2. Lets you pick the Ollama model used for sanitization (interactive or --model).
   3. Sends each record's `idea` field to the Flask sanitizer at localhost:5174/sanitize.
   4. Writes a JSON output file that maps every input record's `id` to a new
@@ -19,10 +19,10 @@ Usage examples:
   python scripts/sanitize_dataset.py
 
   # Pre-select the input file
-  python scripts/sanitize_dataset.py --file data/anil.json
+  python scripts/sanitize_dataset.py --file data/raw/anil.json
 
   # Pre-select both file and model (fully non-interactive)
-  python scripts/sanitize_dataset.py --file data/anil.json --model gemma4:e4b
+  python scripts/sanitize_dataset.py --file data/raw/anil.json --model gemma4:e4b
 
   # List available data files and exit
   python scripts/sanitize_dataset.py --list-files
@@ -31,7 +31,7 @@ Usage examples:
   python scripts/sanitize_dataset.py --list-models
 
   # Custom output path and sanitizer/Ollama URLs
-  python scripts/sanitize_dataset.py --file data/bugra.json --out results/bugra_san.json
+  python scripts/sanitize_dataset.py --file data/raw/bugra.json --out results/bugra_san.json
   python scripts/sanitize_dataset.py --sanitizer-url http://localhost:5174/sanitize
   python scripts/sanitize_dataset.py --ollama-url http://localhost:11434
 
@@ -39,7 +39,7 @@ Output JSON schema
 ------------------
 {
   "metadata": {
-    "input_file":     "data/anil.json",
+    "input_file":     "data/raw/anil.json",
     "model":          "gemma4:e4b",
     "sanitizer_url":  "http://localhost:5174/sanitize",
     "timestamp":      "2026-04-26T14:03:00"
@@ -79,7 +79,8 @@ except ImportError:
 # Constants / defaults
 # ---------------------------------------------------------------------------
 PROJECT_ROOT    = Path(__file__).resolve().parent.parent
-DATA_DIR        = PROJECT_ROOT / "data"
+DATA_DIR        = PROJECT_ROOT / "data" / "raw"
+SANITIZED_DIR   = PROJECT_ROOT / "data" / "sanitized"
 DEFAULT_SAN_URL = "http://localhost:5174/sanitize"
 DEFAULT_OLL_URL = "http://localhost:11434"
 DEFAULT_MODEL   = "gemma4:e4b"
@@ -301,7 +302,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         default=None,
         help="Output JSON file path. "
-             "Defaults to data/sanitized_<stem>_<model>_<timestamp>.json",
+             "Defaults to data/sanitized/sanitized_<stem>_<model>_<timestamp>.json",
     )
     ap.add_argument(
         "--sanitizer-url",
@@ -390,7 +391,7 @@ def main() -> None:
         ts        = datetime.now().strftime("%Y%m%d_%H%M%S")
         safe_model = model.replace(":", "_").replace("/", "_")
         out_name  = f"sanitized_{input_file.stem}_{safe_model}_{ts}.json"
-        out_path  = DATA_DIR / out_name
+        out_path  = SANITIZED_DIR / out_name
 
     # ---- run ----
     run(

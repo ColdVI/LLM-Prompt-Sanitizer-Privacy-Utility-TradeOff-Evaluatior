@@ -10,7 +10,7 @@ import os
 import time
 import httpx
 
-from app.services.llm.base import LLMClient
+from llm.base import LLMClient
 
 
 class GeminiLLM(LLMClient):

@@ -16,7 +16,7 @@ from privacy_evaluation import PrivacyEvaluationPipeline
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = PROJECT_ROOT / "data"
+SANITIZED_DIR = PROJECT_ROOT / "data" / "sanitized"
 OUTPUT_COLUMNS = [
     "input_id",
     "output_id",
@@ -81,12 +81,12 @@ def _build_eval_rows(sanitized_file: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Evaluate privacy for all data/sanitized_*.json files."
+        description="Evaluate privacy for all data/sanitized/sanitized_*.json files."
     )
     parser.add_argument(
         "--glob",
         default="sanitized_*.json",
-        help="Glob under data/ for sanitized files (default: sanitized_*.json).",
+        help="Glob under data/sanitized/ for sanitized files (default: sanitized_*.json).",
     )
     parser.add_argument(
         "--out",
@@ -95,9 +95,9 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    sanitized_files = sorted(DATA_DIR.glob(args.glob))
+    sanitized_files = sorted(SANITIZED_DIR.glob(args.glob))
     if not sanitized_files:
-        raise SystemExit(f"No files matched: {DATA_DIR / args.glob}")
+        raise SystemExit(f"No files matched: {SANITIZED_DIR / args.glob}")
 
     all_rows: list[dict] = []
     for sfile in sanitized_files:
@@ -140,7 +140,7 @@ def main() -> None:
             out_path = PROJECT_ROOT / out_path
     else:
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        out_path = DATA_DIR / f"results_privacy_all_sanitized_{ts}.csv"
+        out_path = PROJECT_ROOT / "results" / f"results_privacy_all_sanitized_{ts}.csv"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     final_df.to_csv(out_path, index=False, encoding="utf-8")
     print(f"Saved {len(final_df)} rows to: {out_path}")

@@ -32,11 +32,11 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from app.services.evaluation.utility import UtilityScorer
+from utility.utility import UtilityScorer
 
 
-DEFAULT_RAW = Path("data/answers_raw_gemma3_12b_structured.json")
-DEFAULT_SAN = Path("data/answers_san_gemma3_12b_structured.json")
+DEFAULT_RAW = Path("data/answers/answers_raw_gemma3_12b_structured.json")
+DEFAULT_SAN = Path("data/answers/answers_san_gemma3_12b_structured.json")
 DEFAULT_JUDGE = Path("data/judge prompts/answers_struct.csv")
 DEFAULT_OUT = Path("results/utility_results_gemma3_12b_structured.csv")
 DEFAULT_SUMMARY_OUT = Path("results/utility_summary_gemma3_12b_structured.csv")
@@ -148,6 +148,11 @@ def main() -> None:
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--summary-out", default=str(DEFAULT_SUMMARY_OUT))
     ap.add_argument("--tau", type=float, default=0.70)
+    ap.add_argument(
+        "--no-real-metrics",
+        action="store_true",
+        help="Use lightweight pure-python metric fallbacks for smoke tests.",
+    )
     args = ap.parse_args()
 
     raw_records = load_answers(Path(args.raw))
@@ -195,7 +200,7 @@ def main() -> None:
     if not pairs:
         raise SystemExit("No fully-scored pairs found.")
 
-    scorer = UtilityScorer(tau=args.tau)
+    scorer = UtilityScorer(tau=args.tau, use_real_metrics=not args.no_real_metrics)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 

@@ -7,7 +7,7 @@ Each input file is shaped as:
          "sanitized_idea": "..."}, ...]}
 
 Output: a flat array of 250 records with the same per-record schema, written
-to data/merged_sanitized.json. This is the dataset that downstream answer-
+to data/sanitized/merged_sanitized.json. This is the dataset that downstream answer-
 generation and judge scripts consume.
 """
 
@@ -40,9 +40,9 @@ def load_records(path: str) -> list[dict]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--glob", default="data/sanitized_*_gemma4_e4b_*.json",
+    ap.add_argument("--glob", default="data/sanitized/sanitized_*_gemma4_e4b_*.json",
                     help="Glob for input sanitized JSON files.")
-    ap.add_argument("--out", default="data/merged_sanitized.json")
+    ap.add_argument("--out", default="data/sanitized/merged_sanitized.json")
     args = ap.parse_args()
 
     paths = sorted(glob.glob(args.glob))

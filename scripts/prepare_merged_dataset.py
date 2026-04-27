@@ -1,6 +1,6 @@
-"""Build data/merged.json from the repo's source datasets.
+"""Build data/raw/merged.json from the repo's source datasets.
 
-By default this script merges every JSON file under data/ except
+By default this script merges every JSON file under data/raw/ except
 generated files whose basename starts with ``merged``.
 """
 
@@ -27,8 +27,8 @@ def source_files(data_dir: Path, out_path: Path) -> list[Path]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data-dir", default="data")
-    ap.add_argument("--out", default="data/merged.json")
+    ap.add_argument("--data-dir", default="data/raw")
+    ap.add_argument("--out", default="data/raw/merged.json")
     args = ap.parse_args()
 
     data_dir = Path(args.data_dir)

@@ -4,11 +4,11 @@ Run twice (once per side) per provider:
 
     # raw answers (input_id, original_idea, original_question)
     python scripts/generate_answers.py --side raw --provider gemini \\
-        --out data/answers_raw_gemini.json
+        --out data/answers/answers_raw_gemini.json
 
     # sanitized answers (output_id, sanitized_idea, original_question)
     python scripts/generate_answers.py --side san --provider gemini \\
-        --out data/answers_san_gemini.json
+        --out data/answers/answers_san_gemini.json
 
 The two output files are kept in separate JSON arrays so that the judge
 pass can compare them blindly (it never sees that one was sanitized).
@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from app.services.llm import build_llm
+from llm import build_llm
 
 try:
     from dotenv import load_dotenv
@@ -64,9 +64,9 @@ def save_atomic(path: Path, records: list[dict]) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/merged_sanitized.json")
+    ap.add_argument("--data", default="data/sanitized/merged_sanitized.json")
     ap.add_argument("--side", choices=["raw", "san"], required=True)
-    ap.add_argument("--provider", choices=["gemini", "groq", "ollama", "openai", "mock"],
+    ap.add_argument("--provider", choices=["gemini"],
                     required=True)
     ap.add_argument("--model", default=None,
                     help="Override the provider's default model name.")
