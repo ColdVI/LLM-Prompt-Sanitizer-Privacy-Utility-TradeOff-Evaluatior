@@ -13,7 +13,7 @@ Team 12: Perhat Amanlyyev · Anıl Keskin · Buğra Malkara · Bilgehan Tuğcu �
 ```
 cs475/
 ├── README.md                       # this file
-├── .env.example                    # OPENAI_API_KEY template
+├── .env.example                    # .env example
 ├── requirements.txt                # Python deps
 │
 ├── src/                            # Local LLM sanitizer (Bilgehan + Erkam)
@@ -49,15 +49,10 @@ cs475/
 └── docs/
     ├── MANUAL.md                   # detailed utility-module manual
     ├── audit_report.md             # internal audit of the utility module
-    ├── figures/                    # diagrams reused across midterm/final
+    ├── figures/                    # relevant diagrams
     ├── archive/                    # outdated artefacts kept for history
     │   ├── midterm_presentation_OUTDATED.html
     │   └── initial_data.json
-    ├── handouts/                   # team-internal docs + the midterm slide PDF
-    │   ├── Team12_Cs475_Slide.pdf  #   ← authoritative midterm slides
-    │   ├── UTILITY_MODULE_HANDOFF.md
-    │   ├── project_CS475_comprehensive_brief.md
-    │   └── utility_pipeline.py     #   reference implementation snapshot
     └── papers/                     # related-work PDFs (DYNTEXT, Preempt, SentenceDP, …)
 ```
 
@@ -71,14 +66,14 @@ cs475/
 
 ## Running end-to-end (fully local — no API key)
 
-Prereqs: macOS or Linux · ~8 GB free disk · ~12 GB free RAM.
+Prereqs: macOS or Linux · ~12 GB free disk · ~12 GB free RAM.
 
 ### 1. Ollama + models
 
 ```bash
 brew install ollama                           # or curl -fsSL https://ollama.com/install.sh | sh
 ollama serve &                                # leave running
-ollama pull gemma3:4b                         # sanitizer model (~3.3 GB)
+ollama pull gemma4:e4b                         # sanitizer model (~9.7 GB)
 ollama pull llama3.2:3b                       # target LLM   (~2.0 GB)
 ```
 

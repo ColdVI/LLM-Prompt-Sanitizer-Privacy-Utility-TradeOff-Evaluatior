@@ -40,7 +40,7 @@ Output JSON schema
 {
   "metadata": {
     "input_file":     "data/anil.json",
-    "model":          "gemma3:4b",
+    "model":          "gemma4:e4b",
     "sanitizer_url":  "http://localhost:5174/sanitize",
     "timestamp":      "2026-04-26T14:03:00"
   },
@@ -82,7 +82,7 @@ PROJECT_ROOT    = Path(__file__).resolve().parent.parent
 DATA_DIR        = PROJECT_ROOT / "data"
 DEFAULT_SAN_URL = "http://localhost:5174/sanitize"
 DEFAULT_OLL_URL = "http://localhost:11434"
-DEFAULT_MODEL   = "gemma3:4b"
+DEFAULT_MODEL   = "gemma4:e4b"
 DEFAULT_TEMP    = 0.2
 STREAM_TIMEOUT  = 300.0   # seconds per record
 
@@ -292,7 +292,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--model", "-m",
         metavar="MODEL",
         default=None,
-        help=f"Ollama model for sanitization (e.g. gemma3:4b, llama3.2:3b). "
+        help=f"Ollama model for sanitization (e.g. gemma4:e4b, llama3.2:3b). "
              f"If omitted, an interactive picker is shown. "
              f"Default when no models are found: {DEFAULT_MODEL}",
     )

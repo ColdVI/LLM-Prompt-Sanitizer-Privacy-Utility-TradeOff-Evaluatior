@@ -88,7 +88,7 @@ def sanitizer_realistic(case: TestCase) -> str:
 def make_sanitizer_local_llm(
     endpoint: str = "http://localhost:5174/sanitize",
     ollama_url: str = "http://localhost:11434",
-    model: str = "gemma3:4b",
+    model: str = "gemma4:e4b",
     temperature: float = 0.2,
     timeout: float = 300.0,
 )-> Sanitizer:
@@ -341,7 +341,7 @@ def main() -> None:
                     help="Include Bilgehan/Erkam's local LLM sanitizer via "
                          "http://localhost:5174/sanitize (requires the Flask "
                          "backend + Ollama to be running).")
-    ap.add_argument("--san-model", default="gemma3:4b",
+    ap.add_argument("--san-model", default="gemma4:e4b",
                     help="Ollama model used by the local sanitizer.")
     ap.add_argument("--limit", type=int, default=None,
                     help="Optional cap on number of test cases (for smoke runs).")
