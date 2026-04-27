@@ -40,7 +40,7 @@ and we quantify the resulting privacy--utility trade-off.
 Our contributions are (i) a prompt-sanitization workflow that generalizes
 proprietary entities, metrics, and locations while preserving strategic
 intent; (ii) a composite utility metric
-$U_\text{final}=0.5\,U_\text{embed}+0.3\,U_\text{bert}+0.2\,U_\text{rouge}$
+$U_\text{final}=0.3\,U_\text{embed}+0.2\,U_\text{bert}+0.5\,U_\text{judge}$
 that scores the \emph{response} of the target LLM on raw vs.\ sanitized
 prompts; and (iii) an end-to-end evaluation over a 250-case
 proprietary idea dataset spanning 50 domains across five contributors. Paired with a semantic privacy score,
@@ -79,7 +79,7 @@ sanitization} as a pragmatic middle ground: the user runs a small LLM
 on their own hardware; that LLM rewrites the prompt to mask specific
 product names, founders, proprietary metrics, unique technical details,
 and identifying geography while preserving the business domain and
-strategic question. We then quantify the trade-off empirically on 50
+strategic question. We then quantify the trade-off empirically on 250
 proprietary startup ideas covering 50 distinct domains:
 
 \begin{itemize}
@@ -95,8 +95,8 @@ proprietary startup ideas covering 50 distinct domains:
 The novelty lies not in any single metric but in the framing and the
 end-to-end reproducible pipeline: we decouple the sanitizer from the
 scorer, keep the sanitizer fully local (addressing the very trust
-issue we are solving), and validate the pipeline with three controls
-(identity, garbage, rule-based) before reporting real numbers from the
+issue we are solving), and validate the pipeline on 250 cases across
+five contributors before reporting real numbers from the
 local LLM sanitizer.
 
 \section{Related Work}
@@ -355,7 +355,7 @@ composite (\S\ref{sec:utility}).}
 \includegraphics[width=\columnwidth]{fig_component_means_250.png}
 \caption{Mean of each utility component over the 250 cases under the
 Gemma~3~4B sanitizer (error bars are $\pm 1$ SD). The layered shape
-$U_\text{embed} > U_\text{judge} > U_\text{bert} > U_\text{rouge}$
+$U_\text{judge} > U_\text{embed} > U_\text{bert} > U_\text{rouge}$
 visualises the per-metric narrative below.}
 \label{fig:components-250}
 \end{figure}
@@ -500,10 +500,10 @@ utility-preserving ones.
 \includegraphics[width=\columnwidth]{fig_tradeoff_scatter_250.png}
 \caption{Privacy--utility join across the 250 cases. Each dot is one
 prompt; the dashed lines mark the chosen utility threshold
-$\tau = 0.70$ and the moderate-privacy line at $60$. The bulk of the
-data sits in the upper-left quadrant (utility preserved, privacy
-weak); strong-privacy cases (right of the vertical line) are rarer
-and many drop below $\tau$.}
+$\tau = 0.70$ and the moderate-privacy line at $60$. Most cases land
+in the upper-right quadrant (utility preserved, moderate-to-strong
+privacy); Pearson $r = -0.011$ confirms that privacy and utility are
+effectively independent.}
 \label{fig:tradeoff-250}
 \end{figure}
 
