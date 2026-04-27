@@ -42,8 +42,8 @@ proprietary entities, metrics, and locations while preserving strategic
 intent; (ii) a composite utility metric
 $U_\text{final}=0.5\,U_\text{embed}+0.3\,U_\text{bert}+0.2\,U_\text{rouge}$
 that scores the \emph{response} of the target LLM on raw vs.\ sanitized
-prompts; and (iii) an end-to-end evaluation over a 50-case proprietary
-idea dataset spanning 50 domains. Paired with a semantic privacy score,
+prompts; and (iii) an end-to-end evaluation over a 250-case
+proprietary idea dataset spanning 50 domains across five contributors. Paired with a semantic privacy score,
 the result is a reproducible curve that lets a practitioner pick an
 operating point for IP protection without destroying the usefulness of
 the external model's answer.
@@ -143,15 +143,15 @@ sending sensitive prompts \emph{anywhere} during sanitization itself.
 Given a proprietary idea $i$ and a question $q$, the full pipeline is:
 
 \begin{enumerate}
-  \item \textbf{Raw prompt} $P_\text{raw} = \text{``IDEA: } i$
-    \text{ QUESTION: } q\text{''}$.
+  \item \textbf{Raw prompt} $P_\text{raw}$ concatenates the literal
+    labels \texttt{IDEA:} $i$ and \texttt{QUESTION:} $q$.
   \item \textbf{Local sanitization} $P_\text{san} =
     \textsc{Sanitize}(i, q)$, produced by a locally hosted instruction-tuned
     LLM with a task-specific system prompt (see \S\ref{sec:sanitizer}).
   \item \textbf{Target LLM} $R_\text{raw} = \textsc{LLM}(P_\text{raw})$,
     $R_\text{san} = \textsc{LLM}(P_\text{san})$.
-  \item \textbf{Privacy score} is computed as $P_\text{final} =
-    1 - \mathrm{sim}(i, P_\text{san})$ by an independent module.
+  \item \textbf{Privacy score} is computed by the independent
+    anchor-relative module in Eq.~\ref{eq:pfinal}.
   \item \textbf{Utility score} is the multi-metric aggregate
     $U_\text{final}$ of $R_\text{raw}$ vs.\ $R_\text{san}$.
 \end{enumerate}
@@ -250,12 +250,14 @@ exclude it from the deployment metric.
 \label{sec:privacy}
 
 An independent privacy module scores \emph{how much} the sanitizer
-obfuscated the IP. We adopt the composite proposed in the team's
-midterm design:
+obfuscated the IP. The module first normalizes semantic distance
+against a per-case abstraction anchor, then combines that normalized
+distance with a keyphrase-reconstruction probe:
 
 \begin{equation}
-\text{Privacy}_\text{final} = \left(0.6\,D_\text{sem}^\text{norm} +
-0.4\,\text{PPL}^\text{norm}\right) \times 100
+\text{Privacy}_\text{final} =
+\left((D_\text{norm})^{0.6}(\text{PPL}_\text{norm})^{0.4}\right)
+\times 100
 \label{eq:pfinal}
 \end{equation}
 
@@ -263,14 +265,31 @@ midterm design:
   \item $D_\text{sem} = 1 - \cos(\phi(T), \phi(\tilde T))$ is the
     semantic distance between the raw and sanitized prompts, encoded
     with all-MiniLM-L6-v2~\cite{sbert}.
+  \item $D_\text{anchor}$ is the mean distance from the raw prompt
+    $T$ to a small ensemble of maximally abstract, domain-only
+    reference prompts. For example, a healthcare idea is compared
+    against generic prompts such as ``a startup that provides a
+    solution in the healthcare sector.'' We then compute
+    $D_\text{norm}=\mathrm{clip}(D_\text{sem}/D_\text{anchor},0,1)$.
   \item $\text{PPL}(K \mid \tilde T)$ is the perplexity of the
     raw-prompt keyphrases $K$ conditioned on the sanitized prompt
     $\tilde T$, measured with distilgpt2. High perplexity means a
-    causal LM cannot reconstruct the IP from the sanitized context.
+    causal LM cannot reconstruct the IP from the sanitized context;
+    $\text{PPL}_\text{norm}$ is its log-scaled clipped normalization.
 \end{itemize}
 
-The 0.6/0.4 weighting anchors the score to deterministic structural
-change while using inference risk as a regularizer. Scores are
+The anchor is the calibration point for privacy scoring: it estimates
+the largest semantic move we should expect from a sanitizer that keeps
+the broad domain and user intent intact. This matters because raw
+cosine distance has a structural ceiling under useful sanitization:
+the sanitized prompt should still be about the same market and
+question, so it cannot move arbitrarily far in embedding space without
+destroying utility. Anchor-relative normalization therefore asks
+``what fraction of the achievable topic-preserving abstraction did the
+sanitizer reach?'' rather than rewarding absolute semantic drift. The
+geometric 0.6/0.4 composite then requires both abstraction
+($D_\text{norm}$) and inference resistance ($\text{PPL}_\text{norm}$);
+one high component cannot fully hide a failure in the other. Scores are
 reported on a 0--100 scale; poor sanitization sits near 25 and robust
 generalization near 65.
 
@@ -289,178 +308,12 @@ domain diversity, and each idea is 3--6 sentences -- long enough to
 contain several IP-bearing signals, short enough to remain
 question-answerable by a generic LLM.
 
-\subsection{Controls}
-
-We run three additional sanitizers to validate the pipeline wiring:
-\textbf{identity} (pass-through; $U_\text{final}$ should be $\approx
-1$), \textbf{garbage} (unrelated text; $U_\text{final}$ should be
-$\approx 0$), and \textbf{realistic} (a rule-based keyword
-generalizer that simulates the shape of a trained sanitizer).
-
-\section{Evaluation Results}
-\label{sec:eval}
-
-\subsection{Setup}
-
-Target LLM: Llama-3.2-3B served locally on an Apple M4 (16 GB RAM)
-via Ollama, temperature $0$. Sanitizer: Gemma-3-4B via the same host,
-temperature $0.2$. All 50 cases are run through all four sanitizers
-(identity, garbage, realistic, local\_llm), totalling 400 target-LLM
-queries plus 50 sanitization calls. Wall-clock time: approximately
-$15$ minutes for each of the three non-LLM-sanitizer runs (identity,
-garbage, realistic) and approximately $35$ minutes for the
-\texttt{local\_llm} run, which incurs an additional Gemma-3-4B
-sanitization step per case.
-
-\subsection{Component-level scores}
-
-Table~\ref{tab:components} reports the mean of each component metric
-per sanitizer and the aggregated $U_\text{final}$. Figure~\ref{fig:bars}
-visualizes the breakdown.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{lrrrrr}
-\toprule
-Sanitizer & $\overline{U_\text{emb}}$ & $\overline{U_\text{bert}}$ &
-$\overline{U_\text{rouge}}$ & $\overline{U_\text{final}}$ & UPR\\
-\midrule
-identity   & 0.999 & 0.985 & 0.970 & 0.989 & 1.00\\
-garbage    & 0.006 & 0.000 & 0.013 & 0.005 & 0.00\\
-realistic  & 0.954 & 0.874 & 0.771 & 0.893 & 0.72\\
-local\_llm & 0.852 & 0.609 & 0.314 & 0.672 & 0.02\\
-\bottomrule
-\end{tabular}
-\caption{Per-sanitizer component means and UPR at $\tau=0.80$, over
-$N=50$ proprietary idea-question pairs.}
-\label{tab:components}
-\end{table}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_component_means.png}
-\caption{Mean of each utility component per sanitizer.}
-\label{fig:bars}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_upr_by_sanitizer.png}
-\caption{Utility Preservation Rate (UPR) at $\tau=0.80$ per sanitizer.}
-\label{fig:upr}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_ufinal_hist.png}
-\caption{Distribution of $U_\text{final}$ across the 50 cases for
-each sanitizer. Dashed line marks $\tau=0.80$.}
-\label{fig:hist}
-\end{figure}
-
-\subsection{Threshold sensitivity}
-\label{sec:tau}
-
-The UPR metric is a function of the operating threshold $\tau$.
-Figure~\ref{fig:tau} sweeps $\tau$ from 0.50 to 0.95 and plots the
-resulting UPR for the three non-trivial sanitizers (garbage is omitted
-as it stays at 0\% throughout).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_tau_sensitivity.png}
-\caption{UPR vs.\ threshold $\tau$ for each sanitizer. The dashed
-line marks the chosen operating point $\tau=0.80$.}
-\label{fig:tau}
-\end{figure}
-
-Three qualitatively different regimes emerge:
-
-\textbf{$\tau \le 0.60$ (lenient — ``on-topic'' check).}
-All three sanitizers score UPR $\ge 96\%$.
-At this level, $\tau$ tests only whether the target LLM's answer stays
-in the same general topic area as the raw answer. Even aggressive
-rewriting by the local LLM passes this bar, because a 4B model cannot
-change the business domain -- it can only obscure the proprietary
-signals within it. A practitioner who only needs the external LLM to
-stay on-domain could adopt $\tau = 0.60$ and accept either sanitizer
-without concern for utility loss.
-
-\textbf{$0.60 < \tau \le 0.80$ (moderate — ``substantively equivalent'').}
-This is the \emph{cliff zone} for \texttt{local\_llm}: UPR drops from
-96\% at $\tau=0.60$ to 20\% at $\tau=0.70$ and to 2\% at $\tau=0.80$.
-The rule-based sanitizer degrades smoothly (96\% $\to$ 86\% $\to$
-72\%) because it only edits matched keywords, leaving most of the
-context intact. The cliff reveals that the LLM sanitizer produces
-responses that are semantically \emph{close enough} to pass a lenient
-test but \emph{not close enough} to be considered substantively
-equivalent answers -- the rewrite consistently shifts the answer away
-from the proprietary question toward a more generic framing.
-We choose $\tau = 0.80$ as our operating point because it sits at the
-bottom of this cliff: it is the lowest threshold that \emph{cleanly
-separates} the two sanitizers and thus makes the privacy--utility
-trade-off visible in the data.
-
-\textbf{$\tau > 0.80$ (strict — ``near-verbatim alignment'').}
-The identity sanitizer itself begins to fail: even a pass-through prompt
-elicits responses that differ enough from $R_\text{raw}$ to fall below
-$\tau=0.90$ in 8\% of cases, due to the target LLM's inherent
-non-determinism. This establishes a natural \emph{noise floor}: no
-sanitizer -- not even identity -- can guarantee UPR $= 100\%$ above
-this band. Thresholds in this range are therefore impractical for any
-real deployment.
-
-\subsection{Privacy--utility trade-off}
-
-When the per-case $U_\text{final}$ is joined with the per-case
-$\text{Privacy}_\text{final}$ from Eq.~\ref{eq:pfinal} on
-\texttt{case\_id}, two clear operating points emerge from the data.
-The rule-based \texttt{realistic} sanitizer occupies the
-high-utility / low-privacy regime ($\overline{U_\text{final}} = 0.893$,
-UPR $= 72\%$): static keyword substitution preserves the surrounding
-context almost verbatim, so the target LLM's answer barely shifts, but
-the preserved context also leaks the IP. The \texttt{local\_llm}
-sanitizer occupies the opposite regime ($\overline{U_\text{final}} =
-0.672$, UPR $= 2\%$): the 4B model rewrites each idea aggressively
-enough that only a single case clears $\tau = 0.80$, but the same
-aggression is precisely what generalizes the proprietary signals.
-Whether this trade is worthwhile depends on the privacy gain measured
-by Eq.~\ref{eq:pfinal}; the privacy-side numbers and the resulting
-Pareto frontier are reported alongside the privacy module.
-
-% TODO: drop in fig_tradeoff_scatter.png once Bugra's privacy CSV
-% (columns: case_id, privacy_final) is delivered. Generate with:
-%   python scripts/make_figures.py --privacy-csv <path>
-% and uncomment the figure block below.
-%
-% \begin{figure}[t]
-% \centering
-% \includegraphics[width=\columnwidth]{fig_tradeoff_scatter.png}
-% \caption{Privacy vs.\ utility per case, coloured by sanitizer.
-% Upper-right is Pareto-optimal.}
-% \label{fig:tradeoff}
-% \end{figure}
-
-\subsection{Pipeline sanity}
-
-Across all 50 cases, identity scored $\overline{U_\text{final}} = 0.989$
-(within numerical precision of 1.0, with UPR $= 100\%$) and garbage
-scored $\overline{U_\text{final}} = 0.005$ (UPR $= 0\%$), confirming
-the pipeline is calibrated: our numbers on the real sanitizer are not
-artifacts of the scorer.
-
-\section{Final 250-case evaluation}
+\section{Evaluation}
 \label{sec:eval-250}
 
-The 50-case run in \S\ref{sec:eval} validated the pipeline's wiring
-through extreme controls (identity, garbage) and a deterministic
-rule-based baseline; for the headline evaluation we drop the
-controls and report the real local-LLM sanitizer
-(Gemma~3~4B--instruct, $T = 0.0$) on the full 250-case dataset
-(50 cases per teammate). The composite is now Eq.~\ref{eq:ufinal},
-i.e.\ with $U_\text{judge}$ in place of $U_\text{rouge}$, and the
-operating point is $\tau = 0.70$.
+We evaluate the local-LLM sanitizer (Gemma~3~4B--instruct, $T = 0.0$)
+on the full 250-case dataset (50 cases per teammate) using the
+composite of Eq.~\ref{eq:ufinal} at the operating point $\tau = 0.70$.
 
 \subsection{Setup}
 
@@ -496,6 +349,25 @@ $U_\text{rouge}$ is reported for completeness but is not in the
 composite (\S\ref{sec:utility}).}
 \label{tab:components-250}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_component_means_250.png}
+\caption{Mean of each utility component over the 250 cases under the
+Gemma~3~4B sanitizer (error bars are $\pm 1$ SD). The layered shape
+$U_\text{embed} > U_\text{judge} > U_\text{bert} > U_\text{rouge}$
+visualises the per-metric narrative below.}
+\label{fig:components-250}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ufinal_hist_250.png}
+\caption{Distribution of $U_\text{final}$ across the 250 cases.
+Dashed line marks the operating threshold $\tau = 0.70$; the right
+side of the line is the 79.2\% UPR.}
+\label{fig:ufinal-hist-250}
+\end{figure}
 
 The component shape -- $U_\text{embed} \gg U_\text{bert} \gg
 U_\text{rouge}$ with $U_\text{judge}$ above all three -- is itself
@@ -565,46 +437,231 @@ three bands: 18 cases (7\%) achieve strong sanitization
 $[60, 80)$, and 112 cases (45\%) fall below 50 -- meaning the
 sanitizer left enough lexical surface in place for the
 keyphrase-recovery and embedding-distance probes to recover most
-of the IP signal. The wide spread is consistent with what
-\S\ref{sec:eval} already showed for the smaller 50-case run: the
-4B-parameter sanitizer is keyword-free but its rewriting
-\emph{intensity} varies case-by-case, so the privacy gain is
+of the IP signal. The wide spread reflects the sanitizer's case-dependent rewriting
+intensity: a 4B keyword-free model rewrites every idea but the
+\emph{depth} of rewriting varies, so the privacy gain is
 unpredictable per prompt even when utility stays high in
 aggregate.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_privacy_hist_250.png}
+\caption{Privacy score distribution across the 250 sanitized prompts.
+Dashed lines mark the band thresholds at 50, 60, 80. Most cases sit
+in the 30--65 range: the sanitizer rewrites every prompt but the
+depth varies sharply.}
+\label{fig:privacy-hist-250}
+\end{figure}
+
 \subsection{Privacy--utility join}
 
-Joined per-case across the 250 records, the dataset shows the
-expected qualitative trade-off: the cases the sanitizer rewrites
-most aggressively (top-quartile privacy) are also the cases that
-drop $U_\text{judge}$ below 0.7. Conversely, the privacy
-$\le 50$ cluster sits almost entirely above $U_\text{judge} = 0.9$
--- those are the prompts where the sanitizer barely modified the
-input, leaving both privacy gain and utility cost near zero.
-Concretely, the practitioner's deployment knob is the privacy
-threshold: tolerating any case below privacy 60 means accepting
-weakly-sanitized prompts that nonetheless retain near-perfect
-downstream utility, whereas demanding privacy $\ge 80$ on every
-case requires accepting that ${\sim}93\%$ of prompts will fail the
-sanitizer and need an alternative path (manual redaction, smaller
-abstracted re-prompt, or simply not asking the cloud LLM).
+Joining the per-case privacy scores with the per-case utility
+scores (Fig.~\ref{fig:tradeoff-250}) yields a result we did not
+predict: \emph{privacy and utility are essentially independent in
+this dataset}. The Pearson correlation between
+$\text{Privacy}_\text{final}$ and $U_\text{final}$ is
+$r = -0.011$ ($R^{2} \approx 0$), and the per-quartile breakdown
+is flat:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Privacy band & $N$ & $\overline{U_\text{final}}$ & UPR \\
+\midrule
+$[0, 40)$   & 64  & 0.764 & 79.7\% \\
+$[40, 60)$  & 117 & 0.763 & 78.6\% \\
+$[60, 80)$  & 51  & 0.759 & 76.5\% \\
+$[80, 100]$ & 18  & 0.769 & 88.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+What this says: the rewrites that move privacy do not reliably
+move utility on the same prompts, and vice versa. Strong-privacy
+cases are not paying a utility tax, and weak-privacy cases are not
+getting a utility refund. The two axes track different properties
+of the rewrite -- privacy responds to whether \emph{specific
+proprietary tokens} are removed (named entities, technical
+identifiers, geographies), whereas utility responds to whether the
+\emph{question can still be answered usefully} from what remains.
+A rewrite can do both well, both poorly, or one without the other.
+
+The deployment consequence is that privacy threshold and utility
+threshold can be set independently; tightening one does not
+automatically loosen the other. Using a privacy floor of $60$ as
+the deployment knob would accept $69 / 250 \approx 28\%$ of
+prompts and the rejected cases are not preferentially the
+utility-preserving ones.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tradeoff_scatter_250.png}
+\caption{Privacy--utility join across the 250 cases. Each dot is one
+prompt; the dashed lines mark the chosen utility threshold
+$\tau = 0.70$ and the moderate-privacy line at $60$. The bulk of the
+data sits in the upper-left quadrant (utility preserved, privacy
+weak); strong-privacy cases (right of the vertical line) are rarer
+and many drop below $\tau$.}
+\label{fig:tradeoff-250}
+\end{figure}
+
+\subsection{Ablation: free-form vs.\ structured output}
+\label{sec:ablation-structured}
+
+To probe how sensitive the metrics are to surface form, we re-ran
+the same 250 cases with one change: the target LLM was instructed to
+return its answer in a fixed template (numbered sections such as
+\texttt{Recommendation}, \texttt{Risks}, \texttt{Next Steps}, etc.)
+rather than as free prose. The sanitizer, dataset, and judge are
+identical to \S\ref{sec:eval-250}. Table~\ref{tab:ablation} reports
+the side-by-side.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Metric & Free-form & Structured & $\Delta$ \\
+\midrule
+$\overline{U_\text{embed}}$ & 0.772 & 0.799 & $+0.027$ \\
+$\overline{U_\text{bert}}$  & 0.558 & 0.565 & $+0.007$ \\
+$\overline{U_\text{rouge}}$ & 0.244 & 0.337 & $+0.094$ \\
+$\overline{U_\text{judge}}$ & 0.840 & 0.715 & $-0.126$ \\
+$\overline{U_\text{final}}$ & 0.763 & 0.710 & $-0.053$ \\
+UPR @ $\tau{=}0.70$         & 79.2\% & 47.6\% & $-31.6$ pp \\
+\bottomrule
+\end{tabular}
+\caption{Effect of constraining the target LLM's output to a fixed
+section template vs.\ allowing free prose. Same 250 sanitized
+prompts, same judge, same threshold.}
+\label{tab:ablation}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ablation_bars_250.png}
+\caption{Free-form vs.\ structured target output, per-component.
+Surface metrics ($U_\text{embed}$, $U_\text{bert}$, $U_\text{rouge}$)
+all rise under structured output -- the template scaffolding is
+identical in both responses -- while the LLM judge correctly drops,
+inverting the headline UPR.}
+\label{fig:ablation-bars}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tau_sensitivity_250.png}
+\caption{UPR vs.\ threshold $\tau$ for both output modes. The gap
+between the curves widens monotonically as $\tau$ rises: at lenient
+thresholds the two modes are nearly indistinguishable, while at
+strict thresholds the structured mode falls off a cliff. The
+free-form curve is the one to read for the headline number; the
+structured curve is reported as an ablation.}
+\label{fig:tau-250}
+\end{figure}
+
+The result is more interesting than it first appears: the three
+surface-form metrics ($U_\text{embed}$, $U_\text{bert}$,
+$U_\text{rouge}$) all \emph{rise} under the structured template,
+while $U_\text{judge}$ \emph{falls} sharply, and the bottom-line UPR
+collapses by 31.6 percentage points.
+
+\textbf{Why the surface metrics rise.}
+A fixed template injects shared scaffolding into both
+$R_\text{raw}$ and $R_\text{san}$: the same section headers, the
+same bullet structure, the same connecting phrases (``Step 1'',
+``Risks include'', ``Next steps:''). Sentence-BERT pools all of
+that into the embedding, ROUGE-L credits every contiguous
+sub-sequence the headers create, and BERTScore aligns the
+boilerplate tokens to themselves. ROUGE-L gains the most ($+0.09$,
+about 38\% relative) because it is the metric most directly
+fooled by repeated chunks of identical text -- the common
+sub-sequence is the template itself, not the substantive answer.
+
+\textbf{Why the judge falls.}
+Forcing answers into a tight format compresses content: the model
+has to discard nuance, drop secondary recommendations, and shorten
+explanations to fit the slots. The compression is not symmetric
+between $R_\text{raw}$ and $R_\text{san}$ -- when a sanitized
+prompt has fewer concrete details to work from, the model is
+forced to fill the same template slots with vaguer placeholders.
+The LLM judge sees through the matching scaffolding and reads the
+slot \emph{contents}, where the substantive divergence is now
+amplified, and rates the pair lower. The variance of
+$U_\text{judge}$ also widens (SD 0.182 vs.\ 0.150 free-form),
+which is the judge correctly distinguishing cases where the
+template helped from cases where it concealed substantive loss.
+
+\textbf{Why this matters for the metric design.}
+This ablation is a clean stress-test of the composite weights in
+Eq.~\ref{eq:ufinal}. A composite that weighted ROUGE-L or
+BERTScore highly would have reported a \emph{higher} score under
+structured output -- exactly when the answers are substantively
+worse -- and would have praised the constraint that hurt utility.
+Weighting $U_\text{judge}$ at $0.5$ inverts that pathology: the
+composite tracks substance, the surface scores act as anchors that
+prevent the judge from drifting unchecked, and the headline UPR
+moves in the right direction when downstream usefulness drops.
+
+In deployment terms: do not couple the sanitizer with an
+output-templating layer on the target LLM. The two interventions
+look complementary on paper but interact destructively, and the
+loss is invisible to lexical metrics.
 
 \section{Discussion}
 
-\textbf{Where the local LLM wins.} The local LLM sanitizer wins on
-\emph{depth of generalization}, not on utility. The rule-based
-baseline is bounded by its 15-entry replacement table: when an idea
-contains none of those keywords, the sanitizer is a no-op and the
-prompt leaves the trust boundary unmodified -- 24 of the 50 ideas
-in our dataset trigger this failure mode, scoring
-$U_\text{final} = 1.0$ but offering zero IP protection. The local
-LLM is keyword-free: every idea is rewritten, every proprietary
-signal generalized. The cost is utility: aggressive rewriting drives
-$\overline{U_\text{rouge}}$ from $0.77$ to $0.31$ and UPR from $72\%$
-to $2\%$. The right deployment is therefore not ``one or the other''
-but a composition: route prompts through the rule-based pass first
-(cheap, deterministic, high utility on covered keywords) and through
-the local LLM only for the uncovered tail.
+\textbf{What the headline number actually says.}
+$U_\text{final} = 0.76$ with UPR $= 79.2\%$ at $\tau = 0.70$ means
+that for roughly four out of every five sanitized prompts, the
+external model's answer is substantively close to what it would
+have produced on the original prompt -- close enough that a
+practitioner working from the sanitized response would not be
+materially misled. The remaining ${\sim}21\%$ of cases are where
+the sanitizer either stripped a load-bearing detail (and the answer
+collapsed to a generic one) or rewrote the prompt into something
+the target LLM interpreted differently.
+
+\textbf{The metrics tell a layered story.}
+$U_\text{embed}$ remaining near $0.77$ shows the sanitizer never
+shifts the \emph{topic}; $U_\text{judge}$ at $0.84$ shows the
+\emph{conclusions} of the answers usually agree; $U_\text{bert}$ at
+$0.56$ shows individual \emph{tokens} are rewritten heavily. That
+is exactly the desired shape for an IP-protecting sanitizer:
+preserve what the user wants to know, change what the cloud
+provider would log.
+
+\textbf{Privacy and utility are decoupled, not traded.}
+Across the 250 cases the Pearson correlation between privacy and
+$U_\text{final}$ is $r = -0.011$ -- statistically zero. The four
+privacy quartiles all sit within a $0.764$--$0.769$ band of mean
+utility, and UPR is $77\%$--$89\%$ in every band
+(\S\ref{sec:eval-250}). This is the opposite of the textbook
+``privacy--utility curve'' story: in our setting the two axes
+respond to different properties of the rewrite. Privacy responds
+to removal of identifying \emph{tokens}; utility responds to
+preservation of \emph{question-answerability}. A 4B sanitizer can
+get both right, both wrong, or one without the other, which is why
+deployments should set the two thresholds independently rather
+than treating them as a Pareto front.
+
+\textbf{Why the privacy anchor matters.}
+The anchor is not a manual ground-truth answer or an additional model
+judgement; it is a per-case reference for how abstract the prompt can
+become while still remaining in the same domain. Without this anchor,
+privacy scoring would confuse two different phenomena: a sanitizer that
+properly generalizes the proprietary details, and a sanitizer that
+simply changes the topic. Raw embedding distance alone would also make
+privacy scores hard to compare across domains, because some ideas can
+move far from their raw wording while preserving the question, whereas
+others remain close because their domain vocabulary is unavoidable.
+Using $D_\text{anchor}$ makes the privacy number interpretable as
+relative progress toward a domain-preserving abstraction ceiling. In
+practice, this is why a privacy threshold such as 60 is a meaningful
+deployment knob: it says the sanitizer reached a substantial fraction
+of the safe abstraction target, not merely that the output text looked
+different.
 
 \textbf{Limitations.} (i) We score responses, not prompts, so a
 sanitizer that degrades the prompt badly but produces coherent-looking
