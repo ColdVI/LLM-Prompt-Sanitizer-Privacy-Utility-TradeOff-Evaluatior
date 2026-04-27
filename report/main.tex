@@ -3,6 +3,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{url}
+\graphicspath{{../plots/}{plots/}}
 
 \settopmatter{printacmref=false}
 \renewcommand\footnotetextcopyrightpermission[1]{}
@@ -507,6 +508,79 @@ effectively independent.}
 \label{fig:tradeoff-250}
 \end{figure}
 
+\subsection{Failure Mode Analysis}
+\label{sec:failure-modes}
+
+The aggregate results mask a structured pattern in the 21\% of cases
+that fall below the utility threshold. Manual inspection of the
+edge-case data reveals three recurring failure modes, each tied to a
+distinct question-idea archetype.
+
+\textbf{Deep-technical-parameter questions.}
+A subset of questions requires the target LLM to reason about specific
+physical, chemical, or algorithmic thresholds -- values that look
+proprietary to the sanitizer but are load-bearing for the answer. When
+the sanitizer strips these terms, the question becomes unanswerable.
+For example, one case asks: \textit{``At what pyrolysis ramp rate does
+SiCarb-7 begin to exhibit catastrophic outgassing that introduces closed
+porosity exceeding 8 vol\%?''} The sanitizer correctly removes the
+proprietary precursor name and process parameters, but the target LLM
+can no longer reason about phase boundaries without them, yielding
+$U_\text{judge} = 0.35$. A similar collapse occurs in a cryo-EM case
+asking about SO(3)-equivariant harmonic embeddings mode-collapsing on
+ribonucleoprotein complexes ($U_\text{judge} = 0.55$): the sanitized
+prompt retains the architecture name but loses the specific failure
+condition the question is diagnosing. In these cases the sanitizer is
+not malfunctioning -- it is doing exactly what it was asked -- but the
+question's answer space is determined by the very parameters it
+removed. This is the dominant failure mode in the globally worst
+cases (mean $U_\text{judge} = 0.50$ across the bottom decile).
+
+\textbf{Anchor overshoot.}
+Eight cases achieve $d_\text{norm} = 1.0$, meaning the sanitizer
+drove the sanitized prompt to maximum semantic distance from the raw
+idea -- beyond what the domain anchor permits. In several of these
+the sanitizer does not merely abstract; it substitutes
+plausible-sounding but hallucinated replacements. In one case, a
+runtime with a specific mixed-INT4-INT8 kernel and KV-cache eviction
+policy is rewritten to ``a proprietary optimization technique, such as
+a learned cache eviction policy trained using reinforcement learning''
+-- a description the original idea does not support. The question asks
+how to defend the licensing model against a specific competitor move,
+but the sanitized prompt no longer contains the concrete differentiators
+that would anchor that defense, causing $U_\text{judge}$ to drop to
+$0.65$ despite a privacy score of 98.38. Anchor overshoot is detectable
+at inference time: any case with $d_\text{norm} = 1.0$ should be
+flagged for manual review before submission to the target LLM.
+
+\textbf{Regulatory and compliance questions are the best performers.}
+At the other end, questions whose answers are determined by a legal or
+regulatory structure rather than a proprietary technical implementation
+survive sanitization reliably. A halal supply-chain certification
+platform asking how to reconcile a national closed ledger requirement
+with cross-border interoperability achieves privacy 93.65 and
+$U_\text{judge} = 0.95$: the sanitizer freely replaces ``Quorum
+permissioned ledger'' with ``permissioned distributed ledger
+technology,'' and the regulatory question is unaffected because its
+answer depends on the governance regime, not the specific consensus
+protocol. Similarly, a cannabis analytics platform question about
+navigating federal-state payment processor conflicts
+(privacy 85.21, $U_\text{judge} = 0.90$) and a CPAP sleep-therapy
+companion question about distributor exclusivity clauses
+(privacy 51.91, $U_\text{judge} = 0.85$ free-form) both preserve
+utility because the legal structure that determines the answer is
+domain-general, not implementation-specific.
+
+These three archetypes suggest a practical pre-screening heuristic:
+before routing a prompt through the sanitizer, classify whether the
+question's answer depends on (a) specific numerical or algorithmic
+parameters, (b) a named competitor or product whose removal destroys
+the question's premise, or (c) a regulatory or strategic structure
+that survives abstraction. Class (a) prompts should either be
+manually redacted or withheld from the cloud LLM entirely; classes
+(b) and (c) are safe to sanitize with the current pipeline. We leave
+automated question-type classification to future work.
+
 \subsection{Ablation: free-form vs.\ structured output}
 \label{sec:ablation-structured}
 
@@ -516,7 +590,8 @@ return its answer in a fixed template (numbered sections such as
 \texttt{Recommendation}, \texttt{Risks}, \texttt{Next Steps}, etc.)
 rather than as free prose. The sanitizer, dataset, and judge are
 identical to \S\ref{sec:eval-250}. Table~\ref{tab:ablation} reports
-the side-by-side.
+the side-by-side, while Fig.~\ref{fig:transition-sankey} shows how
+individual cases move across the utility-preservation threshold.
 
 \begin{table}[t]
 \centering
@@ -538,6 +613,16 @@ section template vs.\ allowing free prose. Same 250 sanitized
 prompts, same judge, same threshold.}
 \label{tab:ablation}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{08_preserved_transition_sankey.png}
+\caption{Case-level pass/fail transitions at $\tau = 0.70$ when
+moving from the free-form target output to the structured template.
+Of the 198 free-form utility-preserving cases, 100 fail under
+structured output; only 21 of the 52 free-form failures recover.}
+\label{fig:transition-sankey}
+\end{figure}
 
 \begin{figure}[t]
 \centering
@@ -567,6 +652,14 @@ surface-form metrics ($U_\text{embed}$, $U_\text{bert}$,
 $U_\text{rouge}$) all \emph{rise} under the structured template,
 while $U_\text{judge}$ \emph{falls} sharply, and the bottom-line UPR
 collapses by 31.6 percentage points.
+
+The Sankey view makes clear that this is not a small uniform shift in
+scores. The structured run preserves 98 cases that already pass in
+the free-form run, but it pushes another 100 below the threshold; the
+opposite transition is much smaller, with only 21 cases moving from
+free-form failure to structured success. In other words, the template
+mostly converts usable answers into borderline or failed ones rather
+than rescuing cases where free prose was insufficient.
 
 \textbf{Why the surface metrics rise.}
 A fixed template injects shared scaffolding into both
@@ -646,6 +739,22 @@ get both right, both wrong, or one without the other, which is why
 deployments should set the two thresholds independently rather
 than treating them as a Pareto front.
 
+\textbf{When the sanitizer hurts more than it helps.}
+The failure mode analysis (\S\ref{sec:failure-modes}) reveals that
+utility loss is not randomly distributed: it concentrates in prompts
+where the question's answer space is indexed by the exact terms the
+sanitizer is designed to remove. This creates a practical asymmetry.
+For regulatory, strategic, and business-model questions -- roughly
+the majority of the dataset -- the pipeline performs as intended.
+For deep-technical-parameter questions, the sanitizer produces a
+prompt that looks well-formed but is missing its answer-determining
+content, and the utility loss is invisible until the target LLM's
+response is evaluated. The implication is that UPR should be
+interpreted as a population-level statistic, not a per-prompt
+guarantee, and that deployments serving technical research or
+engineering use cases should apply additional prompt-level
+checks before relying on the sanitized output.
+
 \textbf{Why the privacy anchor matters.}
 The anchor is not a manual ground-truth answer or an additional model
 judgement; it is a per-case reference for how abstract the prompt can
@@ -666,11 +775,16 @@ different.
 \textbf{Limitations.} (i) We score responses, not prompts, so a
 sanitizer that degrades the prompt badly but produces coherent-looking
 \emph{responses} from the target LLM could inflate utility. Combining
-this with Bu\u{g}ra's prompt-level privacy score mitigates but does not
+this with prompt-level privacy score mitigation, it does not
 eliminate this risk. (ii) Running a 4B model on a consumer laptop caps
 sanitization quality; larger local models (14B+) may close the gap to
-cloud baselines. (iii) The dataset, while diverse, is synthetic -- real
-proprietary prompts are often noisier.
+cloud baselines. (iii) The dataset, while diverse, is synthetic -- real proprietary
+prompts are often noisier. The failure mode taxonomy in
+\S\ref{sec:failure-modes} was derived by post-hoc inspection of
+edge cases rather than from a pre-registered question-type
+classification; future work should validate these archetypes on a
+prospectively labeled dataset with inter-annotator agreement
+measurement.
 
 \section{Future Work and Conclusion}
 
