@@ -1,0 +1,2 @@
+N,mean_u_embed,mean_u_bert,mean_u_rouge,mean_u_judge,mean_u_final,UPR,tau
+250,0.7989,0.5648,0.3374,0.84,0.7726,0.808,0.7

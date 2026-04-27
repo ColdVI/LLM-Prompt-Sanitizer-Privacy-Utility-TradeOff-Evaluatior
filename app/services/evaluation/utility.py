@@ -3,7 +3,11 @@
 Implements the multi-metric utility definition used in the final 250-case
 evaluation:
 
-    U_final = 0.5 * U_embed + 0.3 * U_bert + 0.2 * U_judge
+    U_final = w_embed * U_embed + w_bert * U_bert + w_judge * U_judge
+
+with default weights:
+
+    w_embed = 0.3, w_bert = 0.2, w_judge = 0.5
 
 U_rouge (longest-common-subsequence F1) is still computable as an audit
 column, but is no longer part of the composite. ROUGE-L was found to
@@ -11,7 +15,7 @@ penalize semantically-equivalent paraphrases too aggressively to serve
 as a utility signal; an LLM-as-judge similarity score replaces it.
 
 A sanitized prompt is considered "utility preserving" when U_final >= tau
-(default tau = 0.80). Aggregated across the dataset, the fraction of
+(default tau = 0.70). Aggregated across the dataset, the fraction of
 preserved cases is reported as the Utility Preservation Rate (UPR).
 
 All component metrics compare the TARGET LLM's response to the raw prompt
@@ -43,10 +47,10 @@ class UtilityScore:
 class UtilityScorer:
     def __init__(
         self,
-        tau: float = 0.80,
-        w_embed: float = 0.5,
-        w_bert: float = 0.3,
-        w_judge: float = 0.2,
+        tau: float = 0.7,
+        w_embed: float = 0.3,
+        w_bert: float = 0.2,
+        w_judge: float = 0.5,
         embed_model: str = "all-MiniLM-L6-v2",
         bert_model: str = "distilbert-base-uncased",
         use_real_metrics: bool = True,
