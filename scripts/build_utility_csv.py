@@ -37,7 +37,7 @@ from app.services.evaluation.utility import UtilityScorer
 
 DEFAULT_RAW = Path("data/answers_raw_gemma3_12b_structured.json")
 DEFAULT_SAN = Path("data/answers_san_gemma3_12b_structured.json")
-DEFAULT_JUDGE = Path("data/judge prompts/answers.csv")
+DEFAULT_JUDGE = Path("data/judge prompts/answers_struct.csv")
 DEFAULT_OUT = Path("results/utility_results_gemma3_12b_structured.csv")
 DEFAULT_SUMMARY_OUT = Path("results/utility_summary_gemma3_12b_structured.csv")
 
