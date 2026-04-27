@@ -103,7 +103,7 @@ def main() -> None:
         rid = case[id_field]
         if rid in done:
             continue
-        prompt = f"IDEA: {case[idea_field]}\nQUESTION: {case['original_question']}"
+        prompt = f"{case[idea_field]}\n{case['original_question']}"
         try:
             answer = llm.query(prompt)
         except Exception as exc:
