@@ -3,6 +3,10 @@
 This repository evaluates a local prompt sanitizer for preserving utility while
 reducing idea leakage before prompts are sent to an external LLM.
 
+## Presentation
+
+- [CS475 presentation/report](report/cs475.pdf)
+
 The current pipeline has four main stages:
 
 1. Sanitize raw idea/question datasets.
